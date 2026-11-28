@@ -9,7 +9,7 @@ kou4
 tang1
 que4
 chu2
-can1		n		shen1,cen1
+can1		n		shen1,cen1,san1
 shen1
 lan2
 ao4
@@ -3515,7 +3515,7 @@ jiu3 bie2 chong2 feng2		i
 jiu3 chang2		v
 jiu3 chang2		v
 tuo1		q
-me5		y		ma5,yao1
+me5		y		ma5,yao1,mo2
 yi4		ng
 		i
 		n
@@ -3621,7 +3621,7 @@ hu1		zg		hu5
 fa2		a
 		a
 		a
-le4		a		yue4,lao4
+le4		a		yue4,lao4,yao4
 		n
 		n
 		v
@@ -6798,7 +6798,7 @@ yang2		v
 		v
 		v
 		v
-bai3		m
+bai3		m		mo4
 ming3		zg
 jia1		a
 		ns
@@ -8646,7 +8646,7 @@ kuai4		g
 jian3		ag
 	jian3 pu2	a
 chu4		zg
-dan1		ns
+dan1		ns		dan4
 jiao3		zg
 sha3		zg
 zai4		zg
@@ -12237,7 +12237,7 @@ shua1 zi5		n
 		v
 		v
 		v
-quan4		n		xuan4
+quan4		n		xuan4,juan4
 		n
 xuan4 men2		n
 xuan4 men2		n
@@ -14301,7 +14301,7 @@ ban4 bei4 zi5		m
 ban4 dianr3		m
 xi4		zg
 wan4		zg
-hua2		ns	p	hua4
+hua2		ns	p	hua4,hua1
 		ns	p
 		nt	p2.4
 		nt	p2.4
@@ -15322,7 +15322,7 @@ xian4		zg
 		n
 		n
 san1		m
-can1		n		shen1,cen1
+can1		n		shen1,cen1,san1
 can1 yu4		v
 can1 yu4 zhe3		n
 		v
@@ -15370,7 +15370,7 @@ cen1 ci1 bu4 qi2		i
 		n
 		v
 		v
-can1		n		shen1,cen1
+can1		n		shen1,cen1,san1
 		v
 		v
 		n
@@ -17840,7 +17840,7 @@ weir4		n
 		n
 		n
 wei4 dao5	wei4 dao4	n
-xu3		zg
+xu3		zg		xu1
 a1		y		he1,a2,a3,a4,a5,ke1
 he1 he1		v
 he1 hu4		v
@@ -18090,14 +18090,14 @@ zan2		r		za2,zan5
 		r
 za2 jia1		r
 xiao4
-ke2		v		hai1
+ke2		v		hai1,kai4
 		nz
 ke2 sou5	ke2 sou4	v
 		v
 ke2 xie3		v
 hui1		x
 kua3		zg
-huai4		zg
+huai4		zg		shi4
 tao2		zg
 xian2		ns	p
 		ns	p
@@ -18199,7 +18199,7 @@ hong1 xiao4		v
 		v
 		v
 xiong1
-duo1		v
+duo1		v		chi3
 duo1 suo5	duo1 suo1	v
 wa5		y		wa1
 wa1 wa1		o
@@ -24301,7 +24301,7 @@ zou4 yue4		n
 		n
 		n
 huan4
-qi4		zg		xie4
+qi4		zg		xie4,qie4
 		ns	p
 		v
 		n
@@ -30329,7 +30329,7 @@ zhang4 zi5		n
 		n
 		n
 zhang4 peng5	zhang4 peng2	n
-tang3		g
+tang3		g		nu2
 dai4
 mo4		zg
 pei4		g
@@ -32123,7 +32123,7 @@ chi2		zg
 jiang4
 ba4		zg
 shen3
-di4		n		di5
+di4		n		di5,ti4
 di4 xiong5	di4 xiong1	n
 		n
 		n
@@ -32480,7 +32480,7 @@ tan2 tiao4		v
 		n
 		n
 guo1		zg
-qiang2		zg		jiang4,qiang3
+qiang2		zg		jiang4,qiang3,jiang1
 hong2
 mi2		v
 		nz	p
@@ -34137,7 +34137,7 @@ xing4 guan1 xi5	xing4 guan1 xi4	n
 		l
 		l
 		n
-yuan4		v		yuan5
+yuan4		v		yuan5,yuan1
 		i
 		i
 		i
@@ -35732,7 +35732,7 @@ cheng2		v
 cheng2 chu3		v
 		v
 chan4
-meng3		l
+meng3		l		meng2
 		v
 	meng2 meng2 dong3 dong3	l
 lan3		a
@@ -38413,7 +38413,7 @@ hui1		v
 		i
 		v
 		v
-xian2		zg
+xian2		zg		xun2
 yu3		zg
 ai1		v		ai2
 		d
@@ -38654,7 +38654,7 @@ ju4 wei2 ji3 you3		i
 		v
 dao2
 wo3
-ai2		zg
+ai2		zg		ai1
 juan3
 		v
 		n
@@ -39843,7 +39843,7 @@ lao1		v
 		v
 ruan2
 yi4
-xian2
+xian2				xun2
 cheng1		v		cheng5
 		v
 		v
@@ -40133,7 +40133,7 @@ cao1 chi5	cao1 chi2	v
 		v
 qing2		v
 		n
-huan4		g
+huan4		g		guan4
 qin2		v
 		v
 		v
@@ -40260,7 +40260,7 @@ rao3		v
 		vn
 	rao3 rang2	v
 		n
-ti1		zg		zhi4
+ti1		zg		zhi4,ti4
 pan1		v
 		v
 		ns
@@ -40931,7 +40931,7 @@ duo2		zg
 yu3		zg
 chi4		ng
 		n
-ao2		nr
+ao2		nr		ao4
 		nr
 		nr	p
 		nr	p
@@ -41384,7 +41384,7 @@ xiong4		zg
 yi3		zg
 shan4		zg
 zhuo2		zg
-yi4		zg
+yi4		zg		du4
 lian3		zg
 	lian4 cai2	v
 bi4		v
@@ -45703,7 +45703,7 @@ mao4		zg
 song1		zg
 zhe4		ns
 xia2		zg
-you4		n		you2
+you4		n		you2,zhu2
 you4 zi5		n
 you2 mu4		n
 gui4		n		ju3
@@ -47107,7 +47107,7 @@ man4		zg
 jin3		x
 di2		zg		di1
 zhuang1		q
-le4		a		yue4,lao4
+le4		a		yue4,lao4,yao4
 		n
 le4 he1 he1		z
 le4 shan4 hao4 shi1		i
@@ -49051,7 +49051,7 @@ jian4		n
 san1		x
 lü2
 mu2
-mao2		n
+mao2		n		li2
 		n
 tong2
 rong3
@@ -57104,7 +57104,7 @@ lin2		zg
 xu4		zg
 tong2		zg
 yao4
-liao2		n
+liao2		n		lao3
 		n
 shuo4		zg
 xiao1
@@ -59107,7 +59107,7 @@ qi2	xi1	q
 lüe4		zg
 pan1		zg
 yi1		zg
-fan1		q		pan1
+fan1		q		pan1,fan4
 		n
 pan1 yu2		ns	p
 		n
@@ -61543,7 +61543,7 @@ du1 shuai4		n
 		n
 		n
 		v
-pi4	bi4	l
+pi4	bi4	l		bi4
 mu4		ag
 		n
 		n
@@ -61595,7 +61595,7 @@ xia1 zi5		n
 		n
 		n
 qiong2		zg
-ming2		zg
+ming2		zg		mian2
 		v
 man2		v
 fen4
@@ -61861,7 +61861,7 @@ jiao2 qing5		a
 		v
 		nr
 zeng1
-yue1	huo4
+yue1	huo4			huo4
 ba4
 shi2		n		dan4
 		n
@@ -64134,7 +64134,7 @@ huo4
 kuang4		zg
 lü3		zg
 biao1
-rang2		g
+rang2		g		rang3
 xue2	xue4	ng
 		n
 	xue4 ju1	v
@@ -64446,7 +64446,7 @@ wo1 pu4		n
 wa1		n
 wa1 di4		n
 ya4
-yu2		zg
+yu2		zg		dou4
 ju4		g
 qiong2		a
 		n
@@ -68910,7 +68910,7 @@ zhu3
 ju1		zg
 gu3		g
 gang1		x
-ba5		v		ba4
+ba5		v		ba4,pi2
 ba4 le5		y
 ba4 xiu1		v
 ba4 mian3		v
@@ -73925,7 +73925,7 @@ pu2		n
 		n
 dang4		x
 jin3
-hua2		ns	p	hua4
+hua2		ns	p	hua4,hua1
 		ns	p
 		nr	p
 		n
@@ -75798,7 +75798,7 @@ ying2		n
 teng2				te4
 man3		g
 shang1
-shi4		v
+shi4		v		zhe1
 cao2
 chi1		g
 di4
@@ -75999,7 +75999,7 @@ qu2		x		jue2
 jie2
 zhu2
 zhuo1
-xue4		n		xie3
+xue4		n		xie3,xue3
 	xie3 si1	n
 	xie3 shu1	n
 	xie3 qin1	n
@@ -76872,7 +76872,7 @@ zhi4
 		n
 		n
 		n
-ju1		zg
+ju1		zg		ju4
 yi3		zg
 qi2		zg
 gua4		ng
@@ -76907,7 +76907,7 @@ fu4		zg
 		n
 bian3		ag
 kun1
-xiu4		zg
+xiu4		zg		you4
 xiu4
 he4	he2	n
 	he2 mei2	n
@@ -77955,7 +77955,7 @@ xin1		zg
 jue2		ng
 		n
 		n
-ne4		ns
+ne4		ns		na4
 		ns	p
 		z
 you2
@@ -78632,7 +78632,7 @@ hua4
 yu2		g
 die2		n
 		n
-xu1
+xu1				xu3
 pian3	pian2	g
 shi4
 xuan1
@@ -79332,7 +79332,7 @@ ou1		v
 ju4		d
 ya4		v
 		v
-ne4		ns
+ne4		ns		na4
 		ns	p
 		z
 xu3		m
@@ -80039,7 +80039,7 @@ mi2		n		mei4
 		n
 		n
 pian3	pian2	g
-xu1		zg
+xu1		zg		xu3
 mo2		g
 dang3		g
 su4		g
@@ -80678,7 +80678,7 @@ zi1		n
 		n
 	zi1 zhi2	n
 		n
-jia3		nr	p
+jia3		nr	p	jia4
 jia3 si4 dao4		nr	p
 		nr	p1
 jia3 ping2 wa1		nr	p1
@@ -80914,7 +80914,7 @@ ying2		v
 ying2 de2		v
 jin4		g
 gan4
-zang1		n
+zang1		n		zang4
 		n
 		n
 		n
@@ -81287,7 +81287,7 @@ zei2		n
 		n
 		n
 zhi4		g
-jia3		nr	p	gu3
+jia3		nr	p	gu3,jia4
 jia3 si4 dao4		nr	p
 		nr	p1
 jia3 ping2 wa1		nr	p1
@@ -81299,7 +81299,7 @@ hui4		v
 zi1		g
 lin4		v
 lu4		ng
-zang1		n
+zang1		n		zang4
 		n
 		n
 		n
@@ -81909,7 +81909,7 @@ tang4		zg		tang1
 chuo4
 cui3
 lu4
-qu4		n		cu4
+qu4		n		cu4,qu1
 		n
 		n
 		n
@@ -82769,7 +82769,7 @@ zhu4		zg
 rong3
 e4		zg
 ba2
-zhou2		n
+zhou2		n		zhu2
 		n
 		n
 		n
@@ -83327,7 +83327,7 @@ hong1 long1 long2		o
 gu1		n
 ke1		x		ke3
 lu2		x
-zhou2		n		zhou4
+zhou2		n		zhou4,zhu2
 		n
 		n
 		n
@@ -89395,7 +89395,7 @@ xian2 san3		v
 		v
 		a
 		n
-jian1		f		jian4,jian5
+jian1		f		jian4,jian5,gan1
 	jian4 bu4 rong2 fa3	l
 jian4 zuo4		n
 jian4 huo4		d
@@ -89745,7 +89745,7 @@ xian2 san3		v
 		n
 		a
 hong2		g
-jian1		f		jian4,jian5
+jian1		f		jian4,jian5,gan1
 jian1 bu4 rong2 fa4	jian4 bu4 rong2 fa3	l
 jian4 zuo4		n
 jian4 huo4		d
@@ -90258,7 +90258,7 @@ tuo2		nrt
 		n
 		n
 tuo2		zg
-pi2		x		bei1,po1
+pi2		x		bei1,po1,bi4
 fu4		v
 		f
 		f
@@ -90445,7 +90445,7 @@ shan3		ns	p
 		ns	p
 		ns	p2
 sheng1		zg
-zhi4		zg
+zhi4		zg		she4
 pu1
 dou3		a
 		ns
@@ -94415,7 +94415,7 @@ shou3 du1 ji1 chang3		n
 		n
 		n
 kui2		g
-guo2		g
+guo2		g		xu4
 xiang1		ns
 		n
 		z
@@ -97038,7 +97038,7 @@ ma2 fan5	ma2 fan2	an
 		n
 		nr
 		nr
-me5		y
+me5		y		mo2
 mo2		x		me5
 hui1		n
 		n
@@ -97676,7 +97676,7 @@ xiu4
 weng4		zg
 zha1
 nang4		zg
-qi2		a		ji4
+qi2		a		ji4,zhai1
 		nr
 		nr
 		z
@@ -97714,7 +97714,7 @@ zi1		zg
 ji1		g
 ji1		n
 		n
-qi2		a		ji4
+qi2		a		ji4,zhai1
 		nr
 		z
 		nz
@@ -97958,7 +97958,7 @@ jiao1	jiu1
 kan3
 mao2
 yi3
-bu4
+bu4				bu3
 jue2
 tao2
 ti2

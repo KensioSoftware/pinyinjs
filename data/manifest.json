@@ -5,32 +5,32 @@
       "keys": "core.keys",
       "readings": "core.entries",
       "frequencies": "core.freq",
-      "bytes": 221139,
-      "compressedBytes": 71920
+      "bytes": 221480,
+      "compressedBytes": 72029
     },
     "standard": {
       "entries": 66974,
       "keys": "standard.keys",
       "readings": "standard.entries",
       "frequencies": "standard.freq",
-      "bytes": 1419017,
-      "compressedBytes": 391079
+      "bytes": 1419358,
+      "compressedBytes": 391168
     },
     "full": {
-      "entries": 461573,
+      "entries": 461610,
       "keys": "full.keys",
       "readings": "full.entries",
       "frequencies": "full.freq",
-      "bytes": 9380027,
-      "compressedBytes": 2450178
+      "bytes": 9383599,
+      "compressedBytes": 2451854
     }
   },
   "counts": {
     "file": "full.counts",
     "tier": "full",
-    "keys": 723111,
-    "bytes": 766805,
-    "compressedBytes": 250431
+    "keys": 723179,
+    "bytes": 766873,
+    "compressedBytes": 250443
   },
   "script": {
     "file": "script.map",

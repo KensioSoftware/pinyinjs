@@ -63,7 +63,7 @@ describe("readings a reference dictionary gives", () => {
     assertArrayEquals(readingsOf("倡"), ["chàng", "chāng"]);
     assertArrayEquals(readingsOf("岗"), ["gǎng", "gāng", "gàng"]);
     assertArrayEquals(readingsOf("碌"), ["lù", "liù", "lū"]);
-    assertArrayEquals(readingsOf("乐"), ["lè", "yuè", "lào"]);
+    assertArrayEquals(readingsOf("乐"), ["lè", "yuè", "lào", "yào"]);
     assertArrayEquals(readingsOf("澄"), ["chéng", "dèng", "dēng"]);
     assertArrayEquals(readingsOf("亢"), ["kàng", "háng"]);
     assertArrayEquals(readingsOf("癞"), ["lài", "là"]);
@@ -280,6 +280,177 @@ describe("readings a reference dictionary gives", () => {
     assertIdentical(
       convert(dictionary, "他去过宕昌。事情一再延宕。"),
       "Tā qùguo tànchāng. Shìqing yízài yándàng.",
+    );
+  });
+});
+
+describe("readings a 成语 dictionary gives", () => {
+  it("adds an old reading after the ones the sources give", () => {
+    // Given characters a 成语 dictionary reads in a 成语 as no source does
+    // When their readings are listed
+    // Then the sources' default still leads and the old reading follows
+    assertArrayEquals(readingsOf("捱"), ["ái", "āi"]);
+    assertArrayEquals(readingsOf("敖"), ["áo", "ào"]);
+    assertArrayEquals(readingsOf("间"), ["jiān", "jiàn", "jian", "gān"]);
+    assertArrayEquals(readingsOf("华"), ["huá", "huà", "huā"]);
+    assertArrayEquals(readingsOf("擿"), ["tī", "zhì", "tì"]);
+    assertArrayEquals(readingsOf("怨"), ["yuàn", "yuan", "yuān"]);
+    assertArrayEquals(readingsOf("弟"), ["dì", "di", "tì"]);
+    assertArrayEquals(readingsOf("血"), ["xuè", "xiě", "xuě"]);
+    assertArrayEquals(readingsOf("参"), ["cān", "shēn", "cēn", "sān"]);
+    assertArrayEquals(readingsOf("贾"), ["jiǎ", "gǔ", "jià"]);
+    assertArrayEquals(readingsOf("乐"), ["lè", "yuè", "lào", "yào"]);
+    assertArrayEquals(readingsOf("齐"), ["qí", "jì", "zhāi"]);
+    assertArrayEquals(readingsOf("轴"), ["zhóu", "zhòu", "zhú"]);
+    assertArrayEquals(readingsOf("么"), ["me", "ma", "yāo", "mó"]);
+    assertArrayEquals(readingsOf("讷"), ["nè", "nà"]);
+    assertArrayEquals(readingsOf("穰"), ["ráng", "rǎng"]);
+    assertArrayEquals(readingsOf("𫗦"), ["bù", "bǔ"]);
+    assertArrayEquals(readingsOf("帑"), ["tǎng", "nú"]);
+    assertArrayEquals(readingsOf("罢"), ["ba", "bà", "pí"]);
+  });
+
+  it("gives the 繁體 form the old reading its 简体 form gets", () => {
+    // Given 繁體 characters with Unihan entries of their own
+    // When their readings are listed
+    // Then each has the reading its 简体 form was given
+    assertArrayIncludes(readingsOf("間"), "gān");
+    assertArrayIncludes(readingsOf("華"), "huā");
+    assertArrayIncludes(readingsOf("參"), "sān");
+    assertArrayIncludes(readingsOf("賈"), "jià");
+    assertArrayIncludes(readingsOf("樂"), "yào");
+    assertArrayIncludes(readingsOf("齊"), "zhāi");
+    assertArrayIncludes(readingsOf("軸"), "zhú");
+    assertArrayIncludes(readingsOf("麼"), "mó");
+    assertArrayIncludes(readingsOf("訥"), "nà");
+    assertArrayIncludes(readingsOf("諝"), "xǔ");
+    assertArrayIncludes(readingsOf("贓"), "zàng");
+    assertArrayIncludes(readingsOf("撏"), "xún");
+  });
+
+  it("keeps a common character's one reading where the old one is a word's", () => {
+    // Given common characters whose old reading a 成语 dictionary gives in a few 成语
+    // When their readings are listed
+    // Then each keeps its one reading, so it stays certain standing alone
+    for (const [character, reading] of [
+      ["知", "zhī"],
+      ["被", "bèi"],
+      ["景", "jǐng"],
+      ["乡", "xiāng"],
+      ["告", "gào"],
+      ["射", "shè"],
+      ["岂", "qǐ"],
+      ["荼", "tú"],
+      ["垒", "lěi"],
+      ["远", "yuǎn"],
+      ["蹦", "bèng"],
+      ["抚", "fǔ"],
+      ["锡", "xī"],
+      ["札", "zhá"],
+      ["偎", "wēi"],
+    ] as const) {
+      assertArrayEquals(readingsOf(character), [reading]);
+    }
+    assertArrayEquals(readingsOf("长"), ["zhǎng", "cháng"]);
+  });
+
+  it("reads a 成语 in a sentence with its old reading", () => {
+    // Given sentences holding 成语 a 成语 dictionary reads with an old reading
+    // When they are converted
+    // Then each 成语 takes that reading
+    assertIdentical(
+      convert(dictionary, "他被发左衽，被坚执锐。"),
+      "Tā pīfàzuǒrèn, pījiānzhíruì.",
+    );
+    assertIdentical(
+      convert(dictionary, "他靡然乡风，心乡往之。"),
+      "Tā mǐránxiàngfēng, xīnxiàngwǎngzhī.",
+    );
+    assertIdentical(
+      convert(dictionary, "急景流年，暮景残光。"),
+      "Jíyǐngliúnián, mùyǐngcánguāng.",
+    );
+    assertIdentical(
+      convert(dictionary, "他知不诈愚，知小谋大。"),
+      "Tā zhìbúzhàyú, zhìxiǎomóudà.",
+    );
+    assertIdentical(
+      convert(dictionary, "献可替不，臣之职也。"),
+      "Xiànkětìfǒu, chén zhī zhí yě.",
+    );
+    assertIdentical(
+      convert(dictionary, "傍观者清，当局者迷。"),
+      "Pángguānzhěqīng, dāngjúzhěmí.",
+    );
+    assertIdentical(
+      convert(dictionary, "他们疲于奔命，罢于奔命。"),
+      "Tāmen píyúbēnmìng, píyúbēnmìng.",
+    );
+    assertIdentical(
+      convert(dictionary, "人生半间不界。此人谏争如流。"),
+      "Rénshēng bàngānbúgà. Cǐrén jiànzhèngrúliú.",
+    );
+    assertIdentical(
+      convert(dictionary, "他朴讷诚笃。相濡以沫，相呴相濡。"),
+      "Tā pǔnàchéngdǔ. Xiāngrúyǐmò, xiāngxūxiāngrú.",
+    );
+  });
+
+  it("reads a 成语 the corpus read from everyday readings the old way", () => {
+    // Given 成语 the phrase corpus reads from each character's default
+    // When they are looked up
+    // Then each takes the 成语 dictionary's reading
+    assertArrayEquals(readingOf("乐山乐水"), ["yào", "shān", "yào", "shuǐ"]);
+    assertArrayEquals(readingOf("夜行被绣"), ["yè", "xíng", "pī", "xiù"]);
+    assertArrayEquals(readingOf("千乘万骑"), ["qiān", "shèng", "wàn", "jì"]);
+    assertArrayEquals(readingOf("善贾而沽"), ["shàn", "jià", "ér", "gū"]);
+    assertArrayEquals(readingOf("齐心涤虑"), ["zhāi", "xīn", "dí", "lǜ"]);
+    assertArrayEquals(readingOf("罪人不帑"), ["zuì", "rén", "bù", "nú"]);
+    assertArrayEquals(readingOf("诗肠鼓吹"), ["shī", "cháng", "gǔ", "chuì"]);
+    assertArrayEquals(readingOf("擿埴索涂"), ["tì", "zhí", "suǒ", "tú"]);
+    assertArrayEquals(readingOf("摘山煮海"), ["tì", "shān", "zhǔ", "hǎi"]);
+  });
+
+  it("keeps the 成语 the corpus already reads the old way", () => {
+    // Given 成语 the sources already read with the old reading
+    // When they are looked up
+    // Then each keeps that reading
+    assertArrayEquals(readingOf("神荼郁垒"), ["shēn", "shū", "yù", "lǜ"]);
+    assertArrayEquals(readingOf("岂弟君子"), ["kǎi", "tì", "jūn", "zǐ"]);
+    assertArrayEquals(readingOf("姑射神人"), ["gū", "yè", "shén", "rén"]);
+    assertArrayEquals(readingOf("告朔饩羊"), ["gù", "shuò", "xì", "yáng"]);
+    assertArrayEquals(readingOf("拔来报往"), ["bá", "lái", "fù", "wǎng"]);
+  });
+
+  it("keeps the current reading of a 成语 in everyday use", () => {
+    // Given 成语 a 成语 dictionary reads the old way and current use does not
+    // When text using them is converted
+    // Then each keeps the reading it has now
+    assertIdentical(
+      convert(dictionary, "他不远万里而来。春华秋实。身无长物。"),
+      "Tā bùyuǎnwànlǐ ér lái. Chūnhuáqiūshí. Shēnwúchángwù.",
+    );
+    assertIdentical(
+      convert(dictionary, "痴呆懵懂。民穷财匮。"),
+      "Chīdāiměngdǒng. Mínqióngcáikuì.",
+    );
+  });
+
+  it("keeps the everyday readings of the characters outside their 成语", () => {
+    // Given the characters the old readings were added to, in everyday words
+    // When text using them is converted
+    // Then each reads as it did
+    assertIdentical(
+      convert(dictionary, "我知道他被骗了。家乡的景色很美。"),
+      "Wǒ zhīdào tā bèi piànle. Jiāxiāng de jǐngsè hěn měi.",
+    );
+    assertIdentical(
+      convert(dictionary, "他骑马。他杀了人。他们在争论。"),
+      "Tā qímǎ. Tāshāle rén. Tāmen zài zhēnglùn.",
+    );
+    assertIdentical(
+      convert(dictionary, "这是乐山的风景。县城很远。"),
+      "Zhè shì Lèshān de fēngjǐng. Xiànchéng hěn yuǎn.",
     );
   });
 });
