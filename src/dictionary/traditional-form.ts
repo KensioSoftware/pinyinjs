@@ -11,7 +11,12 @@ import type { CedictEntry } from "../sources/cedict.js";
 import type { Syllable } from "../syllable/syllable.js";
 import { sensesForReading } from "./reading-agreement.js";
 import type { ReadCharacters } from "./reading.js";
-import type { TraditionalTable } from "./traditional.js";
+import type { WordSources } from "./merge-types.js";
+
+/**
+ * What a 繁體 form is settled from where CC-CEDICT is silent.
+ */
+type ScriptSources = Pick<WordSources, "traditional" | "givenTraditional">;
 
 /**
  * The 繁體 form of one entry, and what the merge counts about it.
@@ -28,13 +33,18 @@ export interface TraditionalForm {
 
 /**
  * Settle all of it for one word.
+ *
+ * Where CC-CEDICT lacks the word, a 繁體 form a reference dictionary prints
+ * replaces the derivation. 岳 is 嶽 where it means a mountain and stays 岳 as
+ * a surname and in 岳父. All of them read `yuè`, so only the word can say
+ * which form a 成语 takes.
  */
 export function traditionalFormOf(
   word: string,
   cedictEntries: readonly CedictEntry[],
   reading: readonly Syllable[],
   aligned: readonly ReadCharacters[] | undefined,
-  traditional: TraditionalTable,
+  { traditional, givenTraditional }: ScriptSources,
 ): TraditionalForm {
   let isDerived = false;
   // Which sense matters: 万 is 萬 when read wàn but stays 万 when read mò, and
@@ -49,7 +59,9 @@ export function traditionalFormOf(
     // where the corpus overwhelmingly writes 裡. Both are the same character
     // with the same reading, and a key written in the form the lookup path
     // normalises *away from* can never be found — see the note below.
-    hant = toCanonicalGlyphs(traditional.convert(aligned ?? []));
+    hant = toCanonicalGlyphs(
+      givenTraditional.get(word) ?? traditional.convert(aligned ?? []),
+    );
     isDerived = hant !== word;
   } else {
     hant = toCanonicalGlyphs(sense.traditional);

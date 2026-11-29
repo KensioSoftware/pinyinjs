@@ -4,21 +4,29 @@ import {
   assertArrayEquals,
   assertArrayIncludes,
   assertArrayIncludesAll,
+  assertArrayLength,
   assertIdentical,
 } from "@kensio/smartass";
 import { describe, it } from "vitest";
 
 import { convert } from "../decode/convert.js";
+import { toScript } from "../decode/script.js";
 import { writeSyllable } from "../syllable/syllable.js";
 import {
   characterSyllable,
   withReferenceReadings,
 } from "./character-defaults.js";
 import { fileSource } from "./node-source.js";
-import { loadDictionary } from "./source.js";
+import { loadDictionary, loadScriptTables } from "./source.js";
 
 const dataDirectory = fileURLToPath(new URL("../../data", import.meta.url));
 const dictionary = await loadDictionary(fileSource(dataDirectory), "full");
+const tables = await loadScriptTables(fileSource(dataDirectory));
+
+/** A 简体 text in Taiwan's 繁體. */
+function toTaiwan(text: string): string {
+  return toScript(dictionary, tables, text, { to: "zh-Hant-TW", from: "Hans" });
+}
 
 /** Every reading the dictionary gives a character, most likely first. */
 function readingsOf(character: string): readonly string[] {
@@ -452,6 +460,64 @@ describe("readings a 成语 dictionary gives", () => {
       convert(dictionary, "这是乐山的风景。县城很远。"),
       "Zhè shì Lèshān de fēngjǐng. Xiànchéng hěn yuǎn.",
     );
+  });
+});
+
+describe("繁體 forms a 成语 dictionary gives", () => {
+  it("writes 崧生岳降 as 崧生嶽降", () => {
+    // Given a 成语 whose 岳 is a mountain
+    // When it is converted to 繁體
+    // Then 岳 is 嶽, and the reading is the one the corpus gives
+    assertIdentical(toTaiwan("崧生岳降"), "崧生嶽降");
+    assertArrayEquals(readingOf("崧生岳降"), ["sōng", "shēng", "yuè", "jiàng"]);
+  });
+
+  it("writes 川渟岳峙 as 川渟嶽峙", () => {
+    // Given a 成语 the phrase corpus reads with 渟 as tīng
+    // When it is converted to 繁體 and looked up
+    // Then 岳 is 嶽 and 渟 is tíng
+    assertIdentical(toTaiwan("川渟岳峙"), "川渟嶽峙");
+    assertArrayEquals(readingOf("川渟岳峙"), ["chuān", "tíng", "yuè", "zhì"]);
+  });
+
+  it("writes 渊渟岳立 as 淵渟嶽立", () => {
+    // Given a 成语 whose 岳 is a mountain
+    // When it is converted to 繁體
+    // Then 岳 is 嶽, and the reading is the one the corpus gives
+    assertIdentical(toTaiwan("渊渟岳立"), "淵渟嶽立");
+    assertArrayEquals(readingOf("渊渟岳立"), ["yuān", "tíng", "yuè", "lì"]);
+  });
+
+  it("writes 负山戴岳 as 負山戴嶽", () => {
+    // Given a 成语 no source has
+    // When it is converted to 繁體 and looked up
+    // Then 岳 is 嶽 and the word has the printed reading
+    assertIdentical(toTaiwan("负山戴岳"), "負山戴嶽");
+    assertArrayEquals(readingOf("负山戴岳"), ["fù", "shān", "dài", "yuè"]);
+  });
+
+  it("finds each 成语 under its 繁體 form", () => {
+    // Given the 繁體 forms the 成语 dictionary gives
+    // When they are looked up
+    // Then each reads as its 简体 entry does
+    for (const [hant, hans] of [
+      ["崧生嶽降", "崧生岳降"],
+      ["川渟嶽峙", "川渟岳峙"],
+      ["淵渟嶽立", "渊渟岳立"],
+      ["負山戴嶽", "负山戴岳"],
+    ] as const) {
+      assertArrayEquals(readingOf(hant), readingOf(hans));
+      assertArrayLength(readingOf(hant), 4);
+    }
+  });
+
+  it("keeps 岳 as 岳 for the surname and in 岳父", () => {
+    // Given 岳 outside these 成语
+    // When it is converted to 繁體
+    // Then it stays 岳
+    assertIdentical(toTaiwan("岳父"), "岳父");
+    assertIdentical(toTaiwan("岳飞"), "岳飛");
+    assertIdentical(toTaiwan("五岳"), "五嶽");
   });
 });
 

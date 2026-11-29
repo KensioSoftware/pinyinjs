@@ -14,6 +14,8 @@
 export interface ReferenceReadings {
   readonly characters: ReadonlyMap<string, readonly string[]>;
   readonly words: ReadonlyMap<string, readonly string[]>;
+  /** 繁體 forms, by 简体 word, for words CC-CEDICT does not pair. */
+  readonly traditional: ReadonlyMap<string, string>;
 }
 
 /**
@@ -226,12 +228,13 @@ const CHARACTER_READINGS: ReadonlyMap<string, readonly string[]> = new Map([
  * reading of the character. A 成语 in everyday use keeps the reading it has
  * now (不远万里, 春华秋实, 含英咀华, 痴呆懵懂, 民穷财匮, 身无长物 and the
  * two 睥睨 phrases). 诗肠鼓吹 is here for 肠, which the phrase corpus reads
- * `chá`.
+ * `chá`, and 川渟岳峙 for 渟, which it reads `tīng`.
  */
 const WORD_READINGS: ReadonlyMap<string, readonly string[]> = new Map([
   ["半间不界", ["bàn", "gān", "bù", "gà"]],
   ["不间不界", ["bù", "gān", "bù", "gà"]],
   ["佁儗", ["chì", "yì"]],
+  ["川渟岳峙", ["chuān", "tíng", "yuè", "zhì"]],
   ["粢饭", ["cī", "fàn"]],
   ["道碴", ["dào", "zhǎ"]],
   ["螲𬠅", ["dié", "dāng"]],
@@ -242,6 +245,7 @@ const WORD_READINGS: ReadonlyMap<string, readonly string[]> = new Map([
   ["发擿奸伏", ["fā", "tì", "jiān", "fú"]],
   ["发隐摘伏", ["fā", "yǐn", "tì", "fú"]],
   ["繁华损枝", ["fán", "huā", "sǔn", "zhī"]],
+  ["负山戴岳", ["fù", "shān", "dài", "yuè"]],
   ["附赘县疣", ["fù", "zhuì", "xuán", "yóu"]],
   ["岗尖", ["gàng", "jiān"]],
   ["岗口儿甜", ["gàng", "kǒu", "r5", "tián"]],
@@ -335,9 +339,26 @@ const WORD_READINGS: ReadonlyMap<string, readonly string[]> = new Map([
 ]);
 
 /**
+ * 繁體 forms a 成语 dictionary gives for words CC-CEDICT does not have, where
+ * converting the word character by character writes the wrong one.
+ *
+ * 岳 is 嶽 where it means a mountain and stays 岳 as a surname and in 岳父.
+ * Both read `yuè`, so neither the character table nor the reading can tell
+ * them apart. CC-CEDICT pairs 五岳 and 山岳 with 嶽 itself, and these 成语
+ * are the ones it does not have.
+ */
+const TRADITIONAL_FORMS: ReadonlyMap<string, string> = new Map([
+  ["川渟岳峙", "川渟嶽峙"],
+  ["负山戴岳", "負山戴嶽"],
+  ["崧生岳降", "崧生嶽降"],
+  ["渊渟岳立", "淵渟嶽立"],
+]);
+
+/**
  * The readings the build adds to the sources.
  */
 export const REFERENCE_READINGS: ReferenceReadings = {
   characters: CHARACTER_READINGS,
   words: WORD_READINGS,
+  traditional: TRADITIONAL_FORMS,
 };
