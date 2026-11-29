@@ -128,6 +128,8 @@ export interface WordSources {
   readonly names: NameLookup;
   readonly unihanReadings: ReadonlyMap<string, UnihanReadings>;
   readonly traditional: TraditionalTable;
+  /** 繁體 forms a reference dictionary gives for words CC-CEDICT lacks. */
+  readonly givenTraditional: ReadonlyMap<string, string>;
   readonly defaults: ReadonlyMap<string, readonly Syllable[]>;
   readonly moe: ReadonlyMap<string, readonly MoeReading[]>;
 }

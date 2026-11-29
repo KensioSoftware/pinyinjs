@@ -29,7 +29,6 @@ export function mergeWord(word: string, sources: WordSources): MergedWord {
     jieba,
     nameMass,
     names,
-    traditional,
     defaults,
   } = sources;
 
@@ -63,13 +62,13 @@ export function mergeWord(word: string, sources: WordSources): MergedWord {
   const reading = settled.reading;
   const aligned = settled.aligned;
 
-  // ── 繁體: taken from CC-CEDICT, derived where it is silent ─
+  // ── 繁體: from CC-CEDICT, else given or derived ─────────
   const form = traditionalFormOf(
     word,
     cedictEntries,
     reading,
     aligned,
-    traditional,
+    sources,
   );
   const { senses, hant, hantVariants, isDerived } = form;
 

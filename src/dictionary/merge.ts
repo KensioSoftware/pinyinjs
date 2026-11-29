@@ -71,6 +71,7 @@ export function mergeSources(sources: MergeSources): MergeResult {
     names: nameLookupOf(sources.jieba, cedictByWord, givenNames),
     unihanReadings: sources.unihanReadings,
     traditional,
+    givenTraditional: sources.reference?.traditional ?? new Map(),
     defaults,
     moe: sources.moe ?? new Map(),
   };
