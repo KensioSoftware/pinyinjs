@@ -14,7 +14,7 @@ import type { ReadCharacters } from "./reading.js";
 import type { WordSources } from "./merge-types.js";
 
 /**
- * What a 繁體 form is settled from where CC-CEDICT is silent.
+ * What a 繁體 form is settled from besides CC-CEDICT.
  */
 type ScriptSources = Pick<WordSources, "traditional" | "givenTraditional">;
 
@@ -34,10 +34,10 @@ export interface TraditionalForm {
 /**
  * Settle all of it for one word.
  *
- * Where CC-CEDICT lacks the word, a 繁體 form a reference dictionary prints
- * replaces the derivation. 岳 is 嶽 where it means a mountain and stays 岳 as
- * a surname and in 岳父. All of them read `yuè`, so only the word can say
- * which form a 成语 takes.
+ * A 繁體 form a reference dictionary prints replaces both the derivation and
+ * CC-CEDICT's form. 岳 is 嶽 where it means a mountain and stays 岳 as a
+ * surname and in 岳父. All of them read `yuè`, so only the word can say which
+ * form a 成语 takes. CC-CEDICT writes 矢志 as 矢誌 and Taiwan writes 矢志.
  */
 export function traditionalFormOf(
   word: string,
@@ -53,18 +53,17 @@ export function traditionalFormOf(
   const senses = sensesForReading(word, cedictEntries, reading);
   const sense = senses[0];
   let hant: string;
+  const given = givenTraditional.get(word);
   if (sense === undefined) {
     // Canonicalised because the derivation settles each word against Unihan's
     // variant lists with no single standard behind it, so 里 derives as 裏
     // where the corpus overwhelmingly writes 裡. Both are the same character
     // with the same reading, and a key written in the form the lookup path
     // normalises *away from* can never be found — see the note below.
-    hant = toCanonicalGlyphs(
-      givenTraditional.get(word) ?? traditional.convert(aligned ?? []),
-    );
+    hant = toCanonicalGlyphs(given ?? traditional.convert(aligned ?? []));
     isDerived = hant !== word;
   } else {
-    hant = toCanonicalGlyphs(sense.traditional);
+    hant = toCanonicalGlyphs(given ?? sense.traditional);
   }
 
   // Other spellings of the same word, so that a 繁體 reader of either finds

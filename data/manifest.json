@@ -13,35 +13,35 @@
       "keys": "standard.keys",
       "readings": "standard.entries",
       "frequencies": "standard.freq",
-      "bytes": 1419358,
-      "compressedBytes": 391168
+      "bytes": 1419400,
+      "compressedBytes": 391333
     },
     "full": {
-      "entries": 461611,
+      "entries": 461647,
       "keys": "full.keys",
       "readings": "full.entries",
       "frequencies": "full.freq",
-      "bytes": 9383649,
-      "compressedBytes": 2451588
+      "bytes": 9386601,
+      "compressedBytes": 2452201
     }
   },
   "counts": {
     "file": "full.counts",
     "tier": "full",
-    "keys": 723183,
-    "bytes": 766877,
-    "compressedBytes": 250502
+    "keys": 723243,
+    "bytes": 766937,
+    "compressedBytes": 250436
   },
   "script": {
     "file": "script.map",
-    "toTraditional": 5938,
-    "toSimplified": 6109,
-    "traditionalWords": 2395,
-    "simplifiedWords": 603,
-    "hansOnly": 5812,
-    "hantOnly": 5565,
-    "bytes": 289175,
-    "compressedBytes": 99083
+    "toTraditional": 5940,
+    "toSimplified": 6110,
+    "traditionalWords": 2592,
+    "simplifiedWords": 612,
+    "hansOnly": 5811,
+    "hantOnly": 5566,
+    "bytes": 295045,
+    "compressedBytes": 100943
   },
   "sources": [
     "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip",

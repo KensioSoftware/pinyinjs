@@ -519,6 +519,94 @@ describe("繁體 forms a 成语 dictionary gives", () => {
     assertIdentical(toTaiwan("岳飞"), "岳飛");
     assertIdentical(toTaiwan("五岳"), "五嶽");
   });
+
+  it("writes the form each 成语 means where a character has several", () => {
+    // Given 成语 whose characters' commonest 繁體 forms are the wrong ones
+    // When they are converted to Taiwan's 繁體
+    // Then each takes the form its meaning calls for
+    for (const [hans, hant] of [
+      ["女大须嫁", "女大須嫁"],
+      ["老医少卜", "老醫少卜"],
+      ["倒置干戈", "倒置干戈"],
+      ["倒载干戈", "倒載干戈"],
+      ["匣里龙吟", "匣裡龍吟"],
+      ["旷若发蒙", "曠若發矇"],
+      ["回肠九转", "迴腸九轉"],
+      ["家无斗储", "家無斗儲"],
+      ["朱颜鹤发", "朱顏鶴髮"],
+      ["凤凰于飞", "鳳凰于飛"],
+      ["相生相克", "相生相剋"],
+      ["了若指掌", "瞭若指掌"],
+      ["解铃须用系铃人", "解鈴須用繫鈴人"],
+    ] as const) {
+      assertIdentical(toTaiwan(hans), hant);
+    }
+  });
+
+  it("writes 成语 no source has, at the readings the book gives", () => {
+    // Given 成语 the sources lack, which the decoder used to split
+    // When they are converted and looked up
+    // Then each has its 繁體 form and its printed reading
+    assertIdentical(toTaiwan("志冲斗牛"), "志沖斗牛");
+    assertArrayEquals(readingOf("志冲斗牛"), ["zhì", "chōng", "dǒu", "niú"]);
+    assertIdentical(toTaiwan("前仆后起"), "前仆後起");
+    assertArrayEquals(readingOf("前仆后起"), ["qián", "pū", "hòu", "qǐ"]);
+    assertIdentical(toTaiwan("兔尽狗烹"), "兔盡狗烹");
+    assertIdentical(toTaiwan("救人须救彻"), "救人須救徹");
+    assertIdentical(toTaiwan("三瓦四舍"), "三瓦四舍");
+    assertIdentical(toTaiwan("于思于思"), "于思于思");
+  });
+
+  it("writes 馀 as 餘 in the 成语 that keep it", () => {
+    // Given 成语 the book writes with 馀
+    // When they are converted to 繁體
+    // Then 馀 is 餘 and the characters around it are converted too
+    assertIdentical(toTaiwan("馀勇可贾"), "餘勇可賈");
+    assertIdentical(toTaiwan("遗风馀烈"), "遺風餘烈");
+  });
+
+  it("settles a 成语 through a shorter word the decoder finds in it", () => {
+    // Given 成语 the decoder splits at 系铃人, 冲霄, 轮回 and 矢志
+    // When they are converted to 繁體
+    // Then the shorter word's form carries the 成语
+    assertIdentical(toTaiwan("解铃还仗系铃人"), "解鈴還仗繫鈴人");
+    assertIdentical(toTaiwan("怒气冲霄"), "怒氣沖霄");
+    assertIdentical(toTaiwan("生死轮回"), "生死輪迴");
+    assertIdentical(toTaiwan("矢志不屈"), "矢志不屈");
+    assertIdentical(toTaiwan("心折首肯"), "心折首肯");
+  });
+
+  it("puts Taiwan's form ahead of CC-CEDICT's and keeps CC-CEDICT's a key", () => {
+    // Given words CC-CEDICT pairs with a form Taiwan does not write
+    // When they are converted, and CC-CEDICT's form is looked up
+    // Then Taiwan's form is written, and CC-CEDICT's still finds the word
+    assertIdentical(toTaiwan("矢志"), "矢志");
+    assertIdentical(toTaiwan("心折"), "心折");
+    assertIdentical(toTaiwan("轮回"), "輪迴");
+    assertArrayEquals(readingOf("矢誌"), readingOf("矢志"));
+    assertArrayEquals(readingOf("輪回"), readingOf("轮回"));
+  });
+
+  it("leaves the everyday words that share these characters alone", () => {
+    // Given words where the commonest form is the right one
+    // When they are converted to 繁體
+    // Then they keep it
+    for (const [hans, hant] of [
+      ["斗牛", "鬥牛"],
+      ["回肠", "回腸"],
+      ["头发", "頭髮"],
+      ["萝卜", "蘿蔔"],
+      ["必须", "必須"],
+      ["胡须", "鬍鬚"],
+      ["干杯", "乾杯"],
+      ["里面", "裡面"],
+      ["采访", "採訪"],
+      ["一见钟情", "一見鍾情"],
+      ["钟表", "鐘錶"],
+    ] as const) {
+      assertIdentical(toTaiwan(hans), hant);
+    }
+  });
 });
 
 describe("adding reference readings to the character defaults", () => {
