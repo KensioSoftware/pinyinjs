@@ -555,6 +555,20 @@ describe("繁體 forms a 成语 dictionary gives", () => {
     assertIdentical(toTaiwan("救人须救彻"), "救人須救徹");
     assertIdentical(toTaiwan("三瓦四舍"), "三瓦四舍");
     assertIdentical(toTaiwan("于思于思"), "于思于思");
+    assertArrayEquals(readingOf("于思于思"), ["yú", "sāi", "yú", "sāi"]);
+  });
+
+  it("reads a character at the sense its 繁體 form writes", () => {
+    // Given 成语 whose 繁體 form fixes 发 as 髮 and 症 as 癥
+    // When they are looked up
+    // Then 髮 reads fà and 癥 reads zhēng
+    assertArrayEquals(readingOf("丝发之功"), ["sī", "fà", "zhī", "gōng"]);
+    assertArrayEquals(readingOf("絲髮之功"), ["sī", "fà", "zhī", "gōng"]);
+    assertArrayEquals(readingOf("黄发鲐背"), ["huáng", "fà", "tái", "bèi"]);
+    assertArrayEquals(readingOf("戴髮含齒"), ["dài", "fà", "hán", "chǐ"]);
+    assertArrayEquals(readingOf("洞见症结"), ["dòng", "jiàn", "zhēng", "jié"]);
+    assertIdentical(toTaiwan("丝发之功"), "絲髮之功");
+    assertIdentical(toTaiwan("黄发鲐背"), "黃髮鮐背");
   });
 
   it("writes 馀 as 餘 in the 成语 that keep it", () => {
@@ -585,6 +599,14 @@ describe("繁體 forms a 成语 dictionary gives", () => {
     assertIdentical(toTaiwan("轮回"), "輪迴");
     assertArrayEquals(readingOf("矢誌"), readingOf("矢志"));
     assertArrayEquals(readingOf("輪回"), readingOf("轮回"));
+  });
+
+  it("keeps the spelling the derivation gives a key", () => {
+    // Given a 成语 whose characters convert one at a time to 豐富多採
+    // When that spelling is looked up
+    // Then it finds the word, which is now written 豐富多采
+    assertIdentical(toTaiwan("丰富多采"), "豐富多采");
+    assertArrayEquals(readingOf("豐富多採"), readingOf("丰富多采"));
   });
 
   it("leaves the everyday words that share these characters alone", () => {

@@ -2264,7 +2264,7 @@ describe("the examples in docs/", () => {
     it("counts keys rather than entries", () => {
       // `Dictionary.size` counts keys and is a plain number getter; the
       // rule's Map and Set assertions do not apply to it.
-      assertIdentical(dictionary.size, 723_243);
+      assertIdentical(dictionary.size, 723_409);
     });
 
     it("returns undefined for a word it does not have", () => {
@@ -2309,7 +2309,7 @@ describe("the examples in docs/", () => {
       );
       // `Dictionary.size` counts keys and is a plain number getter; the
       // rule's Map and Set assertions do not apply to it.
-      assertIdentical(standard.size, 98_000);
+      assertIdentical(standard.size, 98_001);
       assertIdentical(convert(standard, "银行"), "yínháng");
       assertIdentical(convert(standard, "我要去北京。"), "Wǒ yào qù Běijīng.");
     });

@@ -27,7 +27,10 @@ export interface TraditionalForm {
   readonly hant: string;
   /** Other 繁體 spellings a source writes of the same word. */
   readonly hantVariants: readonly string[];
-  /** Whether `hant` was derived rather than taken from CC-CEDICT. */
+  /**
+   * Whether `hant` was derived from the characters, as against taken from
+   * CC-CEDICT or a reference dictionary.
+   */
   readonly isDerived: boolean;
 }
 
@@ -47,6 +50,7 @@ export function traditionalFormOf(
   { traditional, givenTraditional }: ScriptSources,
 ): TraditionalForm {
   let isDerived = false;
+  let replaced: string | undefined;
   // Which sense matters: 万 is 萬 when read wàn but stays 万 when read mò, and
   // CC-CEDICT carries both as separate entries. Taking whichever came first
   // in the file would pair the chosen reading with another sense's script.
@@ -60,8 +64,14 @@ export function traditionalFormOf(
     // where the corpus overwhelmingly writes 裡. Both are the same character
     // with the same reading, and a key written in the form the lookup path
     // normalises *away from* can never be found — see the note below.
-    hant = toCanonicalGlyphs(given ?? traditional.convert(aligned ?? []));
-    isDerived = hant !== word;
+    const derived = toCanonicalGlyphs(traditional.convert(aligned ?? []));
+    hant = given === undefined ? derived : toCanonicalGlyphs(given);
+    isDerived = given === undefined && hant !== word;
+    // The spelling the derivation gives stays a key when a given form replaces
+    // it, so 豐富多採 still finds 丰富多采.
+    if (derived !== word) {
+      replaced = derived;
+    }
   } else {
     hant = toCanonicalGlyphs(given ?? sense.traditional);
   }
@@ -86,6 +96,7 @@ export function traditionalFormOf(
   const hantVariants = [
     ...new Set([
       ...senses.map((other) => toCanonicalGlyphs(other.traditional)),
+      ...(replaced === undefined ? [] : [replaced]),
       toCanonicalGlyphs(word),
     ]),
   ].filter((form) => form !== hant && form !== word);
