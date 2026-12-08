@@ -151,7 +151,7 @@ convert(dictionary, "2万人"); // "liǎng wàn rén", as 20,000 is 两万
 Exceptions use 二 when the digit labels a month, day, number, floor, route, class or period (月, 日, 号, 楼, 路, 班 and 期). Ordinals preceded by 第 also use 二. 十 and 百 keep the forms 二十 and 二百.
 
 ```ts
-convert(dictionary, "2月"); // "èr yuè", February
+convert(dictionary, "2月"); // "èryuè", February
 convert(dictionary, "2号"); // "èr hào", the second of the month
 convert(dictionary, "第2次"); // "dì èr cì", an ordinal names a position
 convert(dictionary, "12个"); // "shí'èr gè", a 2 inside a larger number
@@ -189,7 +189,7 @@ A four-digit number without 年 is read as a quantity. For example, `他生于19
 
 Currency expressions such as `$5` and `￥100` are preserved. The converter does not infer a currency name from the symbol.
 
-Dashed and slashed dates are preserved, and phone numbers do not automatically select `yāo`. Dates written with 年月日 use the normal number rules. For example, 三月 is `sān yuè` and 三十一日 is `sānshíyī rì`.
+Dashed and slashed dates are preserved, and phone numbers do not automatically select `yāo`. Dates written with 年月日 use the normal number rules. A month is one word with its 月, and a day is a number and 日 or 号 apart. For example, 三月 and 3月 are `sānyuè`, and 三十一日 is `sānshíyī rì`.
 
 <a id="how-this-is-measured"></a>
 

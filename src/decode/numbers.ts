@@ -8,6 +8,7 @@ import { isSpaced, numberPieces, runEdge } from "./number-pieces.js";
  * whether a space belongs between them. That is all this does.
  */
 import { type NumeralSegment, saidNumeral } from "../numerals/text.js";
+import { isMonthNumber, surroundingsOf } from "./number-context.js";
 import { surroundingCharacters, type TextRun } from "./runs.js";
 import type { ScoredWord } from "./word.js";
 import type { SandhiOptions } from "./sandhi.js";
@@ -25,27 +26,45 @@ export interface RunContext {
   readonly after: {
     readonly character: string;
     readonly syllable: Syllable | undefined;
+    /** The first word the run after was decoded to, where it is Han. */
+    readonly word?: string | undefined;
+  };
+  /**
+   * The character before the run and the syllable it was read as, where the
+   * run follows Han. The 月 of 10月1日 is what makes the 1 a date.
+   */
+  readonly before?: {
+    readonly character: string;
+    readonly syllable: Syllable | undefined;
   };
   /** Whether pinyin was written immediately before this run. */
   readonly isAfterHan: boolean;
 }
 
 /**
- * What surrounds a run once it has been decoded: the character after it, and
- * the syllable that character is read as.
+ * What surrounds a run once it has been decoded: the characters either side of
+ * it, and the syllables those characters are read as.
  *
- * The syllable is the one part of a number's context that a decode has to
- * supply, and it is what a 一 ending the number assimilates to.
+ * The syllables are the part of a number's context that a decode has to
+ * supply. The one after is what a 一 ending the number assimilates to, and the
+ * one before stands beside the number when the sandhi pass asks what precedes
+ * it.
  */
 export function surrounding(
   runs: readonly TextRun[],
   decoded: readonly (readonly ScoredWord[])[],
   at: number,
 ): RunContext {
+  const characters = surroundingCharacters(runs, at);
   return {
     after: {
-      character: surroundingCharacters(runs, at).following,
+      character: characters.following,
       syllable: decoded[at + 1]?.[0]?.word.reading[0],
+      word: decoded[at + 1]?.[0]?.word.text,
+    },
+    before: {
+      character: characters.preceding,
+      syllable: decoded[at - 1]?.at(-1)?.word.reading.at(-1),
     },
     isAfterHan: runs[at - 1]?.isHan === true,
   };
@@ -74,24 +93,30 @@ export function writeNumbers(
   const pieces: ConvertedPiece[] = [];
   let before = runEdge(context.isAfterHan);
 
-  for (const segment of segments) {
+  for (const [index, segment] of segments.entries()) {
     if (isSpaced(before, segment.text)) {
       pieces.push(plainPiece(" "));
     }
-    pieces.push(
-      ...(segment.reading === undefined
-        ? [sourcePiece(segment.text)]
-        : numberPieces(
-            saidNumeral(segment, context.after.syllable, options.sandhi),
-            segment,
-            written,
-          )),
-    );
+    if (segment.reading === undefined) {
+      pieces.push(sourcePiece(segment.text));
+    } else {
+      const around = surroundingsOf(context, index, segments.length);
+      const said = saidNumeral(
+        segment,
+        context.after.syllable,
+        options.sandhi,
+        around,
+      );
+      pieces.push(...numberPieces(said, segment, written));
+    }
     // What decides the next space is what was *written*, not what was read:
     // 95% ends in a sign and `bǎifēnzhījiǔshíwǔ` ends in a letter.
     before = pieces.at(-1)?.text ?? before;
   }
-  if (isSpaced(before, runEdge(context.after.character !== ""))) {
+  if (
+    isSpaced(before, runEdge(context.after.character !== "")) &&
+    !isMonthNumber(segments.at(-1), context)
+  ) {
     pieces.push(plainPiece(" "));
   }
   return pieces;

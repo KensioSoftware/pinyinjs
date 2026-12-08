@@ -296,7 +296,7 @@ describe("numbers in text", () => {
     assertIdentical(written("我买了2个"), "wǒ mǎi le liǎng gè");
     assertIdentical(written("2人"), "liǎng rén");
     // 2月 is February, 第2次 is an ordinal, and a bare 2 counts nothing.
-    assertIdentical(written("2月"), "èr yuè");
+    assertIdentical(written("2月"), "èryuè");
     assertIdentical(written("第2次"), "dì èr cì");
     assertIdentical(written("我有2"), "wǒ yǒu èr");
     // The 二 of a larger number is a digit inside it.

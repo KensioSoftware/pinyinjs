@@ -27,6 +27,13 @@ describe("capitalisation", () => {
       assertFalse(isSentence(""));
     });
 
+    it("takes a line that trails off in an ellipsis for a sentence", () => {
+      assertTrue(isSentence("一千年前……"));
+      assertTrue(isSentence("等一下..."));
+      // An ellipsis inside a line is a pause, and says nothing on its own.
+      assertFalse(isSentence("我想……还是算了"));
+    });
+
     it("does not take a decimal point for a full stop", () => {
       assertFalse(isSentence("一共75.5元"));
       // A stop that only has a digit on one side of it still ends a sentence.
