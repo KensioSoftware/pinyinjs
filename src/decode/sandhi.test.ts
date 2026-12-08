@@ -152,6 +152,18 @@ describe("tone sandhi", () => {
         "yì",
         "bǎi",
       ]);
+      // A zero beside it is another digit, and 亿 is a place like 万.
+      assertArrayEquals(converted("líng yī líng nián", "零一零年"), [
+        "líng",
+        "yī",
+        "líng",
+        "nián",
+      ]);
+      assertArrayEquals(converted("líng yī yì", "零一亿"), [
+        "líng",
+        "yí",
+        "yì",
+      ]);
       // A grade, and a class in one.
       assertArrayEquals(converted("yī nián jí", "一年级"), [
         "yī",
@@ -163,6 +175,12 @@ describe("tone sandhi", () => {
         "xià",
         "yì",
         "bān",
+      ]);
+      // 级 only makes a class of the 班 after it.
+      assertArrayEquals(converted("jí yī yàng", "级一样"), [
+        "jí",
+        "yí",
+        "yàng",
       ]);
     });
 

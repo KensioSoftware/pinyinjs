@@ -38,6 +38,12 @@ export const ALWAYS_APART = new Set(["号", "號", "日", "周", "週"]);
 export const KEPT_WHOLE = new Set(["四周", "四週"]);
 
 /**
+ * Words written in number characters that are not numbers. 万一 is "in case",
+ * so 万一三月下雨 keeps 万一 apart from the month.
+ */
+const LEXICAL_WORDS = new Set(["万一", "萬一"]);
+
+/**
  * The word a month is: 十二月 is `shí'èryuè`.
  */
 export const MONTH = "月";
@@ -76,7 +82,10 @@ export interface NumberWord {
  */
 export function asNumber(word: DecodedWord): NumberWord | undefined {
   const characters = toCharacters(word.text);
-  if (word.reading.length !== characters.length) {
+  if (
+    word.reading.length !== characters.length ||
+    LEXICAL_WORDS.has(word.text)
+  ) {
     return undefined;
   }
   const last = characters.at(-1) ?? "";

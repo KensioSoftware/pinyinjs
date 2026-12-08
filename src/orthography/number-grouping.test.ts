@@ -138,6 +138,10 @@ describe("numbers in 汉字", () => {
     // Then the month is one word, and the question stays two
     assertArrayEquals(regrouped(["十二:shí èr", "月:yuè"]), ["十二月"]);
     assertArrayEquals(regrouped(["几:jǐ", "月:yuè"]), ["几", "月"]);
+    assertArrayEquals(regrouped(["万一:wàn yī", "三月:sān yuè"]), [
+      "万一",
+      "三月",
+    ]);
     assertArrayEquals(regrouped(["三四:sān sì", "年:nián"]), ["三四", "年"]);
     assertArrayEquals(regrouped(["二:èr", "零:líng", "六年:liù nián"]), [
       "二",

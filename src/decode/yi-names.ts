@@ -4,7 +4,14 @@
  * Kept apart from {@link import("./sandhi-tones.js").isCounting} because these
  * rules read the 汉字 alone and have no spelling fallback.
  */
-import { CONTINUES_NUMBER_CHARACTERS, YI_CHARACTER } from "./sandhi-tones.js";
+import { NUMERAL_CHARACTERS, YI_CHARACTER } from "./sandhi-tones.js";
+
+/**
+ * The places, which make the 一 before them a count: 一零一百 counts its
+ * hundred and 一千零一亿 its hundred million. A zero beside a 一 is another
+ * digit, so 二零一零年 names every digit it reads.
+ */
+const PLACE_CHARACTERS = new Set([...NUMERAL_CHARACTERS, "亿", "億"]);
 
 /**
  * The digits a 一 can stand beside when a number is read digit by digit.
@@ -67,7 +74,7 @@ export function isNamingNumber(
     return before === "月";
   }
   if (before !== undefined && DIGIT_CHARACTERS.has(before)) {
-    return !CONTINUES_NUMBER_CHARACTERS.has(after);
+    return !PLACE_CHARACTERS.has(after);
   }
   // The second 一 of 二零一一年 is a digit too. The second 一 of 唯一一个 counts
   // the 个, so a 一 before it only names where a year or a digit follows.
@@ -79,10 +86,10 @@ export function isNamingNumber(
   }
   if (DIGIT_CHARACTERS.has(after) || after === YI_CHARACTER) {
     const next = characters[at + 2];
-    return next === undefined || !CONTINUES_NUMBER_CHARACTERS.has(next);
+    return next === undefined || !PLACE_CHARACTERS.has(next);
   }
   if (after === "年") {
     return characters[at + 2] === "级" || characters[at + 2] === "級";
   }
-  return before === "级" || before === "級";
+  return (before === "级" || before === "級") && after === "班";
 }
