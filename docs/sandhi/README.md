@@ -116,12 +116,12 @@ A 一 that names a date, a floor, a grade or a digit keeps `yī` as well:
 
 ```ts
 convert(dictionary, "一月"); // "yīyuè", January
-convert(dictionary, "十月一号"); // "shíyuè yīhào"
-convert(dictionary, "十月一日"); // "shíyuè yīrì"
-convert(dictionary, "一九八六年"); // "yījiǔ bā liù nián"
+convert(dictionary, "十月一号"); // "shíyuè yī hào"
+convert(dictionary, "十月一日"); // "shíyuè yī rì"
+convert(dictionary, "一九八六年"); // "yī jiǔ bā liù nián"
 convert(dictionary, "一楼"); // "yī lóu"
 convert(dictionary, "三年级一班"); // "sān niánjí yībān"
-convert(dictionary, "1月1日"); // "yī yuè yī rì"
+convert(dictionary, "1月1日"); // "yīyuè yī rì"
 convert(dictionary, "一个月"); // "yí gè yuè", a count
 convert(dictionary, "一日三餐"); // "yírìsāncān", also a count
 ```

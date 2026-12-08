@@ -26,7 +26,7 @@ describe("一 that names rather than counts", () => {
       "yīyuè",
       "yīyuèfèn",
       "shíyīyuè",
-      "wǒmen yīyuè yīhào jiàn",
+      "wǒmen yīyuè yī hào jiàn",
     ]);
   });
 
@@ -37,11 +37,11 @@ describe("一 that names rather than counts", () => {
     // When each is converted
     // Then 一 is yī in each
     assertArrayEquals(converted(texts), [
-      "yīhào",
-      "shíyuè yīhào",
-      "èrshí yīhào",
-      "sānshí yīrì",
-      "shíyuè yīrì",
+      "yī hào",
+      "shíyuè yī hào",
+      "èrshíyī hào",
+      "sānshíyī rì",
+      "shíyuè yī rì",
     ]);
   });
 
@@ -61,8 +61,8 @@ describe("一 that names rather than counts", () => {
     // When each is converted
     // Then every 一 is yī
     assertArrayEquals(converted(texts), [
-      "èr línglíng yī nián",
-      "yījiǔ bā liù nián",
+      "èr líng líng yī nián",
+      "yī jiǔ bā liù nián",
       "jiǔ yī bā",
     ]);
   });
@@ -97,7 +97,7 @@ describe("一 that names rather than counts", () => {
       "tā zhù zài yī lóu",
       "yīniánjí",
       "sān niánjí yībān",
-      "yīhào xiàn",
+      "yī hào xiàn",
     ]);
   });
 
@@ -131,12 +131,12 @@ describe("一 that names rather than counts", () => {
       "yí gè yuè",
       "yì nián",
       "yì tiān",
-      "yì qiānnián",
+      "yìqiān nián",
       "yìqǐ",
       "yídìng",
       "yíyàng",
       "xià yì bānchē",
-      "dà yíhào",
+      "dà yí hào",
       "wéiyī yí gè",
     ]);
   });
@@ -148,8 +148,8 @@ describe("一 that names rather than counts", () => {
     // When each is converted
     // Then the 1 is yī in each
     assertArrayEquals(converted(texts), [
-      "yī yuè yī rì",
-      "shí yuè yī rì",
+      "yīyuè yī rì",
+      "shíyuè yī rì",
       "yī hào xiàn",
       "yī lóu",
       "dì yī cì",

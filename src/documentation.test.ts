@@ -1210,6 +1210,28 @@ describe("the examples in docs/", () => {
       );
     });
 
+    it("writes numbers and dates as the page shows", () => {
+      assertIdentical(
+        convert(dictionary, "今天二十三号。"),
+        "Jīntiān èrshísān hào.",
+      );
+      assertIdentical(convert(dictionary, "一千年前……"), "Yìqiān nián qián……");
+      assertIdentical(
+        convert(dictionary, "二零二六年十二月二十五日"),
+        "èr líng èr liù nián shí'èryuè èrshíwǔ rì",
+      );
+      assertIdentical(
+        convert(dictionary, "我三周之后回来。"),
+        "Wǒ sān zhōu zhīhòu huílai.",
+      );
+      assertIdentical(convert(dictionary, "今天几号？"), "Jīntiān jǐ hào?");
+      assertIdentical(
+        convert(dictionary, "2026年12月8号"),
+        "èr líng èr liù nián shí'èryuè bā hào",
+      );
+      assertIdentical(convert(dictionary, "不好意思……"), "Bùhǎoyìsi……");
+    });
+
     it("writes the curated list entries the page names", () => {
       assertIdentical(convert(dictionary, "一天"), "yì tiān");
       assertIdentical(
@@ -2418,12 +2440,12 @@ describe("the examples in docs/", () => {
 
     it("keeps the 一 that names a date, a floor or a digit, as the page shows", () => {
       assertIdentical(convert(dictionary, "一月"), "yīyuè");
-      assertIdentical(convert(dictionary, "十月一号"), "shíyuè yīhào");
-      assertIdentical(convert(dictionary, "十月一日"), "shíyuè yīrì");
-      assertIdentical(convert(dictionary, "一九八六年"), "yījiǔ bā liù nián");
+      assertIdentical(convert(dictionary, "十月一号"), "shíyuè yī hào");
+      assertIdentical(convert(dictionary, "十月一日"), "shíyuè yī rì");
+      assertIdentical(convert(dictionary, "一九八六年"), "yī jiǔ bā liù nián");
       assertIdentical(convert(dictionary, "一楼"), "yī lóu");
       assertIdentical(convert(dictionary, "三年级一班"), "sān niánjí yībān");
-      assertIdentical(convert(dictionary, "1月1日"), "yī yuè yī rì");
+      assertIdentical(convert(dictionary, "1月1日"), "yīyuè yī rì");
       assertIdentical(convert(dictionary, "一个月"), "yí gè yuè");
       assertIdentical(convert(dictionary, "一日三餐"), "yírìsāncān");
       assertIdentical(convert(dictionary, "第120节"), "dì yìbǎi'èrshí jié");
@@ -2714,7 +2736,7 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "他2岁"), "tā liǎng suì");
       assertIdentical(convert(dictionary, "2点"), "liǎng diǎn");
       assertIdentical(convert(dictionary, "2万人"), "liǎng wàn rén");
-      assertIdentical(convert(dictionary, "2月"), "èr yuè");
+      assertIdentical(convert(dictionary, "2月"), "èryuè");
       assertIdentical(convert(dictionary, "2号"), "èr hào");
       assertIdentical(convert(dictionary, "第2次"), "dì èr cì");
       assertIdentical(convert(dictionary, "12个"), "shí'èr gè");

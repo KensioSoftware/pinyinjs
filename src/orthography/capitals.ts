@@ -55,12 +55,21 @@ function isEnding(
 }
 
 /**
+ * An ellipsis closing the text, which ends a sentence trailing off: 一千年前……
+ *
+ * Only at the end. An ellipsis inside a line is a pause, and the sentence goes
+ * on after it without a capital: 我想……还是算了。
+ */
+const ELLIPSIS = /(?:…|\.\.\.)\s*$/u;
+
+/**
  * Whether text is punctuated as a sentence rather than quoted as a word.
  */
 export function isSentence(text: string): boolean {
   const characters = toCharacters(text);
-  return characters.some((character, at) =>
-    isEnding(character, characters, at),
+  return (
+    ELLIPSIS.test(text) ||
+    characters.some((character, at) => isEnding(character, characters, at))
   );
 }
 

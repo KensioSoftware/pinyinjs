@@ -7,11 +7,8 @@ import { isSpaced, numberPieces, runEdge } from "./number-pieces.js";
  * `yī jiǔ jiǔ bā nián` means working out what the run around it says and
  * whether a space belongs between them. That is all this does.
  */
-import {
-  type NumeralSegment,
-  type NumeralSurroundings,
-  saidNumeral,
-} from "../numerals/text.js";
+import { type NumeralSegment, saidNumeral } from "../numerals/text.js";
+import { isMonthNumber, surroundingsOf } from "./number-context.js";
 import { surroundingCharacters, type TextRun } from "./runs.js";
 import type { ScoredWord } from "./word.js";
 import type { SandhiOptions } from "./sandhi.js";
@@ -29,6 +26,8 @@ export interface RunContext {
   readonly after: {
     readonly character: string;
     readonly syllable: Syllable | undefined;
+    /** The first word the run after was decoded to, where it is Han. */
+    readonly word?: string | undefined;
   };
   /**
    * The character before the run and the syllable it was read as, where the
@@ -61,36 +60,13 @@ export function surrounding(
     after: {
       character: characters.following,
       syllable: decoded[at + 1]?.[0]?.word.reading[0],
+      word: decoded[at + 1]?.[0]?.word.text,
     },
     before: {
       character: characters.preceding,
       syllable: decoded[at - 1]?.at(-1)?.word.reading.at(-1),
     },
     isAfterHan: runs[at - 1]?.isHan === true,
-  };
-}
-
-/**
- * The 汉字 either side of one segment of a run, which only the run's first and
- * last segments have: a number in the middle of 1、2、3 stands between commas.
- */
-function surroundingsOf(
-  context: RunContext,
-  index: number,
-  count: number,
-): NumeralSurroundings {
-  const { before, after } = context;
-  const isFirst = index === 0;
-  const isLast = index === count - 1;
-  return {
-    ...(isFirst && before?.syllable !== undefined && before.character !== ""
-      ? {
-          preceding: { character: before.character, syllable: before.syllable },
-        }
-      : {}),
-    ...(isLast && after.character !== ""
-      ? { followingCharacter: after.character }
-      : {}),
   };
 }
 
@@ -137,7 +113,10 @@ export function writeNumbers(
     // 95% ends in a sign and `bǎifēnzhījiǔshíwǔ` ends in a letter.
     before = pieces.at(-1)?.text ?? before;
   }
-  if (isSpaced(before, runEdge(context.after.character !== ""))) {
+  if (
+    isSpaced(before, runEdge(context.after.character !== "")) &&
+    !isMonthNumber(segments.at(-1), context)
+  ) {
     pieces.push(plainPiece(" "));
   }
   return pieces;

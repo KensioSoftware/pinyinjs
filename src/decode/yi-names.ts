@@ -69,6 +69,14 @@ export function isNamingNumber(
   if (before !== undefined && DIGIT_CHARACTERS.has(before)) {
     return !CONTINUES_NUMBER_CHARACTERS.has(after);
   }
+  // The second 一 of 二零一一年 is a digit too. The second 一 of 唯一一个 counts
+  // the 个, so a 一 before it only names where a year or a digit follows.
+  if (
+    before === YI_CHARACTER &&
+    (after === "年" || DIGIT_CHARACTERS.has(after))
+  ) {
+    return true;
+  }
   if (DIGIT_CHARACTERS.has(after) || after === YI_CHARACTER) {
     const next = characters[at + 2];
     return next === undefined || !CONTINUES_NUMBER_CHARACTERS.has(next);

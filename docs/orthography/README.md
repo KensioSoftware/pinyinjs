@@ -34,6 +34,7 @@ The implemented rules cover:
 - a `k`-tagged suffix attaching to its stem
 - the generic half of an administrative place name, where the word is tagged
   `ns` **and** the part before the generic is itself a dictionary entry
+- numbers and dates written in 汉字 (see [numbers and dates](#numbers-and-dates))
 
 The second condition prevents incorrect place-name splits. For example, 上山下乡 is tagged `ns`, but it should remain one word.
 
@@ -72,6 +73,23 @@ convert(dictionary, "青海"); // "Qīnghǎi"
 ### Splitting dictionary words
 
 A dictionary entry provides evidence that its characters form one word. Splitting it requires a specific orthographic rule or an entry in the curated list. Adjacent decoded words can also be joined when spelling rules require it.
+
+### Numbers and dates
+
+The decode cuts a number wherever the dictionary holds a word, so 二十三号 comes out of it as 二十 and 三号. The orthography pass writes it again:
+
+```ts
+convert(dictionary, "今天二十三号。"); // "Jīntiān èrshísān hào."
+convert(dictionary, "一千年前……"); // "Yìqiān nián qián……"
+convert(dictionary, "二零二六年十二月二十五日"); // "èr líng èr liù nián shí'èryuè èrshíwǔ rì"
+convert(dictionary, "我三周之后回来。"); // "Wǒ sān zhōu zhīhòu huílai."
+convert(dictionary, "今天几号？"); // "Jīntiān jǐ hào?"
+convert(dictionary, "2026年12月8号"); // "èr líng èr liù nián shí'èryuè bā hào"
+```
+
+A number with a place in it (十, 百, 千, 万 or 亿) is one word (正词法 6.1.5). A year or a string with a zero in it is read digit by digit, and each digit is a word. 月 joins the number to make a month, as 十二月 is `shí'èryuè`. 号, 日, 周 and 年 are written apart from the number before them. 几 asks for a number and is written apart from 号 and from 月.
+
+Some words stay as the dictionary has them. 千年 on its own and 四周 (all around, as in 看了看四周) keep one word. Two neighbouring digits, as in 三四年 and 两三年, give a range and are left as the decode cut them. 九八年 is the year 98 and is read digit by digit.
 
 ## Hyphens (重叠)
 
@@ -125,7 +143,7 @@ convert(dictionary, "长江"); // "Cháng Jiāng"
 convert(dictionary, "你好，世界"); // "nǐ hǎo, shìjiè"
 ```
 
-Dictionary-marked proper nouns are capitalised. Sentence-initial capitalisation requires sentence punctuation in the input. A comma does not start a new sentence.
+Dictionary-marked proper nouns are capitalised. Sentence-initial capitalisation requires sentence punctuation in the input. A comma does not start a new sentence. An ellipsis at the end of the input counts as sentence punctuation, so 不好意思…… is `Bùhǎoyìsi……`. An ellipsis inside a line is a pause, and the text after it takes no capital.
 
 Proper-noun flags come from jieba tags (`nr` for people, `ns` for places, `nt` for organisations and `nz` for other names). CC-CEDICT entries with lowercase readings can remove the flag. PinyinJS has no general name recogniser. A short list of common surnames gives a capital to a character before a title (see [a lone character is a name only beside one](#a-lone-character-is-a-name-only-beside-one)).
 
