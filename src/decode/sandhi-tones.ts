@@ -107,6 +107,8 @@ export const NUMERAL_CHARACTERS = new Set([
   "拾",
   "佰",
   "仟",
+  "廿",
+  "卅",
 ]);
 
 /**
@@ -134,7 +136,11 @@ export const ORDINAL_CHARACTER = "第";
  *   `èrshíyī suì`. The signal is a numeral word before it with nothing numeric
  *   after, which is what leaves 一百一十's middle 一 alone: 十 follows it, so it
  *   is counting the ten.
- * - **An ordinal.** 第一个 is `dìyī gè`.
+ * - **An ordinal.** 第一个 is `dìyī gè`. 第一百二十 still counts its hundred, so
+ *   only a 一 that ends the ordinal keeps the tone.
+ * - **A name for a date, a floor, a year or a class**: 一月, 一号, 一楼,
+ *   二零零一年. {@link import("./yi-names.js").isNamingNumber} sets these out,
+ *   and `applySandhi` asks it first.
  *
  * **Answered from the characters wherever the caller has them**, and from the
  * spellings where it does not. `pinyinjs sandhi shíyī gè` is handed nothing but
@@ -157,12 +163,17 @@ export function isCounting(
     return syllable === undefined ? "" : writeSyllableSpelling(syllable);
   };
   const before = characters[at - 1];
+  const after = characters[at + 1];
+  const continues =
+    after === undefined
+      ? CONTINUES_NUMBER.has(spelt(at + 1))
+      : CONTINUES_NUMBER_CHARACTERS.has(after);
   if (
     before === undefined
       ? spelt(at - 1) === ORDINAL_PREFIX
       : before === ORDINAL_CHARACTER
   ) {
-    return false;
+    return continues;
   }
   if (
     before === undefined
@@ -171,8 +182,5 @@ export function isCounting(
   ) {
     return true;
   }
-  const after = characters[at + 1];
-  return after === undefined
-    ? CONTINUES_NUMBER.has(spelt(at + 1))
-    : CONTINUES_NUMBER_CHARACTERS.has(after);
+  return continues;
 }

@@ -2416,6 +2416,19 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "那是一条狗"), "nà shì yìtiáo gǒu");
     });
 
+    it("keeps the 一 that names a date, a floor or a digit, as the page shows", () => {
+      assertIdentical(convert(dictionary, "一月"), "yīyuè");
+      assertIdentical(convert(dictionary, "十月一号"), "shíyuè yīhào");
+      assertIdentical(convert(dictionary, "十月一日"), "shíyuè yīrì");
+      assertIdentical(convert(dictionary, "一九八六年"), "yījiǔ bā liù nián");
+      assertIdentical(convert(dictionary, "一楼"), "yī lóu");
+      assertIdentical(convert(dictionary, "三年级一班"), "sān niánjí yībān");
+      assertIdentical(convert(dictionary, "1月1日"), "yī yuè yī rì");
+      assertIdentical(convert(dictionary, "一个月"), "yí gè yuè");
+      assertIdentical(convert(dictionary, "一日三餐"), "yírìsāncān");
+      assertIdentical(convert(dictionary, "第120节"), "dì yìbǎi'èrshí jié");
+    });
+
     it("flattens 不 before a fourth tone only", () => {
       assertIdentical(convert(dictionary, "不是"), "bú shì");
       assertIdentical(convert(dictionary, "不对"), "bú duì");

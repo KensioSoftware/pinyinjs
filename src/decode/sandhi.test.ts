@@ -121,6 +121,62 @@ describe("tone sandhi", () => {
       assertArrayEquals(sandhied("dì yī cì"), ["dì", "yī", "cì"]);
     });
 
+    it("keeps its citation tone in a date, a floor or a year", () => {
+      // 一月 is January and 一个月 a month: a counted 月 takes a measure word,
+      // so a bare one after 一 is the name. 号 and 楼 work the same way.
+      assertArrayEquals(converted("yī yuè", "一月"), ["yī", "yuè"]);
+      assertArrayEquals(converted("yī hào", "一号"), ["yī", "hào"]);
+      assertArrayEquals(converted("yī lóu", "一楼"), ["yī", "lóu"]);
+      assertArrayEquals(converted("yī gè yuè", "一个月"), ["yí", "gè", "yuè"]);
+      // 大一号 is a size larger, and counts it.
+      assertArrayEquals(converted("dà yī hào", "大一号"), ["dà", "yí", "hào"]);
+      // 一日 dates only after a month; on its own it is a span of time.
+      assertArrayEquals(converted("yuè yī rì", "月一日"), ["yuè", "yī", "rì"]);
+      assertArrayEquals(converted("yī rì", "一日"), ["yí", "rì"]);
+      // Digits read one by one name themselves.
+      assertArrayEquals(converted("líng yī nián", "零一年"), [
+        "líng",
+        "yī",
+        "nián",
+      ]);
+      assertArrayEquals(converted("yī jiǔ bā liù", "一九八六"), [
+        "yī",
+        "jiǔ",
+        "bā",
+        "liù",
+      ]);
+      // A place word after the next digit makes it a count again.
+      assertArrayEquals(converted("yī èr bǎi", "一二百"), ["yí", "èr", "bǎi"]);
+      assertArrayEquals(converted("líng yī bǎi", "零一百"), [
+        "líng",
+        "yì",
+        "bǎi",
+      ]);
+      // A grade, and a class in one.
+      assertArrayEquals(converted("yī nián jí", "一年级"), [
+        "yī",
+        "nián",
+        "jí",
+      ]);
+      assertArrayEquals(converted("jí yī bān", "级一班"), ["jí", "yī", "bān"]);
+      assertArrayEquals(converted("xià yī bān", "下一班"), [
+        "xià",
+        "yì",
+        "bān",
+      ]);
+    });
+
+    it("still counts after 第 where the number carries on", () => {
+      // 第一百二十 is `dì yìbǎi'èrshí`: the 一 counts the hundred.
+      assertArrayEquals(converted("dì yī bǎi", "第一百"), ["dì", "yì", "bǎi"]);
+      assertArrayEquals(sandhied("dì yī bǎi"), ["dì", "yì", "bǎi"]);
+    });
+
+    it("cannot tell a month from a bare reading, and says so", () => {
+      // `yuè` is 越 and 乐 as often as it is 月, so only the 汉字 decide.
+      assertArrayEquals(sandhied("yī yuè"), ["yí", "yuè"]);
+    });
+
     it("still assimilates where nothing says it is not counting", () => {
       assertArrayEquals(sandhied("yī gè"), ["yí", "gè"]);
       assertArrayEquals(sandhied("yī bǎi"), ["yì", "bǎi"]);

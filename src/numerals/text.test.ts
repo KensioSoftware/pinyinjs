@@ -174,12 +174,44 @@ function said(text: string, following?: string): string {
     .join(" ");
 }
 
+/**
+ * How a 1 is said with the 汉字 either side of it.
+ *
+ * `preceding` is a character and its reading separated by a space, or empty
+ * for a 1 at the start of the text.
+ */
+function saidBeside(
+  preceding: string,
+  following: string,
+  followingCharacter: string,
+): string {
+  const [segment] = readNumbersIn("1", { following: "", preceding: "" });
+  assertNonNullable(segment);
+  const [character = "", spelling = ""] = preceding.split(" ");
+  const syllable = readSyllable(spelling);
+  const said = saidNumeral(segment, readSyllable(following), undefined, {
+    ...(syllable === undefined ? {} : { preceding: { character, syllable } }),
+    followingCharacter,
+  });
+  return said.map((one) => writeSyllable(one)).join(" ");
+}
+
 describe("saying a number in context", () => {
   it("assimilates a 一 to the syllable after the number", () => {
     // 1个 is `yí gè`, and the tone it assimilates to is in the next run.
     assertIdentical(said("1", "gè"), "yí");
     assertIdentical(said("1", "nián"), "yì");
     assertIdentical(said("1"), "yī");
+  });
+
+  it("keeps the tone of a 1 the 汉字 around it name", () => {
+    // 1月 is January and 1个 a count, and only the character after says so.
+    assertIdentical(saidBeside("", "yuè", "月"), "yī");
+    assertIdentical(saidBeside("", "yuè", "越"), "yí");
+    // 10月1日 needs the 月 before the 1 as well, and 第1次 the 第.
+    assertIdentical(saidBeside("月 yuè", "rì", "日"), "yī");
+    assertIdentical(saidBeside("", "rì", "日"), "yí");
+    assertIdentical(saidBeside("第 dì", "cì", "次"), "yī");
   });
 
   it("assimilates inside the number too", () => {

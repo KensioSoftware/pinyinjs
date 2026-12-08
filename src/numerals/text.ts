@@ -78,6 +78,22 @@ export function readNumbersIn(
 }
 
 /**
+ * The 汉字 either side of a number, for the sandhi that reads them.
+ *
+ * 1月 and 1号 are January and the first, where 1个 is a count, and only the
+ * character after the number says which. 10月1日 needs the 月 before the 1 as
+ * well, and 第1次 the 第. The preceding character comes with the syllable it
+ * was read as, so that it can stand in the array the sandhi pass reads.
+ */
+export interface NumeralSurroundings {
+  readonly preceding?: {
+    readonly character: string;
+    readonly syllable: Syllable;
+  };
+  readonly followingCharacter?: string;
+}
+
+/**
  * A number as it is said, with the sandhi a counted quantity takes.
  *
  * Two things decide how much of it assimilates. A number read out digit by
@@ -88,20 +104,40 @@ export function readNumbersIn(
  *
  * `following` is the syllable after the number, which is what a 一 at the end
  * of it assimilates to: the 一 of 一个 is `yí` because 个 is a fourth tone, and
- * that tone is in the next run rather than in the number.
+ * that tone is in the next run rather than in the number. `around` gives the
+ * 汉字 either side, which decide whether the 一 is counting at all: see
+ * {@link NumeralSurroundings}.
  */
 export function saidNumeral(
   segment: NumeralSegment,
   following: Syllable | undefined,
   sandhi: SandhiOptions | undefined,
+  around: NumeralSurroundings = {},
 ): readonly Syllable[] {
   const reading = segment.reading ?? [];
   if (segment.style === "digits") {
     return reading;
   }
-  const point = toCharacters(segment.hanzi ?? "").indexOf("点");
+  const held = toCharacters(segment.hanzi ?? "");
+  const point = held.indexOf("点");
   const quantity = point === -1 ? reading.length : point;
-  const context = following === undefined ? [] : [following];
-  const said = applySandhi([...reading.slice(0, quantity), ...context], sandhi);
-  return [...said.slice(0, quantity), ...reading.slice(quantity)];
+  const { preceding } = around;
+  const leading = preceding === undefined ? [] : [preceding.syllable];
+  const trailing = following === undefined ? [] : [following];
+  const said = applySandhi(
+    [...leading, ...reading.slice(0, quantity), ...trailing],
+    sandhi,
+    undefined,
+    [
+      ...(preceding === undefined ? [] : [preceding.character]),
+      ...(held.length === reading.length
+        ? held.slice(0, quantity)
+        : Array.from<undefined>({ length: quantity })),
+      ...(following === undefined ? [] : [around.followingCharacter]),
+    ],
+  );
+  return [
+    ...said.slice(leading.length, leading.length + quantity),
+    ...reading.slice(quantity),
+  ];
 }

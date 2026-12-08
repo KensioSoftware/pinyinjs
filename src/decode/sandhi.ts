@@ -5,6 +5,7 @@ import {
   type SandhiGrouping,
 } from "./sandhi-grouping.js";
 import { isBu, isCounting, isYi, yiToneBefore } from "./sandhi-tones.js";
+import { isNamingNumber } from "./yi-names.js";
 
 export type { SandhiGrouping } from "./sandhi-grouping.js";
 
@@ -140,7 +141,9 @@ export function applySandhi(
     if (yiBu && isYi(syllable, character) && syllable.tone === 1) {
       // A 一 that is not counting keeps its citation tone, so it is left
       // exactly as the dictionary stored it.
-      if (isCounting(applied, at, characters)) {
+      const isNamed =
+        characters !== undefined && isNamingNumber(characters, at);
+      if (!isNamed && isCounting(applied, at, characters)) {
         // A 一 closing a longer word counts nothing, because what follows it
         // is outside the word: 唯一 is `wéiyī` whatever comes next, and so are
         // 之一, 统一 and 星期一. The 一 of 一个 is a word of its own, which is

@@ -82,7 +82,7 @@ describe("given names the sources lack", () => {
     // Then neither is read as the name
     assertIdentical(
       convert(dictionary, "一九六零年代，美国兴起民权运动。"),
-      "Yì jiǔliù líng niándài, Měiguó xīngqǐ mínquán yùndòng.",
+      "Yī jiǔliù líng niándài, Měiguó xīngqǐ mínquán yùndòng.",
     );
     assertIdentical(
       convert(dictionary, "他儿子明年就成年。"),

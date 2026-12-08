@@ -112,6 +112,26 @@ convert(dictionary, "那是一条狗"); // "nà shì yìtiáo gǒu", nor is 是
 
 The rule identifies a number-final 一 by a preceding numeral and the absence of a following numeral. The middle 一 in 一百一十 still counts 十 and remains eligible for sandhi.
 
+A 一 that names a date, a floor, a grade or a digit keeps `yī` as well:
+
+```ts
+convert(dictionary, "一月"); // "yīyuè", January
+convert(dictionary, "十月一号"); // "shíyuè yīhào"
+convert(dictionary, "十月一日"); // "shíyuè yīrì"
+convert(dictionary, "一九八六年"); // "yījiǔ bā liù nián"
+convert(dictionary, "一楼"); // "yī lóu"
+convert(dictionary, "三年级一班"); // "sān niánjí yībān"
+convert(dictionary, "1月1日"); // "yī yuè yī rì"
+convert(dictionary, "一个月"); // "yí gè yuè", a count
+convert(dictionary, "一日三餐"); // "yírìsāncān", also a count
+```
+
+A counted 月, 号 or 楼 takes a measure word (一个月, 一栋楼), so a bare one after 一 is read as a name. 大一号 and 小一号 are sizes and still count. 一日 is a date only after 月, because on its own it is usually a span of time (一日三餐, 有朝一日). A 一 beside another digit (二零零一, 一九八六) is read digit by digit unless a place word follows (一二百). 班 is a class after 级 and a count anywhere else (下一班车). After 第, a 一 that a place word follows still counts, so 第120节 is `dì yìbǎi'èrshí jié`.
+
+These rules read the 汉字 only, since `yuè` is 越 and 乐 as often as 月. A digit takes the 汉字 either side of it from the text around the number.
+
+The rules mistake a few counts for names. 一月 means "one month" in literary prose (阅时一月, 一月有余), and these read `yīyuè`. Over the 17,635 corpus lines that hold a 一, the change retones 192 lines. Dates and years written in digits account for most of them. Reading every changed line turned up those four literary 一月 and no other regressions.
+
 `convert` uses the source Chinese characters to distinguish numeral uses. `applySandhi` can also work from pinyin alone, but identical spellings can be ambiguous. For example, `shí` may represent 十 or 时, `dì` may represent 第 or 地, and `yī` may represent 一 or 医.
 
 In 88,866 corpus lines, providing the characters corrected 1,575 一 tone decisions compared with using spellings alone. The count was measured for this rule alone, before the two rules above were added:
