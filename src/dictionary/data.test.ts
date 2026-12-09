@@ -22,6 +22,7 @@ import { WordCounts } from "./word-counts.js";
 import { isSingleCharacter, toCharacters } from "../script/characters.js";
 import { KeyIndex } from "./key-index.js";
 import { HYPHENATED_IDIOMS } from "../orthography/idiom-list.js";
+import { DATA_FORMAT } from "./source.js";
 import { TIERS } from "./tiers.js";
 
 /**
@@ -644,6 +645,23 @@ describe("the committed dictionary", () => {
 
     it("names every tier in the artifact set", () => {
       assertArrayLength(TIERS, 3);
+    });
+  });
+
+  describe("the manifest", () => {
+    const at = new URL("../../data/manifest.json", import.meta.url);
+    const manifest: unknown = JSON.parse(
+      readFileSync(fileURLToPath(at), "utf8"),
+    );
+
+    it("states the data format the files are written in", () => {
+      // Readers outside this package check this number before parsing. A
+      // manifest that says one thing while the code writes another would let
+      // them misread the files.
+      assertIdentical(
+        (manifest as { readonly format?: unknown }).format,
+        DATA_FORMAT,
+      );
     });
   });
 });

@@ -36,6 +36,8 @@ work with Chinese pronunciation in JavaScript or TypeScript.
 
 - [Options](options/) lists every `ConvertOptions` field and value.
 - [API](api/) lists the public exports.
+- [Conformance](conformance/) describes the data files and the conformance
+  file each release attaches, for other implementations to test against.
 
 ## Editing these docs
 

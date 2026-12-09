@@ -22,7 +22,11 @@ import {
 } from "../../src/dictionary/unchanged-forms.js";
 import { KeyIndex } from "../../src/dictionary/key-index.js";
 import { buildWordCounts } from "../../src/dictionary/word-counts.js";
-import { COUNTS_FILE, SCRIPT_FILE } from "../../src/dictionary/source.js";
+import {
+  COUNTS_FILE,
+  DATA_FORMAT,
+  SCRIPT_FILE,
+} from "../../src/dictionary/source.js";
 import { selectTier, TIERS } from "../../src/dictionary/tiers.js";
 import { writeScriptTables } from "../../src/script/conversion.js";
 import { parseCedict } from "../../src/sources/cedict.js";
@@ -392,6 +396,7 @@ const manifest: Record<string, TierManifest> = Object.fromEntries(
 
 const manifestJson = JSON.stringify(
   {
+    format: DATA_FORMAT,
     tiers: manifest,
     counts: {
       file: COUNTS_FILE,

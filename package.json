@@ -57,7 +57,8 @@
     "accuracy": "node --import jiti/register scripts/build-data/accuracy.ts",
     "polyphones": "node --import jiti/register scripts/build-data/polyphones.ts",
     "numerals": "node --import jiti/register scripts/build-data/numerals.ts",
-    "transcription": "node --import jiti/register scripts/build-data/transcription.ts"
+    "transcription": "node --import jiti/register scripts/build-data/transcription.ts",
+    "conformance": "node --import jiti/register scripts/build-data/conformance.ts"
   },
   "devDependencies": {
     "@kensio/smartass": "^1.33.0",

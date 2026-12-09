@@ -43,6 +43,10 @@ pnpm pack:check
 pnpm version major --no-git-tag-version
 version="$(node -p "require('./package.json').version")"
 
+# Written now, before anything is committed or published, so a failure stops
+# the release instead of leaving a published version without the file.
+pnpm conformance conformance.json "$version"
+
 git add package.json
 git commit --message "$version"
 git tag "v$version"
@@ -64,3 +68,10 @@ echo
 echo "A major is the one release nobody generated notes for automatically, so"
 echo "it is also the one worth writing a paragraph at the top of: what breaks,"
 echo "and what a consumer has to change."
+
+# The Release workflow attaches the data files and the conformance file to
+# every release it makes (see docs/conformance/). This path attaches them by
+# hand, once the release above exists. The file was written before publishing.
+echo
+echo "Once the release is published, attach what pinyinswift downloads by tag:"
+echo "  gh release upload v$version data/* conformance.json"
