@@ -20,11 +20,14 @@ function crosses(edge: LatticeEdge, position: number): boolean {
  * run there. 廖化作先锋 is one dictionary entry, and with 廖化 declared it
  * decodes as 廖, 化 and 作先锋. What lies inside each part is decoded as it
  * would have been, which is what reads its characters. A settled reading then
- * replaces the reading of every edge inside the name that it covers.
+ * replaces the reading of every edge inside the name that it covers, except
+ * at a position whose reading the caller asserted: `readings` outranks the
+ * surname's own reading, so 单 can still be read `dān`.
  */
 export function applyNames(
   lattice: Lattice,
   names: readonly NameHint[],
+  asserted: ReadonlySet<number> = new Set(),
 ): Lattice {
   const found = namesIn(names, lattice.characters);
   if (found.length === 0) {
@@ -34,7 +37,7 @@ export function applyNames(
   const settled = new Map<number, Syllable>();
   for (const { name, at } of found) {
     name.reading.forEach((syllable, index) => {
-      if (syllable !== undefined) {
+      if (syllable !== undefined && !asserted.has(at + index)) {
         settled.set(at + index, syllable);
       }
     });
@@ -56,6 +59,8 @@ export function applyNames(
  * Only an edge reading one syllable per character has a place for a syllable.
  * One that does not, such as a 儿化 edge, is dropped where a settled reading
  * falls inside it, since the single-character edges beneath it carry the name.
+ * A character the dictionary cannot read has an edge with no syllables, and
+ * takes the settled one.
  */
 function settledEdge(
   edge: LatticeEdge,
@@ -67,6 +72,10 @@ function settledEdge(
   );
   if (!covered.some((position) => settled.has(position))) {
     return [edge];
+  }
+  const only = settled.get(edge.from);
+  if (covered.length === 1 && edge.reading.length === 0 && only !== undefined) {
+    return [{ ...edge, reading: [only] }];
   }
   if (edge.reading.length !== covered.length) {
     return [];

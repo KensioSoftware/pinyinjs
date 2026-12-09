@@ -92,6 +92,7 @@ function isGivenCharacter(word: DecodedWord | undefined): boolean {
   return (
     word !== undefined &&
     characterCount(word.text) === 1 &&
+    word.reading.length === 1 &&
     !word.isProperNoun &&
     !UNFLAGGED_SURNAMES.has(word.text) &&
     !FUNCTION_TAG.test(word.partOfSpeech) &&

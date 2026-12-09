@@ -25,9 +25,13 @@ const SINGLE_SURNAMES_HANS =
 
 /**
  * The 繁體 forms of the surnames above that have one of their own.
+ *
+ * Where a character's 繁體 forms split by sense, the surname keeps the form
+ * that is the surname: 于, 余, 范 and 党 stay as they are, since 於, 餘, 範 and
+ * 黨 are the preposition, the remainder, the pattern and the party.
  */
 const SINGLE_SURNAMES_HANT =
-  "張劉陳楊黃趙吳孫馬郭羅鄭梁謝許韓馮鄧蕭葉蘇魏呂盧鍾譚陸賈韋鄒趙閆龍賀顧龔萬錢嚴湯溫齊喬龐顏聶詹歐關蘭俞寧紀畢單裴塗駱藍遊饒繆簡項蘆麥婁竇戚宮衛應臧閔鄔欒隋榮鞏鄺遲諸區蓋樂種";
+  "張劉陳楊黃趙吳孫馬郭羅鄭梁謝許韓馮鄧蕭葉蘇魏呂盧鍾譚陸賈韋鄒趙閆龍賀顧龔萬錢嚴湯溫齊喬龐顏聶詹歐關蘭俞寧紀畢單裴塗駱藍遊饒繆簡項蘆麥婁竇戚宮衛應臧閔鄔欒隋榮鞏鄺遲諸區蓋樂種蔣莊魯鮑華陽時農車連費邊師叢甯";
 
 /**
  * The two-character surnames, in both scripts.

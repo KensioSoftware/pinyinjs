@@ -9,7 +9,7 @@ import type { Dictionary } from "../dictionary/dictionary.js";
 import { applyGrouping, GROUPING_RULES } from "../orthography/grouping.js";
 import type { GroupingContext } from "../orthography/rule.js";
 import { toCharacters } from "../script/characters.js";
-import { matchesAt } from "./hint-lattice.js";
+import { assertedPositions } from "./asserted-positions.js";
 import type { ResolvedHints } from "./hints.js";
 import { namedPositions } from "./names.js";
 import type { TextRun } from "./runs.js";
@@ -75,28 +75,15 @@ export function hintedIn(
 }
 
 /**
- * The positions in a run whose reading a caller asserted.
- *
- * Every positional hint, and every character of each place a word hint's
- * characters stand. Grouping rules that write a reading of their own leave
- * these alone.
+ * The positions in a run whose reading a caller asserted or a declared name
+ * covers. Grouping rules that write a reading of their own leave these alone.
  */
 function hintedPositions(
   hints: ResolvedHints,
   characters: readonly string[],
 ): ReadonlySet<number> {
-  const hinted = new Set([
-    ...hints.at.keys(),
+  return new Set([
+    ...assertedPositions(hints, characters),
     ...namedPositions(hints.names ?? [], characters),
   ]);
-  for (const hint of hints.words) {
-    for (let at = 0; at < characters.length; at++) {
-      if (matchesAt(hint, characters, at)) {
-        for (let index = 0; index < hint.characters.length; index++) {
-          hinted.add(at + index);
-        }
-      }
-    }
-  }
-  return hinted;
 }

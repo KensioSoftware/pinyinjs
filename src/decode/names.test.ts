@@ -1,12 +1,17 @@
+import { fileURLToPath } from "node:url";
+
 import { dictionaryOf, entry } from "#test/fixtures/decoder-dictionary.js";
 import {
   assertArrayEquals,
   assertIdentical,
+  assertStringIncludes,
   assertThrowsError,
 } from "@kensio/smartass";
 import { describe, it } from "vitest";
 
-import { convert, convertPieces } from "./convert.js";
+import { fileSource } from "../dictionary/node-source.js";
+import { loadDictionary } from "../dictionary/source.js";
+import { convert, convertGreedily, convertPieces } from "./convert.js";
 import { resolveNames } from "./name-resolution.js";
 import { type NameHints, namesIn } from "./names.js";
 
@@ -98,6 +103,41 @@ describe("names a caller declares", () => {
     );
   });
 
+  it("lets a caller's reading outrank the surname's own", () => {
+    assertIdentical(
+      convert(dictionary, "单雄信来", {
+        capitals: "proper",
+        names: ["单雄信"],
+        readings: [{ at: 0, reading: "dān" }],
+      }),
+      "Dān Xióngxìn lái",
+    );
+  });
+
+  it("reads a character the dictionary lacks from the name's reading", () => {
+    // Given a name of two characters the dictionary has no entry for
+    // When it is declared with a reading
+    // Then both characters take it
+    assertIdentical(
+      read("甲乙来", [{ name: "甲乙", surname: "甲", reading: "jiǎ yǐ" }]),
+      "Jiǎ Yǐ lái",
+    );
+  });
+
+  it("keeps a character it cannot read in the text", () => {
+    // Given a name whose last character the dictionary lacks
+    // When it is declared without a reading
+    // Then the character is still written, as it would be undeclared
+    assertStringIncludes(read("王明𠮷来", ["王明𠮷"]), "𠮷");
+  });
+
+  it("leaves the greedy baseline as it was", () => {
+    assertIdentical(
+      convertGreedily(dictionary, "廖化作先锋", { names: ["廖化"] }),
+      convertGreedily(dictionary, "廖化作先锋"),
+    );
+  });
+
   it("marks the name as a known proper noun in the pieces", () => {
     const pieces = convertPieces(dictionary, "廖化来", { names: ["廖化"] });
 
@@ -128,6 +168,34 @@ describe("where declared names stand in a text", () => {
     assertArrayEquals(
       found.map(({ name, at }) => [name.characters.join(""), at]),
       [["王小明", 2]],
+    );
+  });
+});
+
+describe("names declared against the full dictionary", async () => {
+  const dataDirectory = fileURLToPath(new URL("../../data", import.meta.url));
+  const full = await loadDictionary(fileSource(dataDirectory), "full");
+
+  it("keeps a declared part whole where the dictionary would divide it", () => {
+    // Given 李白, which CC-CEDICT divides after its surname
+    assertIdentical(convert(full, "李白"), "Lǐ Bái");
+
+    // When it is declared as one part
+    // Then it stays one word
+    assertIdentical(
+      convert(full, "李白", { names: [{ name: "李白", surname: "" }] }),
+      "Lǐbái",
+    );
+  });
+
+  it("finds a surname in either script", () => {
+    assertIdentical(
+      convert(full, "华明来了", { names: ["华明"] }),
+      "Huà Míng láile",
+    );
+    assertIdentical(
+      convert(full, "華明來了", { names: ["華明"] }),
+      "Huà Míng láile",
     );
   });
 });

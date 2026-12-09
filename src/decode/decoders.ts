@@ -3,8 +3,10 @@
  *
  * Each takes a Han run and hands back words; only one of them has anything to
  * say about how settled it was, so the other two are wrapped to report
- * nothing rather than each caller having to allow for the difference. All
- * three make the names a caller declares into proper nouns.
+ * nothing rather than each caller having to allow for the difference. The two
+ * lattice decoders make the names a caller declares into proper nouns. The
+ * greedy baseline takes longest matches and ignores `readings` and `names`
+ * alike.
  */
 import type { Dictionary } from "../dictionary/dictionary.js";
 import { decodeRun, decodeRunScored } from "./decode.js";
@@ -91,6 +93,6 @@ export const SCORED: Decode = withNames(
  * segmentation against another, which is the whole reason it is the baseline,
  * and 汉字 it cannot report would only be another thing to trim.
  */
-export const GREEDY: Decode = withNames(
-  unscored((dictionary, run) => decodeGreedily(dictionary, run)),
+export const GREEDY: Decode = unscored((dictionary, run) =>
+  decodeGreedily(dictionary, run),
 );

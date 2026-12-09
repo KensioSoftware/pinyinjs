@@ -95,6 +95,8 @@ convert(dictionary, "廖化作先锋", { names: ["廖化"] }); // "Liào Huà zu
 
 The name applies wherever its characters stand, so declare names only for texts that hold them. With 王明 declared, 王明天来 reads `Wáng Míng tiān lái`.
 
+A position in `readings` outranks the reading a name gives its surname. `convertGreedily` ignores names, as it ignores `readings`.
+
 A name of fewer than two characters, a `surname` the name does not start with, or a `reading` with the wrong number of syllables throws an error.
 
 ## Non-Han text

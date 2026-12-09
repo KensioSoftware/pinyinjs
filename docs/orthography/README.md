@@ -268,7 +268,7 @@ convert(dictionary, "沈括"); // "Shěn Kuò"
 convert(dictionary, "习近平"); // "Xí Jìnpíng"
 ```
 
-Some names are entered in one piece. 祖冲之 is `Zu3 chong1 zhi1` and 敖闰 is `Ao2 run4`. Their English spells them as two words ("Zu Chongzhi", "Ao Run"), and the dictionary build takes the boundary from there when the first word is a listed surname. 马克思 is `Ma3 ke4 si1` as well, and its English is "Marx".
+Some names are entered in one piece. 祖冲之 is `Zu3 chong1 zhi1` and 敖闰 is `Ao2 run4`. Their English spells them as two words ("Zu Chongzhi", "Ao Run"), and the dictionary build takes the boundary from there when the first word is a listed surname. A title in place of the given name keeps the entry whole (雷公, "Lei Gong or Duke of Thunder"). 马克思 is `Ma3 ke4 si1` as well, and its English is "Marx".
 
 ```ts
 convert(dictionary, "祖冲之"); // "Zǔ Chōngzhī"
@@ -289,7 +289,7 @@ Known source-data errors include:
 - Abbreviations with too many capitalised parts. 中共中央 becomes `Zhōng Gòng Zhōngyāng`, while the intended grouping is `Zhōnggòng Zhōngyāng`.
 - Transliterated names marked as Chinese names. CC-CEDICT's capitalisation makes 白求恩 (Bethune) become `Bái Qiú'ēn`.
 - Missing proper-noun tags. 周恩来 is tagged `t` and never reaches this rule.
-- Untagged entries that are abbreviations. CC-CEDICT writes 苏超 (the Scottish Premiership) `Su1 Chao1`, and 苏 is a surname, so it becomes `Sū Chāo`. 马面 and 雷公, two figures of folk religion, divide the same way.
+- Untagged entries that are abbreviations. CC-CEDICT writes 苏超 (the Scottish Premiership) `Su1 Chao1`, and 苏 is a surname, so it becomes `Sū Chāo`. 马面, a guardian of the underworld, divides the same way.
 
 ### 老王 is Lǎo Wáng
 

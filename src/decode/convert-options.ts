@@ -68,7 +68,9 @@ export interface ConvertOptions {
    * convert(dictionary, "何伟说：“好。”", { names: ["何伟"] }); // "Hé Wěi shuō: “Hǎo.”"
    * ```
    *
-   * A declared name wins over any dictionary word running across it. See
+   * A declared name wins over any dictionary word running across it, and a
+   * reading in `readings` wins over the reading a name gives its surname.
+   * `convertGreedily` ignores names, as it ignores `readings`. See
    * {@link NameHints}.
    */
   readonly names?: NameHints;

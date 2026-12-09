@@ -58,7 +58,10 @@ export function markNames(
 
 /**
  * The words from an index that together cover exactly up to a position, or
- * none where a word runs past it.
+ * none where a word runs past it or one of them went unread.
+ *
+ * A character the dictionary has no reading for decodes as a word with no
+ * syllables, and is written as itself. Joined into a name it would lose that.
  */
 function wordsUpTo(
   words: readonly ScoredWord[],
@@ -75,8 +78,19 @@ function wordsUpTo(
     taken.push(word);
     at += toCharacters(word.word.text).length;
   }
-  return at === end ? taken : [];
+  return at === end && taken.every((word) => word.word.reading.length > 0)
+    ? taken
+    : [];
 }
+
+/**
+ * The tag on a part of a declared name.
+ *
+ * It is no jieba tag, so `NAME_PARTS` leaves the part as the caller divided
+ * it. With 李白 declared as `{ name: "李白", surname: "" }` it stays `Lǐbái`
+ * where the dictionary's boundary would write `Lǐ Bái`.
+ */
+export const DECLARED_NAME_TAG = "nr:declared";
 
 /**
  * Several words joined into the one proper noun they spell.
@@ -86,7 +100,7 @@ function joined(words: readonly ScoredWord[]): ScoredWord {
     text: words.map((one) => one.word.text).join(""),
     reading: words.flatMap((one) => [...one.word.reading]),
     isProperNoun: true,
-    partOfSpeech: "nr",
+    partOfSpeech: DECLARED_NAME_TAG,
     isKnown: true,
   };
   return { word, confidence: words.flatMap((one) => [...one.confidence]) };

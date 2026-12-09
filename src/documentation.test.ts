@@ -555,6 +555,17 @@ describe("the examples in docs/", () => {
         convert(dictionary, "王明天来", { names: ["王明"] }),
         "Wáng Míng tiān lái",
       );
+      assertIdentical(
+        convert(dictionary, "单雄信很勇敢。", {
+          names: ["单雄信"],
+          readings: [{ at: 0, reading: "dān" }],
+        }),
+        "Dān Xióngxìn hěn yǒnggǎn.",
+      );
+      assertIdentical(
+        convertGreedily(dictionary, "何伟说", { names: ["何伟"] }),
+        convertGreedily(dictionary, "何伟说"),
+      );
     });
 
     it("throws on a name the converting page says it refuses", () => {
@@ -1174,6 +1185,9 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "敖闰"), "Áo Rùn");
       // "Marx" is one word, so 马克思 stays whole.
       assertIdentical(convert(dictionary, "马克思"), "Mǎkèsī");
+      // A title where the given name would be keeps the entry whole.
+      assertIdentical(convert(dictionary, "雷公"), "Léigōng");
+      assertIdentical(convert(dictionary, "马面"), "Mǎ Miàn");
     });
 
     it("skips a capitalised cross-reference, as the page shows", () => {

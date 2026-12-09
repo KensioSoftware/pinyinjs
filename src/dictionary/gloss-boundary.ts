@@ -17,6 +17,17 @@ import type { CedictEntry } from "../sources/cedict.js";
 import { surnameLengthOf } from "./surname-list.js";
 
 /**
+ * Characters that make a title of the surname before them, not a given name.
+ *
+ * 雷公 is the thunder god, glossed "Lei Gong or Duke of Thunder", and 周公 is
+ * the Duke of Zhou. Their English spells two words where the Chinese is one
+ * title.
+ */
+const TITLE_GIVEN_NAMES: ReadonlySet<string> = new Set(
+  toCharacters("公婆母爷爺王神君帝仙娘"),
+);
+
+/**
  * A tone-numbered syllable without its tone, as the English spells it.
  *
  * `u:` is ü, which the English writes `u`, `ü` or `v`.
@@ -43,8 +54,12 @@ export function glossBoundaries(
   word: string,
   entries: readonly CedictEntry[],
 ): readonly number[] {
-  const surnameLength = surnameLengthOf(toCharacters(word));
-  if (surnameLength === 0) {
+  const characters = toCharacters(word);
+  const surnameLength = surnameLengthOf(characters);
+  if (
+    surnameLength === 0 ||
+    TITLE_GIVEN_NAMES.has(characters.slice(surnameLength).join(""))
+  ) {
     return [];
   }
   const found = entries.some((entry) => {

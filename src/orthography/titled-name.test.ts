@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 
-import { assertArrayEquals } from "@kensio/smartass";
+import { assertArrayEquals, assertStringIncludes } from "@kensio/smartass";
 import { describe, it } from "vitest";
 
 import { convert } from "../decode/convert.js";
@@ -66,5 +66,9 @@ describe("a given name before a title", () => {
       "Ānnà hé hé sāi shì tóngxué.",
       "Gāo xiǎo xiàozhǎng",
     ]);
+  });
+
+  it("keeps a character it cannot read out of the given name", () => {
+    assertStringIncludes(convert(full, "王𠮷明先生"), "𠮷");
   });
 });

@@ -49,6 +49,14 @@ describe("a boundary read off a name's English", () => {
     assertArrayEquals(glossBoundaries("马克思", entries), []);
   });
 
+  it("leaves a surname with a title after it", () => {
+    const entries = entriesOf(
+      "雷公 雷公 [Lei2 gong1] /Lei Gong or Duke of Thunder, the God of Thunder in Chinese mythology/",
+    );
+
+    assertArrayEquals(glossBoundaries("雷公", entries), []);
+  });
+
   it("leaves a word that opens with no listed surname", () => {
     const entries = entriesOf("阿斗 阿斗 [A1 Dou3] /A Dou, a weak ruler/");
 
@@ -65,8 +73,10 @@ describe("the length of a name's surname", () => {
         surnameLengthOf(["歐", "陽", "修"]),
         surnameLengthOf(["欧", "阳"]),
         surnameLengthOf(["阿", "斗"]),
+        surnameLengthOf(["華", "明"]),
+        surnameLengthOf(["莊", "子", "明"]),
       ],
-      [1, 2, 2, 1, 0],
+      [1, 2, 2, 1, 0, 1, 1],
     );
   });
 });
