@@ -310,3 +310,6 @@ tmp/
 
 # Cached upstream source data, fetched by scripts/build-data
 .cache/
+
+# Written by `pnpm conformance` and attached to each GitHub Release
+/conformance.json

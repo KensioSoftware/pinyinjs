@@ -64,3 +64,11 @@ echo
 echo "A major is the one release nobody generated notes for automatically, so"
 echo "it is also the one worth writing a paragraph at the top of: what breaks,"
 echo "and what a consumer has to change."
+
+# The Release workflow attaches the data files and the conformance file to
+# every release it makes (see docs/conformance/). This path has to attach them
+# by hand, once the release above exists.
+pnpm conformance conformance.json "$version"
+echo
+echo "Once the release is published, attach what pinyinswift downloads by tag:"
+echo "  gh release upload v$version data/* conformance.json"

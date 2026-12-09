@@ -127,6 +127,12 @@ plugins:
         major releases are published by hand." >&2;
         exit 1;
         fi
+      # Writes the conformance file for the version being released, for the
+      # GitHub plugin below to attach. It runs in the prepare step, after the
+      # version is decided and before anything is published, so a failure here
+      # stops the release before npm sees it. See docs/conformance/.
+      prepareCmd: >-
+        pnpm conformance conformance.json ${nextRelease.version}
       # Read by the workflow, which needs the version to open the pull request
       # that catches package.json up. Guarded because this file is also
       # runnable outside Actions, where the variable is unset and the redirect
@@ -156,8 +162,16 @@ plugins:
   # commit made inside this run has none. The pull request the workflow opens
   # is that commit taking the ordinary route instead. Tags are unaffected,
   # because the ruleset only covers the default branch.
+  #
+  # The release also carries the files another implementation tests against.
+  # Those are the data files (the same ones the npm tarball ships) and the
+  # conformance file the exec plugin wrote in the prepare step. pinyinswift
+  # pins a release and downloads them by tag. See docs/conformance/.
   - - "@semantic-release/github"
     # The released-in comments this would otherwise leave on every merged pull
     # request and closed issue. The GitHub Release is the announcement.
     - successComment: false
       failComment: false
+      assets:
+        - path: data/*
+        - path: conformance.json

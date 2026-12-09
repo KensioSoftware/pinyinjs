@@ -20,6 +20,22 @@ export interface DictionarySource {
 }
 
 /**
+ * The version of the encoding the files in `data/` are written in.
+ *
+ * `manifest.json` states it as `format`. A reader that is not this package,
+ * pinyinswift for one, checks it before parsing anything and refuses a number
+ * it does not know, so a change to the encoding fails at load rather than
+ * misreading a file that still parses.
+ *
+ * Raise it whenever a reader written against the old encoding would read the
+ * new files wrongly: a column added, moved or given a new meaning, a flag, a
+ * separator, how readings or frequencies are packed, a file added that a reader
+ * must load, or one renamed. A rebuild that only changes what the files say
+ * leaves it alone.
+ */
+export const DATA_FORMAT = 1;
+
+/**
  * The three files a tier is made of.
  */
 export function tierFiles(tier: Tier): {
