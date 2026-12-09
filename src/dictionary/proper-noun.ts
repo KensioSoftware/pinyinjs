@@ -26,6 +26,7 @@ import {
 import { isProperNounTag, type JiebaEntry } from "../sources/jieba.js";
 import type { Syllable } from "../syllable/syllable.js";
 import { KEPT_NAMES } from "./kept-names.js";
+import { isSayingShaped } from "./saying-shape.js";
 import { leadsNames, type NameMassTable } from "./name-mass.js";
 
 /**
@@ -78,7 +79,8 @@ export function properNounOf(
     proposed &&
     (isSingleCharacter(word)
       ? leadsNames(nameMass, word, jiebaEntry?.frequency ?? 0)
-      : senses.length > 0 || isUnlistedName(word, nameMass, lookup));
+      : senses.length > 0 ||
+        isUnlistedName(word, partOfSpeech, nameMass, lookup));
   const isAligned = characterCount(word) === reading.length;
   const boundaries =
     isProperNoun && isAligned
@@ -141,14 +143,19 @@ export function nameLookupOf(
  */
 function isUnlistedName(
   word: string,
+  partOfSpeech: string,
   nameMass: NameMassTable,
   lookup: NameLookup,
 ): boolean {
   const characters = toCharacters(word);
   const head = characters[0] ?? "";
+  if (KEPT_NAMES.has(word) || lookup.isGivenName(word)) {
+    return true;
+  }
+  if (isSayingShaped(characters, partOfSpeech, lookup)) {
+    return false;
+  }
   return (
-    KEPT_NAMES.has(word) ||
-    lookup.isGivenName(word) ||
     leadsNames(nameMass, head, lookup.frequencyOf(head)) ||
     characters
       .slice(2)

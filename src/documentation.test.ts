@@ -1106,6 +1106,28 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "肯塔基州"), "Kěntǎjī Zhōu");
     });
 
+    it("drops a person-name tag from a saying, as the page shows", () => {
+      assertIdentical(
+        convert(dictionary, "没有大将，廖化作先锋。"),
+        "Méiyǒu dàjiàng, liàohuàzuòxiānfēng.",
+      );
+      assertIdentical(
+        convert(dictionary, "下了一场雪，瑞雪兆丰年。"),
+        "Xià le yìcháng xuě, ruìxuězhàofēngnián.",
+      );
+      assertIdentical(convert(dictionary, "侯门深似海"), "hóuménshēnsìhǎi");
+      assertIdentical(convert(dictionary, "云开雾散"), "yúnkāiwùsàn");
+      assertIdentical(convert(dictionary, "东挪西凑"), "dōngnuóxīcòu");
+      assertFalse(dictionary.lookup("瑞雪兆丰年")?.isProperNoun ?? true);
+      assertFalse(dictionary.lookup("廖化作先锋")?.isProperNoun ?? true);
+      // A long name keeps the flag on a capitalised word inside it, a place
+      // is read the old way, and a listed name keeps it regardless.
+      assertIdentical(convert(dictionary, "公孙大娘"), "Gōngsūndàniáng");
+      assertIdentical(convert(dictionary, "东沙群岛"), "Dōngshāqúndǎo");
+      assertIdentical(convert(dictionary, "阿尔卑斯山脉"), "Ā'ěrbēisīshānmài");
+      assertIdentical(convert(dictionary, "斯琴高娃"), "Sīqíngāowá");
+    });
+
     it("reads a listed given name as one name, as the page shows", () => {
       assertIdentical(
         convert(dictionary, "文东今天来了。"),

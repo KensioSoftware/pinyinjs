@@ -189,6 +189,17 @@ convert(dictionary, "肯塔基州"); // "Kěntǎjī Zhōu"
 
 This removed the flag from 6,284 keys. About one in eight is a real name. Some start with a character that also opens ordinary words (琵琶湖, 祝英台, 何仙姑), and some are an administrative place whose own name has no entry (闸北区, 胶南市). The names found in the Chinese Boost 例句 and Tatoeba (长岛, 静安寺, 琵琶湖 and a few more) are listed in `src/dictionary/kept-names.ts` and keep the flag.
 
+jieba also tags hundreds of 成语 and longer sayings `nr`, and their first characters (瑞, 廖, 东, 云) start names often enough to pass. A word tagged `nr` of four characters or more therefore keeps the flag only if it holds a shorter word that CC-CEDICT capitalises, wherever that word sits. 公孙大娘 keeps it on 公孙. 瑞雪兆丰年 holds 瑞雪 and 丰年, which CC-CEDICT writes in lower case, and loses it.
+
+```ts
+convert(dictionary, "没有大将，廖化作先锋。"); // "Méiyǒu dàjiàng, liàohuàzuòxiānfēng."
+convert(dictionary, "侯门深似海"); // "hóuménshēnsìhǎi"
+convert(dictionary, "公孙大娘"); // "Gōngsūndàniáng"
+convert(dictionary, "东沙群岛"); // "Dōngshāqúndǎo"
+```
+
+This removed the flag from 1,039 keys. Places and organisations are read the old way (东沙群岛 and 秦山核电站 hold no capitalised word either), and the few people among the 1,039 (斯琴高娃, 乌孙公主) are listed in `src/dictionary/kept-names.ts`.
+
 A given name that no source lists decodes a character at a time. 文东 came out `Wén Dōng`, with 东 flagged as a place, and 小美的 lost its 美 to 美的, the company Midea, and read the 的 `dí`. The given names found in the Chinese Boost graded reading are listed in `src/dictionary/given-names.ts`, which enters each as a person's name, one word with one capital:
 
 ```ts

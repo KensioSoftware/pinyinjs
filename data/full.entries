@@ -20355,7 +20355,7 @@ qiu1		nr	p
 
 			p
 
-		nr	p
+		nr
 
 
 		nr	p1
@@ -20759,7 +20759,7 @@ dong1 xing1 shi4		ns	p2
 	dong1 chong1 xi1 tu2	nz	p
 
 		ns	p
-dong1 lao2 xi1 yan4		nr	p
+dong1 lao2 xi1 yan4		nr
 		n
 
 
@@ -20783,8 +20783,8 @@ dong1 lao2 xi1 yan4		nr	p
 			p
 		ns
 
-		nr	p
-		nr	p
+		nr
+		nr
 		nz	p
 		ns	p
 		ns	p
@@ -20796,12 +20796,12 @@ dong1 lao2 xi1 yan4		nr	p
 		nt	p2
 
 		ns	p
-		nr	p
+		nr
 
 		ns
 
 		f
-		nr	p
+		nr
 			p1.3
 		n
 
@@ -20927,7 +20927,7 @@ dong1 jia1 chang2 xi1 jia1 duan3
 			p
 			p
 		ns	p
-		nr	p
+		nr
 
 
 		ns	p
@@ -20966,7 +20966,7 @@ dong1 gang3 zi5
 		nr	p
 		ns	p
 		ns	p
-		nr	p
+		nr
 
 
 
@@ -20994,7 +20994,7 @@ dong1 gang3 zi5
 
 		nr	p
 
-		nr	p
+		nr
 		nr
 		i
 
@@ -21024,20 +21024,20 @@ dong1 fu2 xi1 dao3		i
 
 dong1 mo4 xi1 tu2		i
 		l
-		nr	p
+		nr
 		i
 
 		v
 dong1 xian2 xi1 la4		v
 		i
 		i
-		nr	p
-		nr	p
+		nr
+		nr
 	dong1 lao2 xi1 mo1	i
 		v
 
 		i
-		nr	p
+		nr
 		i
 
 		v
@@ -21101,10 +21101,10 @@ dong1 fang1 hui4 li3 yin2 hang2
 
 		t
 
-		nr	p
+		nr
 
 
-		nr	p
+		nr
 
 
 		n
@@ -21205,7 +21205,7 @@ dong1 jian1 yu2 hai3
 
 
 
-		nr	p
+		nr
 dong1 cai1 xi1 chuai1
 		i
 
@@ -21305,7 +21305,7 @@ dong1 zi1
 
 
 
-		nr	p
+		nr
 
 
 
@@ -21314,7 +21314,7 @@ dong1 zi1
 
 
 
-		nr	p
+		nr
 
 
 
@@ -21379,7 +21379,7 @@ dong1 bianr1		nr
 		n
 		nr
 		n
-		nr	p
+		nr
 		ns
 		i
 
@@ -21402,7 +21402,7 @@ dong1 lin2 xi1 she4		i
 		s
 		ns	p
 		n
-		nr	p
+		nr
 dong1 liang4 xi1 she2	dong1 liang2 xi1 she2	n
 
 
@@ -21416,7 +21416,7 @@ dong1 liang4 xi1 she2	dong1 liang2 xi1 she2	n
 		i
 		n
 		i
-		nr	p
+		nr
 
 
 
@@ -21466,7 +21466,7 @@ dong1 feng1 ya1 dao3 xi1 feng1		i
 		i
 		i
 		v
-dong1 piao1 xi1 bo2		nr	p
+dong1 piao1 xi1 bo2		nr
 		i
 		l
 
@@ -25677,9 +25677,9 @@ dan1		ns		dan5
 
 
 
-		nr	p
+		nr
 		nt	p
-		nr	p
+		nr
 		ns	p
 
 
@@ -25815,9 +25815,9 @@ dan1 qie4
 
 
 
-		nr	p
+		nr
 		nt	p
-		nr	p
+		nr
 
 		n
 
@@ -26036,14 +26036,14 @@ dan1 gu1
 
 
 
-		nr	p
+		nr
 
 
 dan1 yue4
 dan1 yue4
 
 
-		nr	p
+		nr
 
 
 
@@ -26080,7 +26080,7 @@ dan1 xia2 di4 mao4		nz	p
 		nr
 		i
 dan1 qing1 di4
-		nr	p
+		nr
 
 
 
@@ -26136,9 +26136,9 @@ dan1 feng4 que1
 
 
 
-		nr	p
+		nr
 
-		nr	p
+		nr
 
 
 
@@ -27798,7 +27798,7 @@ wu1 er3 du1 yu3		nz	p
 
 
 
-		nr	p
+		nr
 wu1 gan1 da2		nr	p
 
 
@@ -27833,7 +27833,7 @@ wu1 la5 cao3	wu1 la1 cao3	nr
 
 
 		nr
-		nr	p
+		nr
 
 		nr
 
@@ -27887,7 +27887,7 @@ wu1 qi1 ma1 hei1
 		i
 
 		i
-		nr	p
+		nr
 
 
 wu1 yan4 ou1
@@ -27967,12 +27967,12 @@ wu1 tu2
 
 
 
+		nr
+
+		nr
 		nr	p
 
-		nr	p
-		nr	p
-
-		nr	p
+		nr
 
 			p
 
@@ -27985,7 +27985,7 @@ wu1 tu2
 
 
 wu1 cun2
-wu1 cun2 tu4 zou3		nr	p
+wu1 cun2 tu4 zou3		nr
 
 		nr	p
 		ns	p2
@@ -28002,8 +28002,8 @@ wu1 cun2 tu4 zou3		nr	p
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -28550,7 +28550,7 @@ qiao2		zg
 		nr
 
 
-		nr	p
+		nr
 		nr
 
 
@@ -28596,7 +28596,7 @@ qiao2 da1 mo2		nr	p
 		nr
 		nr
 
-		nr	p
+		nr
 hu3		zg
 guai1		a
 
@@ -31745,7 +31745,7 @@ qian2 jiu3
 qian2 qian2
 qian2 gan1 jing4
 		z
-qian2 qian2 yi4 yi4		nr	p
+qian2 qian2 yi4 yi4		nr
 
 
 qian2 yi2
@@ -31946,7 +31946,7 @@ qian2 yan2 mo4
 qian2 qiong2
 qian2 dou4
 qian2 dou4
-qian2 duan1 kun1 ni2		nr	p
+qian2 duan1 kun1 ni2		nr
 qian2 zhu2
 qian2 du3
 		v
@@ -34116,10 +34116,10 @@ yun2		ns	p
 
 
 		ns	p
-		nr	p
+		nr
 		nr	p
 
-		nr	p
+		nr
 
 		nr	p
 
@@ -34151,7 +34151,7 @@ yun2 wei2
 
 
 yun2 xing1
-yun2 xing1 xia2 wei4		nr	p
+yun2 xing1 xia2 wei4		nr
 		ns	p
 			p2
 		ns	p2
@@ -34208,7 +34208,7 @@ yun2 jie1 yue4 di4		v
 
 		nr	p
 yun2 tian1 wu4 di4		ns	p
-		nr	p
+		nr
 		ns
 yun2 tour5	yun2 tour2
 yun2 tou2 zi5
@@ -34234,7 +34234,7 @@ yun2 tou2 zi5
 
 		ns	p
 
-		nr	p
+		nr
 		n
 
 
@@ -34243,15 +34243,15 @@ yun2 tou2 zi5
 
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		i
-		nr	p
-		nr	p
+		nr
+		nr
 		ns	p
 		z
-		nr	p
+		nr
 		ns	p
 
 
@@ -34282,8 +34282,8 @@ yun2 qiao2 pian1
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -34303,10 +34303,10 @@ yun2 zhuang1 xiu1 ju1 zi4 shi4 xiao3 yue4 fu3
 
 
 
-		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
+		nr
 
 yun2 cai5	yun2 cai3	nr
 		n
@@ -34315,9 +34315,9 @@ yun2 che4 wu4 juan4
 
 
 		n
-		nr	p
+		nr
 yun2 tai4 du5	yun2 tai4 du4
-		nr	p
+		nr
 
 		i
 
@@ -34331,7 +34331,7 @@ yun2 tai4 du5	yun2 tai4 du4
 
 
 
-		nr	p
+		nr
 
 
 
@@ -34358,7 +34358,7 @@ yun2 tai4 du5	yun2 tai4 du4
 		n
 
 
-yun2 zhao1 yu3 mu4		nr	p
+yun2 zhao1 yu3 mu4		nr
 		nz	p
 		n
 
@@ -34382,7 +34382,7 @@ yun2 zhao1 yu3 mu4		nr	p
 
 
 
-		nr	p
+		nr
 		l
 
 
@@ -34402,7 +34402,7 @@ yun2 zhao1 yu3 mu4		nr	p
 
 
 
-		nr	p
+		nr
 
 
 
@@ -34453,7 +34453,7 @@ yun2 ni2 zhi1 cha1		n
 		i
 		l
 		nr
-		nr	p
+		nr
 		vn
 	yun2 tao2
 
@@ -34524,8 +34524,8 @@ yun2 weng3
 		i
 		i
 yun2 chuang1 wu4 jian4
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -34594,7 +34594,7 @@ yun2 zan1
 
 
 
-		nr	p
+		nr
 
 
 		j
@@ -34616,7 +34616,7 @@ yun2 yin1
 
 
 		nz	p
-		nr	p
+		nr
 		nz	p
 
 
@@ -34630,7 +34630,7 @@ yun2 yin1
 
 
 		n
-		nr	p
+		nr
 
 
 
@@ -34659,9 +34659,9 @@ yun2 chang2
 		ns	p1
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		l
 
 
@@ -34682,7 +34682,7 @@ yun2 peng1
 
 		l
 		l
-		nr	p
+		nr
 
 
 
@@ -34700,7 +34700,7 @@ yun2 peng1
 		nr	p
 		nr	p
 
-		nr	p
+		nr
 
 
 
@@ -34729,7 +34729,7 @@ yun2 jie1 yue4 di4		n
 		ns
 yun2 ji2 xiang3 ying4		n
 		n
-		nr	p
+		nr
 
 		nr
 
@@ -34742,7 +34742,7 @@ yun2 ji2 xiang3 ying4		n
 		n
 
 		nr	p
-		nr	p
+		nr
 		nr
 		ns	p2
 		nr
@@ -34763,9 +34763,9 @@ yun2 mi2
 
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
 
 
@@ -34787,7 +34787,7 @@ yun2 mi2
 
 		nr
 		n
-		nr	p
+		nr
 
 
 
@@ -36810,8 +36810,8 @@ ya4 di4 si1 ya4 bei4 ba1		ns	p3
 		ns	p
 			p4
 		ns	p
-		nr	p
-		nr	p
+		nr
+		nr
 
 		n
 ya4 xi1 er3 a1 la1 fa3 te4			p
@@ -37034,8 +37034,8 @@ ya4 di4 si1 ya4 bei4 ba1		ns	p3
 			p4
 		ns	p
 		ns
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -40472,9 +40472,9 @@ ren2		ng
 
 
 		nr
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		nr
 
 
@@ -40620,13 +40620,13 @@ ren2 bo1 qie4		nr	p
 
 
 		nr
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		nr
 
 		n
-		nr	p
+		nr
 		i
 ren2 zhe3 jian4 ren2 zhi4 zhe3 jian4 zhi4
 		i
@@ -40643,7 +40643,7 @@ ren2 zhi4 yi4 jin4		i
 		n
 
 		nr
-		nr	p
+		nr
 
 
 
@@ -47005,10 +47005,10 @@ bo2 bo5		nr
 		nr	p
 
 		nr
-bo2 lao2 fei1 yan4		nr	p
+bo2 lao2 fei1 yan4		nr
 		nr
 		nr
-bo2 lao2 fei1 yan4		nr	p
+bo2 lao2 fei1 yan4		nr
 		nr
 		nr	p
 	bo2 shu2	nr
@@ -47020,8 +47020,8 @@ bo2 lao2 fei1 yan4		nr	p
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 			p
 			p
 bai3 fu1
@@ -47078,7 +47078,7 @@ bo2 ge2 chang2
 		i
 bo2 le4 xiang4 ma3		nr	p
 
-		nr	p
+		nr
 		nr
 
 
@@ -47100,7 +47100,7 @@ ba4 qi4
 			p
 			p
 			p
-		nr	p
+		nr
 
 		n
 
@@ -47151,8 +47151,8 @@ bo2 yuan3 tie1	bo2 yuan3 tie3	nr	p
 
 
 
-bo2 dao4 wur2		nr	p
-bo2 dao4 wur2		nr	p
+bo2 dao4 wur2		nr
+bo2 dao4 wur2		nr
 bo2 yuan3 tie1	bo2 yuan3 tie3	nr	p
 		nr	p1
 bo2 du1
@@ -51489,7 +51489,7 @@ shir4
 
 
 
-		nr	p
+		nr
 
 		nr
 		n
@@ -51523,7 +51523,7 @@ shi4 ying4		v
 shi4 ying4 sheng1		nr
 
 
-		nr	p
+		nr
 
 
 
@@ -52529,12 +52529,12 @@ hou4 wei4
 hou4 dao4
 
 hou2 men2 si4 hai3		nr
-		nr	p
-hou2 men2 shen1 si4 hai3		nr	p
+		nr
+hou2 men2 shen1 si4 hai3		nr
 
 hou2 men2 si4 hai3		nr
-		nr	p
-hou2 men2 shen1 si4 hai3		nr	p
+		nr
+hou2 men2 shen1 si4 hai3		nr
 hou4 tou2
 		nr	p
 		ns	p2
@@ -53702,8 +53702,8 @@ mian3 ang2
 mian3 zhuo2
 mian3 rong2
 mian3 jiu4
-		nr	p
-fu3 shi2 di4 jie4		nr	p
+		nr
+fu3 shi2 di4 jie4		nr
 mian3 ran2
 mian3 mian3
 mian3 mei2
@@ -60411,8 +60411,8 @@ fu4		nr	p
 		nr	p
 			p
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -72033,7 +72033,7 @@ lan2 ting2 tie1	lan2 ting2 tie4
 		nrt
 
 		nr	p
-		nr	p
+		nr
 
 
 		nr
@@ -72062,7 +72062,7 @@ lan2 ting2 tie1	lan2 ting2 tie4
 		nr	p
 		nr	p
 
-		nr	p
+		nr
 
 
 
@@ -72076,7 +72076,7 @@ lan2 ting2 tie1	lan2 ting2 tie4
 
 
 
-		nr	p
+		nr
 lan2 nao2
 
 
@@ -72095,7 +72095,7 @@ lan2 lao3
 
 
 
-		nr	p
+		nr
 		nrt
 
 
@@ -72119,7 +72119,7 @@ lan2 xiu4
 
 
 		nr
-		nr	p
+		nr
 		nrt
 		nz	p
 		nr
@@ -72127,7 +72127,7 @@ lan2 xiu4
 
 
 
-		nr	p
+		nr
 
 lan2 tiao2
 lan2 re3		nr
@@ -72145,8 +72145,8 @@ lan2 jie1
 
 
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 			p
 		nr	p
 
@@ -77333,10 +77333,10 @@ feng2		nr	p	ping2
 
 
 		nr	p1
-		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
+		nr
 
 		nr	p
 
@@ -77369,7 +77369,7 @@ feng2 ying4
 		nr	p1
 
 ping2 he2
-		nr	p
+		nr
 
 
 		nr	p1
@@ -79464,7 +79464,7 @@ ling2 she2
 		ns	p2
 		ns	p2
 
-		nr	p
+		nr
 
 
 
@@ -79576,7 +79576,7 @@ ling2 luo4
 		nr	p
 
 
-		nr	p
+		nr
 		nr	p
 		nr
 
@@ -80502,7 +80502,7 @@ feng4		nr	p
 
 		nr
 
-		nr	p
+		nr
 
 
 
@@ -80564,8 +80564,8 @@ feng4 bu3
 
 
 		ns	p1
-		nr	p
-		nr	p
+		nr
+		nr
 feng4 zhi1 luan2 gu1		i
 		ns	p
 		ns	p2
@@ -80574,7 +80574,7 @@ feng4 zhi1 luan2 gu1		i
 
 		i
 
-		nr	p
+		nr
 	feng4 chui4
 
 
@@ -80614,7 +80614,7 @@ feng4 tou2 shu4 yan4
 
 
 	feng4 zi5
-	feng4 zi5 long2 sun1	nr	p
+	feng4 zi5 long2 sun1	nr
 
 
 
@@ -80649,7 +80649,7 @@ feng4 yi3 luo2
 		nr	p2
 
 
-		nr	p
+		nr
 
 
 
@@ -80690,15 +80690,15 @@ feng4 yi3 luo2
 
 
 
-		nr	p
+		nr
 
 
-		nr	p
+		nr
 
-		nr	p
+		nr
 		i
 		nr
-		nr	p
+		nr
 
 
 		nr	p
@@ -80708,8 +80708,8 @@ feng4 yi3 luo2
 
 			p
 		ns	p2
-feng4 bo2 luan2 piao1		nr	p
-feng4 bo2 luan2 piao1		nr	p
+feng4 bo2 luan2 piao1		nr
+feng4 bo2 luan2 piao1		nr
 
 
 
@@ -80748,11 +80748,11 @@ feng4 huangr2
 
 
 
-		nr	p
+		nr
 
 
 
-		nr	p
+		nr
 
 
 
@@ -80772,12 +80772,12 @@ feng4 huangr2
 		nr	p
 	feng4 qiao2
 
-		nr	p
-		nr	p
-		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
+		nr
+		nr
+		nr
 
 
 
@@ -80795,8 +80795,8 @@ feng4 fei4 lin2 fu3
 
 feng4 she4
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -80843,7 +80843,7 @@ feng4 zui3
 
 
 
-		nr	p
+		nr
 
 
 
@@ -80860,7 +80860,7 @@ feng4 que1	feng4 que4
 		i
 
 
-		nr	p
+		nr
 		i
 
 
@@ -80868,11 +80868,11 @@ feng4 que1	feng4 que4
 
 
 
-		nr	p
+		nr
 
 
 
-		nr	p
+		nr
 
 		n
 
@@ -85321,7 +85321,7 @@ liu2 shan4		nr	p1
 
 		nr	p1
 
-		nr	p
+		nr
 			p1
 
 liu2 a1 dou3
@@ -91346,7 +91346,7 @@ liu2 shan4		nr	p1
 			p1
 		nr	p1
 
-		nr	p
+		nr
 			p1
 
 liu2 a1 dou3
@@ -96363,8 +96363,8 @@ bei3 bei1 nan2 tie1
 
 		n
 		ns	p2
-		nr	p
-		nr	p
+		nr
+		nr
 		f
 		n
 
@@ -96429,14 +96429,14 @@ bei3 mo4
 			p
 		j
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 			p
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		nr	p
 		nt	p
 		nt	p
@@ -96480,23 +96480,23 @@ bei3 bianr1
 bei3 chang2 wei3 shan1 que4
 bei3 chang2 wei3 shan1 que4
 		ns	p
-		nr	p
+		nr
 		l
 		ns	p
 
 bei3 men2 guan3 yue4		n
-bei3 men2 suo3 yue4		nr	p
+bei3 men2 suo3 yue4		nr
 
 
 		ns	p
 		ns	p2
 		ns	p
-		nr	p
+		nr
 		l
 		ns	p
 
 bei3 men2 guan3 yue4		n
-bei3 men2 suo3 yue4		nr	p
+bei3 men2 suo3 yue4		nr
 
 
 
@@ -96528,10 +96528,10 @@ bei3 ling3 di4		l
 bei3 ling3 di4		l
 
 		ns
-		nr	p
+		nr
 
 		ns
-		nr	p
+		nr
 
 
 
@@ -100031,7 +100031,7 @@ hua4 tuo2 zai4 shi4			p1
 hua2 xing1 hui4		nt	p
 		ns	p
 hua2 guan1
-hua2 guan1 li4 fu2		nr	p
+hua2 guan1 li4 fu2		nr
 
 
 
@@ -100085,7 +100085,7 @@ hua1 shi2
 		nr	p2
 
 
-	hua4 feng1 san1 zhu4	nr	p
+	hua4 feng1 san1 zhu4	nr
 		nr
 		nr
 		ns	p2
@@ -100123,7 +100123,7 @@ hua4 bian3
 
 
 		nz	p
-		nr	p
+		nr
 
 
 
@@ -100679,7 +100679,7 @@ zhuo2 di4
 
 
 		nr
-		nr	p
+		nr
 		nr	p
 		nr	p2
 		nr	p2
@@ -100704,18 +100704,18 @@ zhuo2 di4
 
 
 		nr
-		nr	p
+		nr
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		a
 	zhuo2 zhu4	a
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -100726,8 +100726,8 @@ zhuo2 di4
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 zhuo2 zhu4		a
 
@@ -101792,7 +101792,7 @@ nan2 yue4 fu1 ren5	nan2 yue4 fu1 ren2
 			p2
 
 
-nan2 zhou1 guan1 mian3		nr	p
+nan2 zhou1 guan1 mian3		nr
 
 
 		nr	p
@@ -101906,7 +101906,7 @@ nan2 chao2 xian3		ns	p1
 
 
 
-		nr	p
+		nr
 
 
 		nz	p
@@ -101927,7 +101927,7 @@ nan2 bang1 zi5		nr	p
 
 
 
-		nr	p
+		nr
 
 		ns
 
@@ -101949,7 +101949,7 @@ nan2 yue4		ns	p
 		ns	p2
 		ns	p
 
-		nr	p
+		nr
 		ns	p1
 nan2 ge1 zi5
 		ns	p1
@@ -102132,13 +102132,13 @@ nan2 ji1 bei3 dou3		i
 			p2
 		ns	p
 		ns	p
-		nr	p
+		nr
 		j
 		n
 		n
 		nt	p
 		nt	p
-		nr	p
+		nr
 			p
 		ns	p2
 		ns	p2
@@ -102291,7 +102291,7 @@ nan2 chang2 qu1		ns	p
 
 
 
-		nr	p
+		nr
 		ns	p
 
 
@@ -102359,11 +102359,11 @@ nan2 yang2 di4 qu1
 
 
 		nr	p
-		nr	p
+		nr
 
 
 		nr	p
-		nr	p
+		nr
 
 
 
@@ -113785,7 +113785,7 @@ xie2 tai4
 
 
 		nr
-		nr	p
+		nr
 		nr	p
 xie2 mou2
 
@@ -115680,11 +115680,11 @@ ji2 ren2 zi4 you3 tian1 xiang4		i
 ji2 xiong1 wei4 bu3		l
 		i
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
-		nr	p
+		nr
 		nr	p
 			p
 			p3
@@ -115790,14 +115790,14 @@ ji2 ying4
 
 
 		nrt
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
 		ns	p
 
 
-		nr	p
+		nr
 		ns	p
 		nr	p
 
@@ -115855,10 +115855,10 @@ ji2 ying4
 
 
 
-		nr	p
+		nr
 
 
-		nr	p
+		nr
 
 
 		nr
@@ -115873,11 +115873,11 @@ ji2 ying4
 
 		nrt
 
-		nr	p
+		nr
 		ns	p1
 
 
-		nr	p
+		nr
 	ji2 luo2 mi3 tu2
 
 	ji2 luo2 mi3 tu2
@@ -118545,7 +118545,7 @@ lü3		nr	p
 		nr	p1
 		nr	p
 		ns	p2
-		nr	p
+		nr
 
 		nr	p2
 		nr	p1
@@ -119961,10 +119961,10 @@ wu2 gong1 yan4
 			p
 		ns	p2
 
-		nr	p
+		nr
 		nr
 
-		nr	p
+		nr
 
 
 			p1
@@ -120181,10 +120181,10 @@ wu2 gong1 yan4
 			p
 		ns	p2
 
-		nr	p
+		nr
 		nr
 
-		nr	p
+		nr
 
 			p1
 
@@ -120944,7 +120944,7 @@ lü3		nr	p
 		nr	p1
 		nr	p
 		ns	p2
-		nr	p
+		nr
 
 		nr	p2
 		nr	p1
@@ -124169,7 +124169,7 @@ tao2		zg
 
 
 xian2		ns	p
-		nr	p
+		nr
 		nr
 
 
@@ -124180,7 +124180,7 @@ xian2 si1 sir1
 
 xian2 wan2 zi5
 
-		nr	p
+		nr
 
 xian2 xing1		ns	p
 xian2 xing1 shi4		ns	p2
@@ -124191,7 +124191,7 @@ xian2 xing1 shi4		ns	p2
 		n
 
 
-		nr	p
+		nr
 		n
 
 
@@ -129155,7 +129155,7 @@ qiao2
 		nr
 
 
-		nr	p
+		nr
 		nr
 
 			p3
@@ -129204,7 +129204,7 @@ qiao2 da1 mo2		nr	p
 		nr
 		nr
 
-		nr	p
+		nr
 yan4
 dan1		n		chan2,shan4
 		b
@@ -129698,7 +129698,7 @@ xi2
 yu4		nr	p
 			p2
 
-		nr	p
+		nr
 
 
 
@@ -157814,8 +157814,8 @@ qi4 tie1
 
 		n
 		n
-		nr	p
-		nr	p
+		nr
+		nr
 
 qi4 bir4
 qi4 bir4
@@ -158420,7 +158420,7 @@ ao4 er3 de2 si1 he4 xu1 li2			p
 		nrt
 ao4 she2
 		nr
-		nr	p
+		nr
 
 		nz	p1
 		nr	p
@@ -158601,7 +158601,7 @@ ao4 se4 ti1		nr	p
 		nrt
 ao4 she2
 		nr
-		nr	p
+		nr
 
 		nz	p1
 		nr	p
@@ -162317,11 +162317,11 @@ yao2		nr	p
 		nr	p1
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
-		nr	p
-		nr	p
+		nr
+		nr
 dong4		zg
 jiang1		nr	p
 
@@ -162343,7 +162343,7 @@ jiang1 tai4 gong1 diao4 yu2 yuan4 zhe3 shang4 gou1			p
 		nr	p1
 
 
-		nr	p
+		nr
 		nr
 		nr	p
 
@@ -165844,7 +165844,7 @@ kong3		nr	p
 		i
 		l
 		l
-	kong3 xi2 mo4 tu2	nr	p
+	kong3 xi2 mo4 tu2	nr
 
 		nr	p
 		nr	p
@@ -165857,7 +165857,7 @@ kong3		nr	p
 
 		n
 		n
-		nr	p
+		nr
 
 
 
@@ -166414,8 +166414,8 @@ sun1 shao4 nai3 nai5
 sun1 shao4 ye5	sun1 shao4 ye2
 			p1
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 		nr	p1
@@ -166723,8 +166723,8 @@ meng4 gu1 gu5
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		ns	p
 			p2
 			p2
@@ -167815,7 +167815,7 @@ sun1 zi5 ding4 li3			p
 sun1 shao4 nai3 nai5
 sun1 shao4 ye5	sun1 shao4 ye2
 			p1
-		nr	p
+		nr
 
 
 		nr	p1
@@ -167862,7 +167862,7 @@ sun1 hou2 zi5
 
 
 
-		nr	p
+		nr
 nao1		n
 
 
@@ -170046,7 +170046,7 @@ song4 gan1 jie2		nr	p
 		nr	p1
 		nr	p1
 		nr	p1
-		nr	p
+		nr
 		nr	p1
 
 		nr	p
@@ -170080,13 +170080,13 @@ song4 jin1 lu3 xue1	song4 jin1 lu3 xue4	n
 
 
 
-		nr	p
+		nr
 
-		nr	p
+		nr
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		nr	p
 
 
@@ -191145,7 +191145,7 @@ wan2
 qi2		zg
 
 
-		nr	p
+		nr
 
 
 
@@ -191211,9 +191211,9 @@ cen2 shen1
 		nr	p1
 		nr	p
 
-		nr	p
+		nr
 
-		nr	p
+		nr
 
 		nr	p
 		nr	p2
@@ -191701,9 +191701,9 @@ yue4		nr	p
 		nr	p
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
 		ns	p
 		ns	p
@@ -193246,7 +193246,7 @@ qin1
 
 
 
-		nr	p
+		nr
 
 
 
@@ -193478,7 +193478,7 @@ qin1		zg
 
 
 
-		nr	p
+		nr
 
 
 
@@ -195502,7 +195502,7 @@ gong3 gu4 zhen4 di4
 ju4
 wu1		nr	p
 
-		nr	p
+		nr
 wur1
 wur1
 		nr
@@ -195561,7 +195561,7 @@ wur1
 
 
 
-		nr	p
+		nr
 
 
 
@@ -196045,7 +196045,7 @@ ba1 er3 di4 mo2		ns	p
 ba1 ba1 er5 de5
 
 ba1 ba1 er5 de5
-	ba1 ba5 jie5 jie5	nr	p
+	ba1 ba5 jie5 jie5	nr
 
 		nrt
 
@@ -196321,8 +196321,8 @@ ba1 ma3 gan1 lao4			p
 			p2.4
 		nr	p
 		ns
-ba1 gao1 zhir1		nr	p
-ba1 gao1 zhir1		nr	p
+ba1 gao1 zhir1		nr
+ba1 gao1 zhir1		nr
 		ns	p
 		nt	p2
 		nt	p
@@ -206265,8 +206265,8 @@ yin4 jian4 sheng1
 liao4		nr	p
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 			p1
@@ -210094,8 +210094,8 @@ hong2		zg
 hong5 chi5 yuan5 mo5
 hong5 chi5 yuan5 mo5
 
-		nr	p
-		nr	p
+		nr
+		nr
 		nr	p
 		nr
 
@@ -210319,8 +210319,8 @@ zhang1 xun1 fu4 bi4			p1.2
 
 		nr	p
 		i
-		nr	p
-		nr	p
+		nr
+		nr
 		nr	p1
 
 
@@ -210414,7 +210414,7 @@ zhang1 ye4 di4 qu1		ns	p
 		nr
 
 		ns	p
-		nr	p
+		nr
 
 
 		nr	p
@@ -210445,7 +210445,7 @@ zhang1 xi1
 		nr	p1
 
 		nr	p1.2.3
-		nr	p
+		nr
 
 
 
@@ -210457,8 +210457,8 @@ zhang1 xi1
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		i
 
 		i
@@ -211081,8 +211081,8 @@ zhang1 xun1 fu4 bi4			p1.2
 		nr	p
 		nr	p
 		i
-		nr	p
-		nr	p
+		nr
+		nr
 		nr	p1
 
 
@@ -211173,7 +211173,7 @@ zhang1 ye4 di4 qu1		ns	p
 		nr
 
 		ns	p
-		nr	p
+		nr
 
 		nr	p
 		nr	p1
@@ -211204,7 +211204,7 @@ zhang1 xi1
 		nr	p1
 
 		nr	p1.2.3
-		nr	p
+		nr
 
 
 
@@ -211215,8 +211215,8 @@ zhang1 xi1
 		i
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		i
 
 		i
@@ -218639,7 +218639,7 @@ de2 xing1 shi4		ns	p2
 		ns	p2
 		nz	p
 
-		nr	p
+		nr
 
 			p
 			p
@@ -218792,8 +218792,8 @@ de2 yi4 zhi4 yin2 hang2		nt	p3
 
 		nr	p
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 		nrt
@@ -218816,11 +218816,11 @@ de2 yi4 zhi4 yin2 hang2		nt	p3
 			p1.2
 			p1.2
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
-		nr	p
+		nr
 		nr	p
 		ns	p2
 		ns	p2
@@ -218902,8 +218902,8 @@ de2 bo2 neng2 xian3		i
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -218921,7 +218921,7 @@ de2 pei4 tian1 di4		n
 		ns	p
 		nrt
 		nrt
-		nr	p
+		nr
 
 		nr	p
 		nr	p2
@@ -218933,8 +218933,8 @@ de2 pei4 tian1 di4		n
 		ns	p
 		ns	p2
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -229427,8 +229427,8 @@ hui4 geng1 si1		nr	p
 
 		i
 		i
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 hui4 te4 ni1 xiu1 si1 dun4			p
@@ -229480,9 +229480,9 @@ hui4 yang2 di4 qu1
 		nr
 		nr
 
-		nr	p
+		nr
 
-		nr	p
+		nr
 
 hui4 xian4
 hui4 xian4
@@ -238346,8 +238346,8 @@ qi1		nr	p
 
 
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -243597,8 +243597,8 @@ yang2 chang2		n
 		nr	p
 		nz
 		ns	p
-		nr	p
-		nr	p
+		nr
+		nr
 
 		nr	p
 		n
@@ -243646,7 +243646,7 @@ yang2 yang2 zi4 de2		i
 		v
 
 
-		nr	p
+		nr
 	yang2 qi5
 		ns	p
 		nz	p
@@ -243658,7 +243658,7 @@ yang2 yang2 zi4 de2		i
 
 
 		i
-		nr	p
+		nr
 		nr
 
 
@@ -245012,9 +245012,9 @@ bian4		zg
 
 
 
-		nr	p
+		nr
 
-		nr	p
+		nr
 chao1		v
 		n
 
@@ -260622,8 +260622,8 @@ yang2 panr4
 yang2 chang2		n
 
 		ns	p
-		nr	p
-		nr	p
+		nr
+		nr
 
 		nr	p
 		n
@@ -260670,7 +260670,7 @@ yang2 yang2 zi4 de2		i
 		v
 
 
-		nr	p
+		nr
 
 	yang2 qi5
 		ns	p
@@ -260681,7 +260681,7 @@ yang2 yang2 zi4 de2		i
 
 
 		i
-		nr	p
+		nr
 		nr
 		i
 
@@ -276037,7 +276037,7 @@ si1 wen2 he4 ding4			p
 		n
 si1 wen2 sao3 di4		nz	p
 si1 wen2 sao3 di4		nz	p
-		nr	p
+		nr
 		nrt
 			p5
 			p5
@@ -283086,9 +283086,9 @@ shi2 jun4
 
 kuang4		nr
 		nr
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
 		n
 
@@ -283135,7 +283135,7 @@ kuang4 di4		n
 
 
 
-		nr	p
+		nr
 
 
 
@@ -283191,7 +283191,7 @@ kuang4 yang3
 
 
 
-		nr	p
+		nr
 
 
 
@@ -283539,7 +283539,7 @@ chang1		nr	p
 
 
 
-chang2 ting2 zhi1 ke4		nr	p
+chang2 ting2 zhi1 ke4		nr
 		n
 
 
@@ -283649,8 +283649,8 @@ chang1 xing1
 
 
 		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -287558,7 +287558,7 @@ jin4 jiang1 di4 qu1
 		ns	p2
 		nr
 		nrt
-		nr	p
+		nr
 
 
 
@@ -287573,7 +287573,7 @@ jin4 jiang1 di4 qu1
 
 
 
-		nr	p
+		nr
 
 
 
@@ -287621,7 +287621,7 @@ jin4 jiang1 di4 qu1
 		ns	p2
 		nr
 		nrt
-		nr	p
+		nr
 
 
 
@@ -287634,7 +287634,7 @@ jin4 jiang1 di4 qu1
 
 
 
-		nr	p
+		nr
 
 
 
@@ -291391,9 +291391,9 @@ li4		zg
 chen2		zg
 kuang4		nr
 		nr
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
 		n
 
@@ -291438,7 +291438,7 @@ kuang4 di4		n
 
 		n
 
-		nr	p
+		nr
 
 
 
@@ -291494,8 +291494,8 @@ kuang4 yang3
 		n
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -292954,8 +292954,8 @@ cao2 mu4
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		nr	p1
 			p1
 
@@ -293064,8 +293064,8 @@ man4 zhu1 sha1 hua1
 		n
 		nr	p
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 		ns	p
@@ -299142,7 +299142,7 @@ zhu1 wan4 juan4
 
 
 
-		nr	p
+		nr
 
 
 zhu1 yun2 zhe1 kan3
@@ -299184,7 +299184,7 @@ zhu1 juan4
 		nr
 
 
-		nr	p
+		nr
 		i
 		i
 		n
@@ -299237,14 +299237,14 @@ zhu1 juan4
 
 
 zhu1 gan1
-zhu1 gan1 yu4 qi1		nr	p
+zhu1 gan1 yu4 qi1		nr
 		nr	p1
 		nr	p
 
 		nr	p1
 
-		nr	p
-		nr	p
+		nr
+		nr
 		nrfg
 
 		nr	p1
@@ -299309,14 +299309,14 @@ zhu1 gan1 yu4 qi1		nr	p
 
 
 
-		nr	p
+		nr
 		vn
 
 zhu1 pan2 yu4 dui4		ns	p
 
 		nr	p
 
-		nr	p
+		nr
 		vn
 
 
@@ -299354,17 +299354,17 @@ zhu1 you2 huo4 yao4
 
 
 
-		nr	p
+		nr
 		nr	p1
 
 
 
 
 
-zhu1 pan2 yu4 dui4		nr	p
+zhu1 pan2 yu4 dui4		nr
 
 
-zhu1 pan2 yu4 dui4		nr	p
+zhu1 pan2 yu4 dui4		nr
 
 		nr	p1
 		nr	p
@@ -299511,14 +299511,14 @@ zhu1 zhu1
 
 
 
-		nr	p
+		nr
 
 
-		nr	p
+		nr
 
 
 
-		nr	p
+		nr
 
 zhu1 chang2
 
@@ -299587,29 +299587,29 @@ zhu1 you2 huo4 yao4
 		nr	p1
 
 		nr	p
-		nr	p
+		nr
 		i
 
 
-		nr	p
+		nr
 
 zhu1 que1
 		nr	p
-		nr	p
+		nr
 		i
 
 
-		nr	p
+		nr
 
 zhu1 que1
 
 
 
-		nr	p
+		nr
 
 
 
-		nr	p
+		nr
 
 
 
@@ -299642,16 +299642,16 @@ zhu1 yun2 zhe1 kan3
 
 		nr	p
 
-		nr	p
-		nr	p
-	zhu1 yan2 he4 fa3	nr	p
+		nr
+		nr
+	zhu1 yan2 he4 fa3	nr
 
 
 		nr	p
 
-		nr	p
-		nr	p
-zhu1 yan2 he4 fa4	zhu1 yan2 he4 fa3	nr	p
+		nr
+		nr
+zhu1 yan2 he4 fa4	zhu1 yan2 he4 fa3	nr
 
 
 
@@ -300991,7 +300991,7 @@ li3 xia4 bu4 zheng3 guan1
 li3 xia4 bu4 zheng4 guan1
 
 
-		nr	p
+		nr
 		nr	p1
 			p1
 
@@ -301254,9 +301254,9 @@ li3 kuo4			p1
 
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
 li3 chong2 mao4		nr	p1
 
@@ -302120,7 +302120,7 @@ du4 er3 bo2 te4 meng3 gu3 zu2 zi4 zhi4 xian4	du4 er3 bo2 te4 meng2 gu3 zu2 zi4 z
 
 		n
 
-	du4 wei2 shen4 fang2	nr	p
+	du4 wei2 shen4 fang2	nr
 
 
 
@@ -302156,10 +302156,10 @@ du4 er3 bo2 te4 meng3 gu3 zu2 zi4 zhi4 xian4	du4 er3 bo2 te4 meng2 gu3 zu2 zi4 z
 			p
 			p
 
-	du4 jian4 fang2 wei2	nr	p
+	du4 jian4 fang2 wei2	nr
 		nr
 	du4 jian4 chu2 wei2	i
-	du4 jian4 fang2 wei2	nr	p
+	du4 jian4 fang2 wei2	nr
 		nr
 	du4 jian4 chu2 wei2	i
 		nr	p
@@ -302194,8 +302194,8 @@ du4 er3 bo2 te4 meng3 gu3 zu2 zi4 zhi4 xian4	du4 er3 bo2 te4 meng2 gu3 zu2 zi4 z
 
 		l
 
-		nr	p
-		nr	p
+		nr
+		nr
 		nrfg
 du4 xing1 shi4 ji1 rou4 ying2 yang3 bu4 liang2 zheng4			p
 
@@ -302255,28 +302255,28 @@ du4 suo1 fu1 ren5	du4 suo1 fu1 ren2		p
 		i
 		nz	p
 du4 men2 se4 dou4
-du4 men2 ping2 ji4		nr	p
+du4 men2 ping2 ji4		nr
 du4 men2 hui4 ji4	du4 men2 hui4 ji1	i
 		i
 du4 men2 jue2 ji4	du4 men2 jue2 ji1	i
-du4 men2 zi4 shou4		nr	p
+du4 men2 zi4 shou4		nr
 		ns	p
 
-		nr	p
+		nr
 du4 men2 mian5 bi4		nz	p
 
 		nr
 		i
 		nz	p
 du4 men2 se4 dou4
-		nr	p
+		nr
 	du4 men2 hui4 ji1	i
 		i
 	du4 men2 jue2 ji1	i
-du4 men2 zi4 shou4		nr	p
+du4 men2 zi4 shou4		nr
 		ns	p
 
-		nr	p
+		nr
 du4 men2 mian5 bi4		nz	p
 
 
@@ -302330,8 +302330,8 @@ du4 xi1 fang1 wei1		i
 
 		nr	p
 
-du4 mo4 wei2 shi1		nr	p
-du4 mo4 wei2 shi1		nr	p
+du4 mo4 wei2 shi1		nr
+du4 mo4 wei2 shi1		nr
 
 li2
 yi2 tao2
@@ -303176,9 +303176,9 @@ yang2 zhen4 ning4	yang2 zhen4 ning2	nr	p1
 
 		nr	p
 		nr
-		nr	p
+		nr
 
-		nr	p
+		nr
 
 
 		nr	p
@@ -303215,7 +303215,7 @@ yang2 zhen4 ning4	yang2 zhen4 ning2	nr	p1
 			p1
 		nr	p1
 
-		nr	p
+		nr
 
 
 
@@ -303232,15 +303232,15 @@ yang2 zhen4 ning4	yang2 zhen4 ning2	nr	p1
 			p1
 
 
-		nr	p
+		nr
 
 
-yang2 hu5 hui3 xing4		nr	p
+yang2 hu5 hui3 xing4		nr
 
 yang2 hua1 lao4
 
 
-		nr	p
+		nr
 		nr	p1
 
 		nr	p1
@@ -303253,7 +303253,7 @@ yang2 hua1 lao4
 
 		nr	p
 		nr	p2
-		nr	p
+		nr
 
 
 
@@ -303569,7 +303569,7 @@ dong1 dao3 xi1 wai1 de5 zou3
 		nr	p
 		n
 
-dong1 lao2 xi1 yan4		nr	p
+dong1 lao2 xi1 yan4		nr
 		n
 
 
@@ -303590,8 +303590,8 @@ dong1 lao2 xi1 yan4		nr	p
 			p
 		ns
 
-		nr	p
-		nr	p
+		nr
+		nr
 		nz	p
 		ns	p
 		ns	p
@@ -303603,12 +303603,12 @@ dong1 lao2 xi1 yan4		nr	p
 		nt	p2
 
 		ns	p
-		nr	p
+		nr
 
 		ns
 
 		f
-		nr	p
+		nr
 			p1.3
 
 dong1 mian3
@@ -303725,7 +303725,7 @@ dong1 jia1 chang2 xi1 jia1 duan3
 		ns	p
 
 
-		nr	p
+		nr
 		ns	p
 
 		nr	p
@@ -303763,7 +303763,7 @@ dong1 gang3 zi5
 		nr	p
 		ns	p
 		ns	p
-		nr	p
+		nr
 
 
 		nr	p1
@@ -303795,7 +303795,7 @@ dong1 gang3 zi5
 
 		nr	p
 
-		nr	p
+		nr
 		nr
 		i
 		n
@@ -303827,21 +303827,21 @@ dong1 mo4 xi1 tu2		i
 
 		i
 		i
-		nr	p
-		nr	p
+		nr
+		nr
 		v
 
 		i
 		ns	p
 		i
-		nr	p
+		nr
 
 	dong1 lao2 xi1 mo1	i
 		v
 dong1 xian2 xi1 la4		v
 		v
 		n
-		nr	p
+		nr
 		ns	p
 		i
 
@@ -303901,10 +303901,10 @@ dong1 fang1 ri4 tou5 yi1 da4 dui1
 
 		t
 
-		nr	p
+		nr
 
 
-		nr	p
+		nr
 
 
 		ns
@@ -304012,7 +304012,7 @@ dong1 qiang2 chu3 zi3		n
 
 dong1 cai1 xi1 chuai1
 		i
-		nr	p
+		nr
 
 		nr	p
 
@@ -304113,7 +304113,7 @@ dong1 zi1
 		i
 
 		ns	p
-		nr	p
+		nr
 
 
 		ns	p
@@ -304130,7 +304130,7 @@ dong1 zi1
 
 
 
-		nr	p
+		nr
 dong1 xi5		ns
 
 
@@ -304189,7 +304189,7 @@ dong1 xue2 xi1 dao3		v
 		n
 		nr
 		n
-		nr	p
+		nr
 		ns
 		i
 
@@ -304224,7 +304224,7 @@ dong1 lin2 xi1 she4		i
 		s
 		ns	p
 		n
-		nr	p
+		nr
 dong1 liang4 xi1 she2	dong1 liang2 xi1 she2	n
 
 
@@ -304242,7 +304242,7 @@ dong1 liang4 xi1 she2	dong1 liang2 xi1 she2	n
 
 
 
-		nr	p
+		nr
 
 		ns	p
 dong1 e1		ns	p
@@ -304293,7 +304293,7 @@ dong1 feng1 ya1 dao3 xi1 feng1		i
 		i
 		i
 		v
-dong1 piao1 xi1 bo2		nr	p
+dong1 piao1 xi1 bo2		nr
 		i
 		l
 
@@ -308032,9 +308032,9 @@ bai3 tai2
 bai3 ju3
 bai3 ju3 zhi1 zhan4			p3
 bai3 zhou1
-bai3 zhou1 zhi1 jie2		nr	p
-bai3 zhou1 zhi1 jie2		nr	p
-bai3 zhou1 zhi1 shi4		nr	p
+bai3 zhou1 zhi1 jie2		nr
+bai3 zhou1 zhi1 jie2		nr
+bai3 zhou1 zhi1 shi4		nr
 bai3 zhou1 jie2
 bai3 zhou1 jie2
 bai3 jie2 song1 cao1
@@ -309123,8 +309123,8 @@ liu3		n
 liu3 xia4 daor4
 liu3 xia4 daor4
 		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
 
 		n
 
@@ -309149,14 +309149,14 @@ liu3 xia4 daor4
 
 
 		i
-		nr	p
-		nr	p
-		nr	p
-
-
+		nr
+		nr
 		nr	p
 
+
 		nr	p
+
+		nr
 		ns	p
 		ns	p2
 		ns	p2
@@ -309165,11 +309165,11 @@ liu3 xia4 daor4
 
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
-		nr	p
+		nr
 
 
 liu3 zi5 xi4		n
@@ -309229,7 +309229,7 @@ liu3 guai3 zi5
 
 
 
-		nr	p
+		nr
 
 		nr
 		l
@@ -309297,8 +309297,8 @@ liu3 yi4 zhuan4 shu1
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 		ns	p
@@ -309343,12 +309343,12 @@ liu3 yi4 zhuan4 shu1
 
 		nr
 
-		nr	p
+		nr
 
 
 		nr	p
 
-		nr	p
+		nr
 		nr
 
 
@@ -309362,7 +309362,7 @@ liu3 lu4 hua1 hong2
 
 
 
-		nr	p
+		nr
 		nr
 		n
 
@@ -309373,7 +309373,7 @@ liu3 lu4 hua1 hong2
 
 
 
-		nr	p
+		nr
 
 
 		n
@@ -309398,7 +309398,7 @@ liu3 yin1	liu3 yin4
 	liu3 zhuang1 xiang4 fa3
 
 		nr
-liu3 ying1 hua1 yan4		nr	p
+liu3 ying1 hua1 yan4		nr
 
 		nr	p
 
@@ -309440,10 +309440,10 @@ liu3 an1
 		ns	p
 liu3 yin1 zai3
 
-		nr	p
-		nr	p
+		nr
+		nr
 
-		nr	p
+		nr
 
 		ns	p
 liu3 yin1 zai3
@@ -309460,13 +309460,13 @@ liu3 yin1 zai3
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		n
 
 
 		nr
-liu3 ying1 hua1 yan4		nr	p
+liu3 ying1 hua1 yan4		nr
 liu3 ma2 zi5		nr	p
 
 
@@ -311963,10 +311963,10 @@ gui4 guan1		nr
 
 
 
-		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
+		nr
 
 
 
@@ -311991,9 +311991,9 @@ gui4 guan1		nr
 
 
 gui4 she2
-gui4 she2 yi1 zhi1		nr	p
-gui4 she2 lan2 cui1		nr	p
-gui4 she2 lan2 cui1		nr	p
+gui4 she2 yi1 zhi1		nr
+gui4 she2 lan2 cui1		nr
+gui4 she2 lan2 cui1		nr
 
 
 			p
@@ -312013,7 +312013,7 @@ gui4 lin2 di4 qu1		ns	p
 			p2.3
 		nr
 
-		nr	p
+		nr
 
 
 
@@ -312028,8 +312028,8 @@ gui4 lin2 di4 qu1		ns	p
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -312043,7 +312043,7 @@ gui4 lin2 di4 qu1		ns	p
 
 	gui4 fu3
 
-gui4 yu4 zhi1 di4		nr	p
+gui4 yu4 zhi1 di4		nr
 
 		n
 
@@ -312084,7 +312084,7 @@ gui4 yu4 zhi1 di4		nr	p
 
 
 
-		nr	p
+		nr
 
 
 
@@ -312121,8 +312121,8 @@ gui4 que1
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -312758,9 +312758,9 @@ sang1		nr	p
 
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
 
 
@@ -312776,11 +312776,11 @@ sang1 ye4 guan1
 		nr	p
 		nr	p
 
-		nr	p
-		nr	p
-		nr	p
-sang1 tu3 chou2 miu4		nr	p
-sang1 tu3 chou2 miu4		nr	p
+		nr
+		nr
+		nr
+sang1 tu3 chou2 miu4		nr
+sang1 tu3 chou2 miu4		nr
 sang1 di4 nuo4 min2 zu2 jie3 fang4 zhen4 xian4			p3.5.7
 sang1 di4 nuo4 min2 zu2 jie3 fang4 zhen4 xian4			p3.5.7
 		nr	p
@@ -312807,7 +312807,7 @@ sang1 gan1
 
 
 
-		nr	p
+		nr
 		n
 
 			p
@@ -312875,20 +312875,20 @@ sang1 shu1 weng3 you3	sang1 shu1 weng4 you3
 
 sang1 rou2
 		nr	p
-		nr	p
+		nr
 
 
 
-		nr	p
+		nr
 
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
-		nr	p
+		nr
 
 
 sang1 shu1 weng3 you3	sang1 shu1 weng4 you3
@@ -312911,7 +312911,7 @@ sang1 shu1 weng3 you3	sang1 shu1 weng4 you3
 		nr	p
 		ns	p
 		ns	p
-		nr	p
+		nr
 
 
 
@@ -312958,11 +312958,11 @@ sang1 zhu4 jing1
 sang1 zhu4 weng1
 
 sang1 yin1 bu4 xi3		n
-sang1 yin1 wei4 yi2		nr	p
+sang1 yin1 wei4 yi2		nr
 
 
 
-		nr	p
+		nr
 
 		nr	p
 sang1 ye4 guan1
@@ -312973,7 +312973,7 @@ sang1 renr4
 
 
 sang1 yin1 bu4 xi3		n
-sang1 yin1 wei4 yi2		nr	p
+sang1 yin1 wei4 yi2		nr
 
 
 sang1 pao1
@@ -313407,7 +313407,7 @@ liang2 zi5 hu2		nr	p
 liang2 zi5 hu2 qu1		ns	p3
 liang2 zi5 hu2 qu1		ns	p3
 
-		nr	p
+		nr
 
 
 
@@ -317493,10 +317493,10 @@ yang2 zhen4 ning4	yang2 zhen4 ning2	nr	p1
 
 		nr	p
 		nr
-		nr	p
+		nr
 
 
-		nr	p
+		nr
 
 
 		nr	p
@@ -317534,7 +317534,7 @@ yang2 zhen4 ning4	yang2 zhen4 ning2	nr	p1
 
 		nr	p1
 
-		nr	p
+		nr
 
 
 
@@ -317552,16 +317552,16 @@ yang2 zhen4 ning4	yang2 zhen4 ning2	nr	p1
 
 
 
-		nr	p
+		nr
 
-yang2 hu5 hui3 xing4		nr	p
+yang2 hu5 hui3 xing4		nr
 
 yang2 hua1 lao4
 
 
 
 yang2 ye4 cuanr4
-		nr	p
+		nr
 		nr	p1
 
 		nr	p1
@@ -317575,7 +317575,7 @@ yang2 ye4 cuanr4
 
 		nr	p
 		nr	p2
-		nr	p
+		nr
 
 
 
@@ -317757,8 +317757,8 @@ ku3 nu2
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -318736,7 +318736,7 @@ rong2 wu3
 
 		n
 
-		nr	p
+		nr
 
 		nr
 
@@ -322712,7 +322712,7 @@ ou1 yang2 yu2 qian4		nr	p2
 		nr	p2
 
 
-		nr	p
+		nr
 
 
 xu1
@@ -323879,7 +323879,7 @@ ou1 yang2 yu2 qian4		nr	p2
 		nr	p2
 
 
-		nr	p
+		nr
 
 		n
 
@@ -325681,7 +325681,7 @@ wu3 han4 di4 qu1
 		nt	p2.4
 		n
 
-		nr	p
+		nr
 
 		nr	p
 		nr	p
@@ -325742,7 +325742,7 @@ wu3 xiu4 cai5	wu3 xiu4 cai2
 		n
 
 		n
-		nr	p
+		nr
 		nr
 
 		nr	p
@@ -325752,7 +325752,7 @@ wu3 yin1
 
 wu3 yin1
 		n
-		nr	p
+		nr
 		nr
 
 
@@ -328327,8 +328327,8 @@ yin1 qie4		a
 	yin1 zheng1
 
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -328338,8 +328338,8 @@ yin1 qie4		a
 		v
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -330151,7 +330151,7 @@ mao2 si5
 mao2 fa4	mao2 fa3	nr
 		i
 mao2 fa4 si1 su4	mao2 fa3 si1 su4	i
-mao2 fa4 zhi1 gong1	mao2 fa3 zhi1 gong1	nr	p
+mao2 fa4 zhi1 gong1	mao2 fa3 zhi1 gong1	nr
 mao2 fa4 dao3 shu4	mao2 fa3 dao4 shu4	i
 mao2 fa4 song3 ran2	mao2 fa3 song3 ran2	i
 mao2 fa4 song3 ran2	mao2 fa3 song3 ran2	i
@@ -330183,7 +330183,7 @@ mao2 di4 huang2		nr	p
 
 
 		n
-mao2 tou2 xiao3 zi5		nr	p
+mao2 tou2 xiao3 zi5		nr
 
 		i
 
@@ -330248,7 +330248,7 @@ mao2 li4 zi5		nr	p
 		nr
 		n
 		n
-		nr	p
+		nr
 		n
 		n
 
@@ -330380,8 +330380,8 @@ mao2 bo1 li5		n
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		i
 
 
@@ -330527,7 +330527,7 @@ mao2 zhui1 zi5	mao2 zhui1 zi5
 
 
 		n
-mao2 tou2 xiao3 zi5		nr	p
+mao2 tou2 xiao3 zi5		nr
 
 		i
 
@@ -330542,7 +330542,7 @@ mao2 tou2 xiao3 zi5		nr	p
 		i
 		i
 	mao2 fa3	nr
-	mao2 fa3 zhi1 gong1	nr	p
+	mao2 fa3 zhi1 gong1	nr
 mao2 fa4 dao3 shu4	mao2 fa3 dao4 shu4	i
 	mao2 fa3 song3 ran2	i
 	mao2 fa3 si1 su4	i
@@ -334549,7 +334549,7 @@ han4 zi5		n
 		n
 		n
 		nr	p
-		nr	p
+		nr
 		nr	p1
 		nz	p
 		nr	p
@@ -334992,7 +334992,7 @@ jiang1		nr	p
 
 		ns	p
 
-		nr	p
+		nr
 
 		ns	p
 		ns	p
@@ -335144,7 +335144,7 @@ jiang1 gan1 qu1		ns	p
 
 		ns	p
 
-		nr	p
+		nr
 
 		nr	p
 		nr	p
@@ -335308,10 +335308,10 @@ jiang1 pen1
 
 
 jiang1 fan1 hai3 dao3		i
-		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
+		nr
 		i
 
 
@@ -335503,11 +335503,11 @@ chi2 ou1
 
 
 		n
-		nr	p
+		nr
 		n
 		n
-chi2 yu2 tang2 yan4		nr	p
-chi2 yu2 mu4 yan4		nr	p
+chi2 yu2 tang2 yan4		nr
+chi2 yu2 mu4 yan4		nr
 		ns	p
 
 		n
@@ -335515,9 +335515,9 @@ chi2 yu2 mu4 yan4		nr	p
 		n
 		n
 		n
-		nr	p
-chi2 yu2 tang2 yan4		nr	p
-chi2 yu2 mu4 yan4		nr	p
+		nr
+chi2 yu2 tang2 yan4		nr
+chi2 yu2 mu4 yan4		nr
 		ns	p
 
 		n
@@ -335870,14 +335870,14 @@ wang1		nr	p
 		nr
 
 		nr
-		nr	p
+		nr
 		i
 wang1 yang2 zi1 si4		i
-		nr	p
+		nr
 
 		i
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -336476,7 +336476,7 @@ wo4 er3 te4 hui4 te4 man4			p
 
 
 		nr
-		nr	p
+		nr
 
 
 		nr	p
@@ -336923,8 +336923,8 @@ shen3 ke1		nz	p
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -336959,7 +336959,7 @@ shen3 wo1
 
 
 
-		nr	p
+		nr
 
 
 
@@ -336970,7 +336970,7 @@ shen3 wo1
 
 
 
-		nr	p
+		nr
 
 
 
@@ -337092,7 +337092,7 @@ chen2 yu2 luo4 yan4		i
 
 
 
-chen2 yu2 luo4 yan4		nr	p
+chen2 yu2 luo4 yan4		nr
 
 
 
@@ -338286,14 +338286,14 @@ sha1 ge2
 			p
 
 
-		nr	p
+		nr
 		n
 
 
 
 
 		n
-sha1 guo1 qianr3		nr	p
+sha1 guo1 qianr3		nr
 
 
 
@@ -338301,7 +338301,7 @@ sha1 guo1 qianr3		nr	p
 
 sha1 yao2 zi3
 		n
-sha1 guo1 qianr3		nr	p
+sha1 guo1 qianr3		nr
 
 
 
@@ -338353,12 +338353,12 @@ sha1 guo1 qianr3		nr	p
 
 sha1 hu2
 		nr	p
-		nr	p
+		nr
 
 
 		n
 		nr	p
-		nr	p
+		nr
 
 
 
@@ -341999,8 +341999,8 @@ bo1		j
 
 		nz
 		l
-		nr	p
-		nr	p
+		nr
+		nr
 
 		ns	p
 		nz	p
@@ -342064,8 +342064,8 @@ bo1 shi4 ni2 ya4 yu3 he4 se4 ge1 wei2 na4			p5
 		ns	p
 		nz	p
 			p2
-bo1 zhu3 yun2 wei3		nr	p
-bo1 zhu3 yun2 wei3		nr	p
+bo1 zhu3 yun2 wei3		nr
+bo1 zhu3 yun2 wei3		nr
 
 		ns
 
@@ -342317,8 +342317,8 @@ bo1 laor3
 		ns
 			p1
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 		nz	p
 		nz	p
@@ -344994,13 +344994,13 @@ hong2 tong2 xian4		nr	p2
 		n
 		n
 		n
-		nr	p
-hong2 lu2 liao2 fa4	hong2 lu2 liao4 fa3	nr	p
+		nr
+hong2 lu2 liao2 fa4	hong2 lu2 liao4 fa3	nr
 
 		nz	p1
 		n
-	hong2 lu2 liao4 fa3	nr	p
-		nr	p
+	hong2 lu2 liao4 fa3	nr
+		nr
 
 
 
@@ -357764,9 +357764,9 @@ pu3		nr	p
 			p
 		nr	p
 			p
-		nr	p
-		nr	p
-pu3 tian1 shuai4 tu3		nr	p
+		nr
+		nr
+pu3 tian1 shuai4 tu3		nr
 wei1
 li4		ns
 		ns	p
@@ -359703,7 +359703,7 @@ han4 zi5		n
 		n
 		n
 		nr	p
-		nr	p
+		nr
 		nr	p1
 		nz	p
 		nr	p
@@ -360428,12 +360428,12 @@ pan1		nr	p
 			p
 		nr	p1
 		nr	p1
-		nr	p
-		nr	p
+		nr
+		nr
 			p
 		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
 
 			p
 		nr	p1
@@ -366442,7 +366442,7 @@ wu1 tian1 hei1 di4		i
 
 
 
-		nr	p
+		nr
 
 wu1 gan1 da2		nr	p
 
@@ -366478,7 +366478,7 @@ wu1 la5 cao3	wu1 la1 cao3	nr
 
 
 		nr
-		nr	p
+		nr
 
 		nr
 
@@ -366527,7 +366527,7 @@ wu1 qi1 ma1 hei1
 
 
 		i
-		nr	p
+		nr
 
 
 		i
@@ -366640,12 +366640,12 @@ wu1 tu2
 
 
 
+		nr
+
+		nr
 		nr	p
 
-		nr	p
-		nr	p
-
-		nr	p
+		nr
 
 			p
 
@@ -366658,7 +366658,7 @@ wu1 tu2
 
 
 wu1 cun2
-wu1 cun2 tu4 zou3		nr	p
+wu1 cun2 tu4 zou3		nr
 
 		nr	p
 		ns	p2
@@ -366676,8 +366676,8 @@ wu1 cun2 tu4 zou3		nr	p
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 		ns
 		nr
@@ -372059,16 +372059,16 @@ xiong2 zhua3 zi5
 xiong2 xia1 zi5		nr
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		n
-		nr	p
+		nr
 		vn
 
-		nr	p
-		nr	p
+		nr
+		nr
 		n
-		nr	p
+		nr
 		vn
 
 		v
@@ -372119,8 +372119,8 @@ xiong2 qin1 qi5	xiong2 qin1 qi1
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -373786,8 +373786,8 @@ yan4 tang2
 yan4 lei3
 yan4 sheng1
 yan4 chu3
-yan4 chu3 wei1 chao2		nr	p
-yan4 chu3 fen2 chao2		nr	p
+yan4 chu3 wei1 chao2		nr
+yan4 chu3 fen2 chao2		nr
 yan4 meng4 zheng1 lan2
 		nr	p1.3
 yan4 nü3
@@ -373851,22 +373851,22 @@ yan4 ju1
 		ns	p
 yan4 chao2		nr	p
 yan4 chao2 xiang1
-yan4 chao2 yu2 mu4		nr	p
-yan4 chao2 wei4 mu4		nr	p
-yan4 chao2 wei1 mu4		nr	p
+yan4 chao2 yu2 mu4		nr
+yan4 chao2 wei4 mu4		nr
+yan4 chao2 wei1 mu4		nr
 yan4 chao2 mu4 shang4		n
 yan4 chao2 mu4 shang4		ns	p
-yan4 chao2 yu2 mu4		nr	p
-yan4 chao2 wei4 mu4		nr	p
+yan4 chao2 yu2 mu4		nr
+yan4 chao2 wei4 mu4		nr
 yan4 chao2 xiang1
-yan4 chao2 fei1 mu4		nr	p
-yan4 chao2 fei1 mu4		nr	p
+yan4 chao2 fei1 mu4		nr
+yan4 chao2 fei1 mu4		nr
 yan4 jin1
 
 
 yan4 xi2
 yan4 mu4
-yan4 mu4 zi4 an1		nr	p
+yan4 mu4 zi4 an1		nr
 yan4 mu4
 yan4 ji3
 yan4 gong1
@@ -373888,10 +373888,10 @@ yan4 chun1 tai2
 yan4 chun1 tai2
 
 
-		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
+		nr
 
 
 
@@ -373910,8 +373910,8 @@ yan4 lou2
 yan4 kuan3
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 yan4 zheng4 yan2
 yan4 gui1 liang2
 yan4 dian4
@@ -373930,10 +373930,10 @@ yan4 ran2 ming2
 yan4 ran2 song4
 yan4 ran2 song4
 yan4 yan4
-yan4 yan4 yu2 gui1		nr	p
-yan4 yan4 yu2 gui1		nr	p
-yan4 yan4 ying1 ying1		nr	p
-yan4 yan4 ying1 ying1		nr	p
+yan4 yan4 yu2 gui1		nr
+yan4 yan4 yu2 gui1		nr
+yan4 yan4 ying1 ying1		nr
+yan4 yan4 ying1 ying1		nr
 yan4 jue2
 yan4 er3
 yan4 er3 xin1 hun1		n
@@ -373948,8 +373948,8 @@ yan4 min2
 yan4 huan2
 yan4 shen1
 yan4 dian4
-yan4 shou4 huan2 fei2		nr	p
-yan4 shou4 huan2 fei2		nr	p
+yan4 shou4 huan2 fei2		nr
+yan4 shou4 huan2 fei2		nr
 yan4 he2
 yan4 gai4
 
@@ -373970,16 +373970,16 @@ yan4 sun3
 yan4 xiao4
 yan4 jia1
 yan4 sun3
-yan4 yue1 ying1 qi1	yan4 yue1 ying1 qi2	nr	p
+yan4 yue1 ying1 qi1	yan4 yue1 ying1 qi2	nr
 yan4 shu1
-yan4 yue1 ying1 qi1	yan4 yue1 ying1 qi2	nr	p
+yan4 yue1 ying1 qi1	yan4 yue1 ying1 qi2	nr
 yan4 shu1
 yan4 yu3 shang1
 yan4 yu3 shang1
 yan4 jian3
 yan4 yi4
-yan4 yi4 yi2 mou2		nr	p
-yan4 yi4 yi2 mou2		nr	p
+yan4 yi4 yi2 mou2		nr
+yan4 yi4 yi2 mou2		nr
 yan4 ju4
 yan4 sheng1
 yan4 tai1
@@ -373993,10 +373993,10 @@ yan4 chen2
 yan4 tai2	yan1 tai2
 yan4 tai2 ju4	yan1 tai2 ju4
 yan4 wu3
-yan4 wu3 ying1 ti2		nr	p
-yan4 wu3 ying1 ge1		nr	p
-yan4 wu3 ying1 ti2		nr	p
-yan4 wu3 ying1 ge1		nr	p
+yan4 wu3 ying1 ti2		nr
+yan4 wu3 ying1 ge1		nr
+yan4 wu3 ying1 ti2		nr
+yan4 wu3 ying1 ge1		nr
 yan4 zhou1
 yan4 hua1
 yan4 cao3
@@ -374007,8 +374007,8 @@ yan4 weng3
 yan4 gai4
 yan4 lan2
 yan4 chu3
-yan4 chu3 wei1 chao2		nr	p
-yan4 chu3 fen2 chao2		nr	p
+yan4 chu3 wei1 chao2		nr
+yan4 chu3 fen2 chao2		nr
 yan4 yu2
 yan4 fu2 zheng1
 yan4 fu2 zheng1
@@ -374029,8 +374029,8 @@ yan4 yong3
 yan4 hua4
 yan4 yu4
 yan4 yu3		nz	p
-yan4 yu3 ying1 ti2		nr	p
-yan4 yu3 ying1 sheng1		nr	p
+yan4 yu3 ying1 ti2		nr
+yan4 yu3 ying1 sheng1		nr
 yan4 hui4
 yan4 yue4
 yan4 tan2
@@ -374044,8 +374044,8 @@ yan4 she4
 yan4 yi2
 yan4 hua4
 yan4 yu3		nz	p
-yan4 yu3 ying1 ti2		nr	p
-yan4 yu3 ying1 sheng1		nr	p
+yan4 yu3 ying1 ti2		nr
+yan4 yu3 ying1 sheng1		nr
 yan4 hui4
 yan4 yue4
 yan4 tan2
@@ -374110,12 +374110,12 @@ yan4 chui2
 yan4 wei3
 yan4 sun3
 yan4 que4		n
-yan4 que4 zhi1 ju1		nr	p
-yan4 que4 zhi1 jian4		nr	p
-yan4 que4 zhi1 jian4		nr	p
+yan4 que4 zhi1 ju1		nr
+yan4 que4 zhi1 jian4		nr
+yan4 que4 zhi1 jian4		nr
 yan4 que4 wu1 que4
 yan4 que4 chu3 tang2		nr
-yan4 que4 chu3 wu1		nr	p
+yan4 que4 chu3 wu1		nr
 yan4 que4 an1 zhi1 hong2 hu2 zhi1 zhi4		i
 yan4 que4 an1 zhi1 hong2 hu2 zhi4
 yan4 que4 an1 zhi1 hong2 hu2 zhi1 zhi4		i
@@ -374128,11 +374128,11 @@ yan4 que4 yan1 zhi1 hong2 gu3 zhi1 zhi4
 yan4 que4 xiang1 he4		nr
 yan4 que4 xiang1 he4		nr
 yan4 que4 chu3 tang2		nr
-yan4 que4 chu3 wu1		nr	p
+yan4 que4 chu3 wu1		nr
 yan4 que4 qi3 zhi1 diao1 e4 zhi4
 yan4 que4 qi3 zhi1 diao1 e4 zhi4
-yan4 yan4 dai4 fei1		nr	p
-yan4 yan4 dai4 fei1		nr	p
+yan4 yan4 dai4 fei1		nr
+yan4 yan4 dai4 fei1		nr
 yan4 ji2
 yan4 chu2
 yan4 chu2
@@ -374147,7 +374147,7 @@ yan4 han4 hu3 tou2		v
 yan4 han4 hu3 jing3		v
 yan4 han4 hu3 xu1		v
 yan4 han4 qiu2 xu1		v
-yan4 e2 hu3 tou2		nr	p
+yan4 e2 hu3 tou2		nr
 yan4 han4
 yan4 han4 shu1 sheng1		nz	p
 yan4 han4 ru2 sheng1		nrfg
@@ -374155,7 +374155,7 @@ yan4 han4 hu3 tou2		v
 yan4 han4 hu3 xu1		v
 yan4 han4 hu3 jing3		v
 yan4 han4 qiu2 xu1		v
-yan4 e2 hu3 tou2		nr	p
+yan4 e2 hu3 tou2		nr
 yan4 shi2		n
 yan4 xiang3
 yan4 yin3
@@ -374172,11 +374172,11 @@ yan4 jian4
 yan4 shi4
 yan4 guan3
 yan4 kui4
-yan1 jia4 yue4 gu1		nr	p
+yan1 jia4 yue4 gu1		nr
 yan4 si4
 		nz	p
 yan4 si4
-yan1 jia4 yue4 gu1		nr	p
+yan1 jia4 yue4 gu1		nr
 		nz	p
 yan4 gu3
 yan4 bi4
@@ -384431,10 +384431,10 @@ xuan2 guan1
 
 
 		nr
-		nr	p
+		nr
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -384812,8 +384812,8 @@ xuan2 chang2
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -384836,7 +384836,7 @@ xuan2 chang2
 
 
 
-xuan2 jiu3 hu4 fu3		nr	p
+xuan2 jiu3 hu4 fu3		nr
 
 
 
@@ -385153,8 +385153,8 @@ yu4		nr
 		nr	p
 
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 
 yu4 dao3 shan1 tui2
 yu4 dao3 shan1 tui2
@@ -385213,8 +385213,8 @@ yu4 kui4
 
 
 
-yu4 zhi1 wu2 dang4		nr	p
-yu4 zhi1 wu2 dang4		nr	p
+yu4 zhi1 wu2 dang4		nr
+yu4 zhi1 wu2 dang4		nr
 
 
 
@@ -385224,7 +385224,7 @@ yu4 zhi1 wu2 dang4		nr	p
 yu4 cen1 ci1
 yu4 cen1 ci1
 
-		nr	p
+		nr
 
 
 
@@ -385233,7 +385233,7 @@ yu4 cen1 ci1
 		nr	p
 yu4 ye4 guan1
 
-		nr	p
+		nr
 
 yu4 tu3 hu2
 
@@ -385263,8 +385263,8 @@ yu4 tu3 hu2
 
 	yu4 tang2 ke5
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -385329,8 +385329,8 @@ yu4 qi1
 
 
 		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -385445,7 +385445,7 @@ yu4 tie1 deng4
 
 
 
-		nr	p
+		nr
 
 
 
@@ -385478,8 +385478,8 @@ yu4 bao4 du4
 
 yu4 zhi3 jia5	yu4 zhi3 jia3
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -385503,7 +385503,7 @@ yu4 dou3
 
 
 
-		nr	p
+		nr
 
 
 
@@ -385556,7 +385556,7 @@ yu4 bai3
 
 
 
-		nr	p
+		nr
 yu4 shan1
 yu4 shan1
 
@@ -385598,7 +385598,7 @@ yu4 shu4 zang4 zu2 zi4 zhi4 zhou1		ns	p2.4
 
 
 
-		nr	p
+		nr
 
 
 
@@ -385608,7 +385608,7 @@ yu4 shu4 zang4 zu2 zi4 zhi4 zhou1		ns	p2.4
 
 
 
-		nr	p
+		nr
 
 		nr	p
 		nr	p2
@@ -385642,8 +385642,8 @@ yu4 shu4 zang4 zu2 zi4 zhi4 zhou1		ns	p2.4
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -385667,7 +385667,7 @@ yu4 shu4 zang4 zu2 zi4 zhi4 zhou1		ns	p2.4
 
 
 		nr
-		nr	p
+		nr
 
 
 
@@ -385680,8 +385680,8 @@ yu4 shu4 zang4 zu2 zi4 zhi4 zhou1		ns	p2.4
 
 
 		n
-		nr	p
-		nr	p
+		nr
+		nr
 		n
 		nz	p
 		nz	p
@@ -385692,8 +385692,8 @@ yu4 shu4 zang4 zu2 zi4 zhi4 zhou1		ns	p2.4
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -385718,10 +385718,10 @@ yu5 lou5 you5 di5
 
 
 		nr
-		nr	p
+		nr
 		n
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -385739,8 +385739,8 @@ yu5 lou5 you5 di5
 		nr	p
 
 yu4 yan4
-yu4 yan4 tou2 huai2		nr	p
-yu4 yan4 tou2 huai2		nr	p
+yu4 yan4 tou2 huai2		nr
+yu4 yan4 tou2 huai2		nr
 yu4 yan4 chai1
 yu4 yan4 chai1
 
@@ -385877,12 +385877,12 @@ yu4 jiao3
 		i
 		i
 		i
-		nr	p
+		nr
 		i
 	yu4 shi2 za2 rou3
 		i
 		i
-		nr	p
+		nr
 	yu4 shi2 za2 rou3
 		v
 
@@ -385894,10 +385894,10 @@ yu4 jiao3
 
 
 		nz	p
-		nr	p
+		nr
 		i
 		i
-		nr	p
+		nr
 
 
 
@@ -385950,8 +385950,8 @@ yu4 jiao3
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -385970,8 +385970,8 @@ yu4 zan1 bangr4
 		nz	p
 		nz	p
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -385982,7 +385982,7 @@ yu4 zan1 bangr4
 
 		nr
 		nr
-yu4 mi3 bang4 zi5		nr	p
+yu4 mi3 bang4 zi5		nr
 		nz	p
 
 
@@ -385999,8 +385999,8 @@ yu4 mi3 hu1 hu5
 
 
 		nr
-yu4 mi3 huar1		nr	p
-yu4 mi3 huar1		nr	p
+yu4 mi3 huar1		nr
+yu4 mi3 huar1		nr
 	yu4 mi5 ming2	n
 
 		n
@@ -386008,7 +386008,7 @@ yu4 mi3 huar1		nr	p
 		nr
 		n
 
-		nr	p
+		nr
 
 
 
@@ -386151,7 +386151,7 @@ yu4 jun4 zi5
 		nr	p
 yu4 ye4 guan1
 
-		nr	p
+		nr
 
 
 
@@ -386252,7 +386252,7 @@ yu4 zhi4 jin1 xiang4	yu4 zhi2 jin1 xiang4	n
 
 
 
-		nr	p
+		nr
 
 
 yu4 peng1
@@ -386271,7 +386271,7 @@ yu4 yu2
 
 
 
-		nr	p
+		nr
 
 
 
@@ -386424,8 +386424,8 @@ yu4 mian4 mai2
 
 
 		n
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -386538,7 +386538,7 @@ wang2		nr	p	wang4
 			p
 		n
 
-		nr	p
+		nr
 
 
 
@@ -386571,9 +386571,9 @@ wang2 ba1 du2 zi5
 wang2 ba1 gao1 zi5	wang2 ba5 gao1 zi5	n
 	wang2 ba5 dan4	nr
 		nr
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
 
 
@@ -386605,7 +386605,7 @@ wang2 guan1		nr
 
 
 		nr
-		nr	p
+		nr
 
 
 			p1
@@ -386664,14 +386664,14 @@ wang2 po2 mai4 gua1 zi4 mai4 zi4 kua1
 
 
 		nr
-		nr	p
-
-		nr	p
+		nr
 
 		nr
-		nr	p
 
-		nr	p
+		nr
+		nr
+
+		nr
 
 		nr	p1
 
@@ -386731,7 +386731,7 @@ wang2 jin4 mei3		nr	p
 
 			p1
 
-		nr	p
+		nr
 
 wang2 xu2 ying4 liu2
 wang2 xu2 ying4 liu2
@@ -390684,8 +390684,8 @@ rui4 ying4 che1
 rui4 que1
 rui4 que1
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 
 		ns	p
 
@@ -392926,8 +392926,8 @@ zhen1		nr	p
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -393142,7 +393142,7 @@ gan1 wei2
 		n
 		i
 		i
-		nr	p
+		nr
 
 
 		v
@@ -393193,8 +393193,8 @@ gan1 zi1 zang4 zu2 zi4 zhi4 zhou1		ns	p2.4
 
 
 		nrt
-		nr	p
-		nr	p
+		nr
+		nr
 		ns	p
 		ns	p2
 		ns	p2
@@ -393229,8 +393229,8 @@ gan1 zi1 zang4 zu2 zi4 zhi4 zhou1		ns	p2.4
 
 		v
 
-		nr	p
-		nr	p
+		nr
+		nr
 		n
 
 
@@ -393287,7 +393287,7 @@ gan1 wei2
 
 
 
-		nr	p
+		nr
 
 
 		nr
@@ -409229,8 +409229,8 @@ yi4		nr	p
 		nr
 		nz
 
-		nr	p
-		nr	p
+		nr
+		nr
 		nr	p
 		nr
 yi4 chu5	yi4 chu4	nz
@@ -411850,8 +411850,8 @@ xu1		ns	p
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -429179,15 +429179,15 @@ fu2 di4 dong4 tian1		ns	p
 		nz
 
 		ns
-		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
+		nr
 fu2 shou4 mian2 chang2		nr
 
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 		nr
 		nr
 
@@ -429195,21 +429195,21 @@ fu2 shou4 mian2 chang2		nr
 		ns	p
 		nr	p
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 		ns	p
 		ns	p2
 		ns
-		nr	p
-		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
+		nr
+		nr
 fu2 shou4 mian2 chang2		nr
 
 		nr
-		nr	p
+		nr
 fu2 jiang4		n
 fu2 jiang4		n
 		ns	p
@@ -429256,8 +429256,8 @@ fu2 dir3
 fu2 de2 she4
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 fu2 ying4
@@ -429335,9 +429335,9 @@ fu2 xiang4		nr
 
 
 		nr	p
-		nr	p
+		nr
 
-		nr	p
+		nr
 		nr	p
 
 		nrt
@@ -429355,8 +429355,8 @@ fu2 xiang4		nr
 
 
 fu2 fu3
-		nr	p
-		nr	p
+		nr
+		nr
 
 fu2 xing1		ns	p
 fu2 xing1 de5
@@ -433086,7 +433086,7 @@ qin2 di4
 
 
 
-		nr	p
+		nr
 
 
 
@@ -433133,7 +433133,7 @@ qin2 fu4 yin2 xiu4 cai5	qin2 fu4 yin2 xiu4 cai2
 
 
 
-		nr	p
+		nr
 
 
 
@@ -433145,13 +433145,13 @@ qin2 fu4 yin2 xiu4 cai5	qin2 fu4 yin2 xiu4 cai2
 
 
 		t
-		nr	p
+		nr
 
-		nr	p
+		nr
 		t
-		nr	p
+		nr
 
-		nr	p
+		nr
 
 
 
@@ -433168,17 +433168,17 @@ qin2 fu4 yin2 xiu4 cai5	qin2 fu4 yin2 xiu4 cai2
 		nr	p
 
 
-		nr	p
+		nr
 
 
 
-		nr	p
+		nr
 
 
 
 		nr	p1
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -436305,8 +436305,8 @@ mu4 bu3
 		nr	p
 		nr
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 		nrt
@@ -468429,7 +468429,7 @@ luo2		j		luo1
 
 		nr	p
 
-		nr	p
+		nr
 
 
 		nr	p
@@ -468545,15 +468545,15 @@ luo2 de2 si1 dao3			p3
 
 
 		v
-		nr	p
-		nr	p
+		nr
+		nr
 
 		nr	p
 			p
 			p
 
 
-		nr	p
+		nr
 		nr	p1
 
 		nr	p
@@ -469737,7 +469737,7 @@ luo2		j
 			p1
 		nr	p1
 		nr	p
-		nr	p
+		nr
 
 			p
 		nr	p
@@ -469848,15 +469848,15 @@ luo2 de2 si1 dao3			p3
 
 
 		v
-		nr	p
-		nr	p
+		nr
+		nr
 
 		nr	p
 			p
 			p
 
 
-		nr	p
+		nr
 		nr	p1
 		nr	p
 		nrt
@@ -470416,8 +470416,8 @@ mei3 ren2 pei1 zi5
 		n
 		nz
 		nz
-		nr	p
-		nr	p
+		nr
+		nr
 		nz	p
 		nz
 		nz
@@ -470571,7 +470571,7 @@ mei3 di4
 		nz	p
 		a
 
-mei3 ru2 guan1 yu4		nr	p
+mei3 ru2 guan1 yu4		nr
 
 		a
 
@@ -470657,7 +470657,7 @@ mei3 chai1 shi4
 
 			p1
 		n
-		nr	p
+		nr
 		nr	p
 
 
@@ -470791,8 +470791,8 @@ mai3 nai4 min3
 		a
 		a
 
-		nr	p
-		nr	p
+		nr
+		nr
 		ns	p1
 		nz	p1
 
@@ -481253,8 +481253,8 @@ hu2 yue4		nr
 		nr	p
 hu2 zuo4 luan4 wei2		i
 hu2 zuo4 luan4 wei2		i
-hu2 zuo4 hu2 wei2		nr	p
-hu2 zuo4 hu2 wei2		nr	p
+hu2 zuo4 hu2 wei2		nr
+hu2 zuo4 hu2 wei2		nr
 hu2 zuo4 fei1 wei2		i
 hu2 zuo4 fei1 wei2		i
 		nr	p1
@@ -481454,8 +481454,8 @@ hu2 lou1
 
 
 		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
 
 		nr
 		nr	p
@@ -481574,7 +481574,7 @@ hu2 cha1	hu2 cha2
 
 
 
-		nr	p
+		nr
 
 hu2 hu2 ma1 ma5
 		nr	p
@@ -481684,8 +481684,8 @@ hu2 mo4
 
 
 			p1
-		nr	p
-		nr	p
+		nr
+		nr
 
 		nr	p1
 hu2 pu4 da1	hu2 pu1 da1
@@ -494315,7 +494315,7 @@ su1 da2 bing3 gan1	su1 da3 bing3 gan1	nz
 		nz
 		nr	p1
 
-		nr	p
+		nr
 
 		ns	p
 
@@ -495303,7 +495303,7 @@ ying1		j
 		ns	p
 
 		i
-		nr	p
+		nr
 
 
 
@@ -495450,13 +495450,13 @@ ying1 hu4
 		nt	p
 
 		i
-		nr	p
+		nr
 
 
 
 
 
-		nr	p
+		nr
 
 
 
@@ -495563,8 +495563,8 @@ ying1 xiong2 wu2 yong4 wu3 zhi1 di4		l
 			p2
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		l
 		l
 
@@ -496517,7 +496517,7 @@ da2 ta4
 jing1		ns	p
 		nr	p
 
-		nr	p
+		nr
 
 
 jing1 guan1
@@ -496530,7 +496530,7 @@ jing1 guan1
 
 
 
-jing1 tian1 ji2 di4		nr	p
+jing1 tian1 ji2 di4		nr
 
 
 
@@ -496561,12 +496561,12 @@ jing1 piao2
 
 
 		nr
-		nr	p
+		nr
 
 
-jing1 ji2 se4 tu2		nr	p
+jing1 ji2 se4 tu2		nr
 
-		nr	p
+		nr
 		nr
 		n
 
@@ -496606,7 +496606,7 @@ jing1 ji2 se4 tu2		nr	p
 
 		nr	p1
 
-		nr	p
+		nr
 		nr	p
 		ns	p
 		ns	p2
@@ -497012,7 +497012,7 @@ cao3 mi2 feng1 xing2	cao3 mi3 feng1 xing2	i
 jing1		ns	p
 		nr	p
 
-		nr	p
+		nr
 
 jing1 guan1
 
@@ -497023,7 +497023,7 @@ jing1 guan1
 
 
 
-jing1 tian1 ji2 di4		nr	p
+jing1 tian1 ji2 di4		nr
 
 
 
@@ -497055,10 +497055,10 @@ jing1 piao2
 		nr
 
 
-		nr	p
-jing1 ji2 se4 tu2		nr	p
+		nr
+jing1 ji2 se4 tu2		nr
 
-		nr	p
+		nr
 		nr
 		n
 
@@ -497100,7 +497100,7 @@ jing1 ji2 se4 tu2		nr	p
 
 		nr	p1
 
-		nr	p
+		nr
 		nr	p
 		ns	p
 		ns	p2
@@ -497741,7 +497741,7 @@ rong2 wu3
 
 		n
 
-		nr	p
+		nr
 
 
 
@@ -498473,8 +498473,8 @@ mo4		d		mu4,mo5
 
 
 mo4 wei2 yi3 shen4		i
-		nr	p
-		nr	p
+		nr
+		nr
 mo4 yu2 du2 ye3		i
 
 		nr
@@ -499423,7 +499423,7 @@ hua4 tuo2 zai4 shi4			p1
 		nt	p2
 		nz	p
 hua2 guan1
-hua2 guan1 li4 fu2		nr	p
+hua2 guan1 li4 fu2		nr
 
 
 hua1 sheng4
@@ -499478,7 +499478,7 @@ hua1 shi2
 		ns	p2
 
 
-	hua4 feng1 san1 zhu4	nr	p
+	hua4 feng1 san1 zhu4	nr
 		ns
 		n
 		ns	p
@@ -499511,7 +499511,7 @@ hua4 bian3
 		nz
 
 		nz	p
-		nr	p
+		nr
 
 
 
@@ -500554,7 +500554,7 @@ xiao1 she2 yu2
 
 
 
-		nr	p
+		nr
 
 
 
@@ -500593,7 +500593,7 @@ xiao1 huo1
 
 		nr	p
 
-		nr	p
+		nr
 
 		z
 
@@ -501494,7 +501494,7 @@ ye4 zi5 xiang1
 
 
 		nr
-		nr	p
+		nr
 
 
 		nr	p
@@ -501703,9 +501703,9 @@ ge3		nr	p	ge2
 		nr	p
 
 ge2 ju4
-ge2 ju4 lü3 shuang1		nr	p
+ge2 ju4 lü3 shuang1		nr
 ge2 ju4
-ge2 ju4 lü3 shuang1		nr	p
+ge2 ju4 lü3 shuang1		nr
 ge2 jin1		nr
 ge2 bu4		nr
 ge2 pei4
@@ -502119,8 +502119,8 @@ meng1 shi4		n
 		ns	p
 		nz	p
 		nz	p
-		nr	p
-		nr	p
+		nr
+		nr
 meng3 wu4 guo2			p
 meng3 wu4 guo2			p
 		v
@@ -502385,9 +502385,9 @@ pu2 dunr1
 		nr	p1
 		nr	p1
 		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		nr
 
 
@@ -503110,8 +503110,8 @@ peng2 san3
 peng2 di2
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 peng2 zhuan4	peng2 zhuan3
 peng2 zhuan4	peng2 zhuan3
 		ns	p
@@ -503776,7 +503776,7 @@ xiao1 she2 yu2
 
 
 
-		nr	p
+		nr
 
 
 		nr	p1
@@ -503820,7 +503820,7 @@ xiao1 huo1
 
 		nr	p
 
-		nr	p
+		nr
 
 		ns	p
 		z
@@ -504007,7 +504007,7 @@ jiang1		nr	p
 
 
 
-		nr	p
+		nr
 		nr
 		nr	p
 
@@ -504988,7 +504988,7 @@ su1 da2 bing3 gan1	su1 da3 bing3 gan1	nz
 		nz
 		nr	p1
 
-		nr	p
+		nr
 		ns	p
 
 		ns	p
@@ -505147,7 +505147,7 @@ lan2 ting2 tie1	lan2 ting2 tie4
 
 		nrt
 		nr	p
-		nr	p
+		nr
 
 
 		nr
@@ -505175,7 +505175,7 @@ lan2 ting2 tie1	lan2 ting2 tie4
 		ns	p2
 
 
-		nr	p
+		nr
 
 
 
@@ -505189,7 +505189,7 @@ lan2 ting2 tie1	lan2 ting2 tie4
 
 
 
-		nr	p
+		nr
 
 lan2 nao2
 lan2 lao3
@@ -505205,7 +505205,7 @@ lan2 lao3
 
 
 
-		nr	p
+		nr
 
 
 		nrt
@@ -505230,7 +505230,7 @@ lan2 xiu4
 
 
 		nr
-		nr	p
+		nr
 		nrt
 		nz	p
 		nr
@@ -505238,7 +505238,7 @@ lan2 xiu4
 
 
 
-		nr	p
+		nr
 
 lan2 tiao2
 lan2 re3		nr
@@ -505256,8 +505256,8 @@ lan2 jie1
 
 
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 
 			p
 		nr	p
@@ -516962,8 +516962,8 @@ yuan2		nr	p
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		nr	p1
 		nr	p
 		nr	p2
@@ -518809,8 +518809,8 @@ bei4		g
 chu3		nr	p	zhu3
 			p1
 			p1
-zhu3 xiao3 huai2 da4		nr	p
-zhu3 xiao3 huai2 da4		nr	p
+zhu3 xiao3 huai2 da4		nr
+zhu3 xiao3 huai2 da4		nr
 zhu3 xiao3 bei1 da4		z
 		nr	p1
 lü3		x
@@ -519913,8 +519913,8 @@ xi1 zhao3 wa1		nrt
 		t
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -520134,15 +520134,15 @@ xi1 bianr1
 
 		l
 		nr	p
-		nr	p
+		nr
 
 		n
 		nr	p
-		nr	p
+		nr
 
 		n
-		nr	p
-		nr	p
+		nr
+		nr
 		n
 		ns	p
 		ns	p
@@ -529086,10 +529086,10 @@ zhan1 mu3 si1 pang2 de2			p
 
 zhan1 wan4
 
-		nr	p
-		nr	p
+		nr
+		nr
 
-		nr	p
+		nr
 
 
 
@@ -532328,8 +532328,8 @@ xuan1
 
 
 
-xi1 ke4 duo2 zhu3		nr	p
-xi1 ke4 duo2 zhu3		nr	p
+xi1 ke4 duo2 zhu3		nr
+xi1 ke4 duo2 zhu3		nr
 
 
 
@@ -533908,7 +533908,7 @@ xie4 tian1 xie4 di4		i
 
 		nrfg
 
-		nr	p
+		nr
 
 
 		nr	p
@@ -533926,7 +533926,7 @@ xie4 jia1 xing1
 		nr
 		nr
 
-		nr	p
+		nr
 
 		nr	p
 
@@ -534005,7 +534005,7 @@ xie4 jia1 xing1
 
 		v
 
-xie4 lan2 yan4 gui4		nr	p
+xie4 lan2 yan4 gui4		nr
 
 
 
@@ -535039,7 +535039,7 @@ tan2		zg
 
 
 		nr	p1
-tan2 tian1 shuo1 di4		nr	p
+tan2 tian1 shuo1 di4		nr
 
 		nr	p1
 
@@ -535052,7 +535052,7 @@ tan2 yan4
 
 
 
-tan2 yan2 wei1 zhong4		nr	p
+tan2 yan2 wei1 zhong4		nr
 			p1
 
 
@@ -535900,8 +535900,8 @@ zhou1
 
 
 
-zhou1 zhang1 wei2 huan4		nr	p
-		nr	p
+zhou1 zhang1 wei2 huan4		nr
+		nr
 
 hao2
 ai4		zg
@@ -542342,8 +542342,8 @@ zhou1
 
 
 
-zhou1 zhang1 wei2 huan4		nr	p
-		nr	p
+zhou1 zhang1 wei2 huan4		nr
+		nr
 
 jie4		v
 
@@ -545485,7 +545485,7 @@ xie4		v		xie5
 
 
 
-xie4 lan2 yan4 gui4		nr	p
+xie4 lan2 yan4 gui4		nr
 
 
 
@@ -545533,7 +545533,7 @@ xie4 tian1 xie4 di4		i
 
 xie4 jia1 xing1
 
-		nr	p
+		nr
 
 		nr	p
 
@@ -545554,7 +545554,7 @@ xie4 jia1 xing1
 		nr
 
 
-		nr	p
+		nr
 
 		nr	p
 
@@ -546257,7 +546257,7 @@ tan2		zg
 
 			p1
 		nr	p1
-tan2 tian1 shuo1 di4		nr	p
+tan2 tian1 shuo1 di4		nr
 
 		nr	p1
 
@@ -546270,7 +546270,7 @@ tan2 yan4
 
 
 
-tan2 yan2 wei1 zhong4		nr	p
+tan2 yan2 wei1 zhong4		nr
 
 
 
@@ -549011,7 +549011,7 @@ bei4 ka3 gu3 di4			p2
 		nrt
 		nz	p
 		nrt
-		nr	p
+		nr
 		nrt
 
 
@@ -549092,7 +549092,7 @@ bei4 ker2
 
 
 bei4 que1
-		nr	p
+		nr
 		nr
 		nz
 
@@ -549229,7 +549229,7 @@ zhen1 bu3
 
 
 
-zhen1 song1 jing4 bai3		nr	p
+zhen1 song1 jing4 bai3		nr
 
 
 zhen1 bai3
@@ -555351,7 +555351,7 @@ bei4 ka3 gu3 di4			p2
 		nrt
 		nz	p
 		nrt
-		nr	p
+		nr
 		nr
 bei4 ker2
 		nrt
@@ -555422,7 +555422,7 @@ bei4 na4 qi2 er3 bu4 tuo1			p
 
 
 bei4 que1
-		nr	p
+		nr
 		nr
 		nz
 
@@ -555569,7 +555569,7 @@ zhen1 bu3
 
 
 
-zhen1 song1 jing4 bai3		nr	p
+zhen1 song1 jing4 bai3		nr
 
 
 zhen1 bai3
@@ -561975,7 +561975,7 @@ he4 er3 mu4 te4 ke1 er3			p
 			p
 
 
-		nr	p
+		nr
 			p
 			p
 
@@ -562047,13 +562047,13 @@ he4 er3 mu4 te4 ke1 er3			p
 
 
 		nr
-he4 he4 zhi4 guang1	he4 he4 zhi1 guang1	nr	p
-he4 he4 zhi4 gong1	he4 he4 zhi1 gong1	nr	p
+he4 he4 zhi4 guang1	he4 he4 zhi1 guang1	nr
+he4 he4 zhi4 gong1	he4 he4 zhi1 gong1	nr
 	he4 he4 wei2 wei2	z
-		nr	p
-		nr	p
 		nr
-		nr	p
+		nr
+		nr
+		nr
 
 
 
@@ -577380,7 +577380,7 @@ xin1		nr	p
 		m
 
 
-		nr	p
+		nr
 		nz	p
 
 
@@ -577437,10 +577437,10 @@ gu1		nr	p
 
 
 
-		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
+		nr
 
 		nr	p1
 
@@ -601972,7 +601972,7 @@ zou1		nr	p
 zou1 zha1
 
 
-		nr	p
+		nr
 
 		nr	p1
 		nr	p
@@ -602595,7 +602595,7 @@ zheng4		ns	p
 
 		nr
 		nr	p
-		nr	p
+		nr
 		nr	p1
 
 
@@ -602608,7 +602608,7 @@ zheng4		ns	p
 
 		nr	p
 
-		nr	p
+		nr
 
 
 		nr	p
@@ -602642,7 +602642,7 @@ zheng4 zhuang1 hao4 ke4
 
 
 		ns	p1
-		nr	p
+		nr
 
 
 
@@ -603998,7 +603998,7 @@ zou1 zha1
 
 
 		ns	p
-		nr	p
+		nr
 
 		nr	p1
 		nr	p
@@ -604329,7 +604329,7 @@ zheng4		ns	p
 
 
 
-		nr	p
+		nr
 		nr	p
 		nr
 		nr	p1
@@ -604372,7 +604372,7 @@ zheng4		ns	p
 		nrfg
 
 		ns	p1
-		nr	p
+		nr
 
 
 
@@ -604406,7 +604406,7 @@ zheng4 zhuang1 hao4 ke4
 
 
 
-		nr	p
+		nr
 		nr	p1
 
 
@@ -632464,7 +632464,7 @@ yang2 cha1
 
 
 
-		nr	p
+		nr
 
 
 		n
@@ -633380,8 +633380,8 @@ e1 xia4
 a1 bu4 lai2 ti2 a1 bu4 du1 re4 xi1 ti2			p
 a1 bu4 lai2 ti2 a1 bu4 du1 re4 xi1 ti2			p
 e1 shi4
-e1 shi4 qu3 rong2		nr	p
-e1 shi4 mei4 su2		nr	p
+e1 shi4 qu3 rong2		nr
+e1 shi4 mei4 su2		nr
 e1 shi4 dao4 ming2		nz	p
 e1 shi4 dao4 ming2		nz	p
 		ns	p
@@ -633486,7 +633486,7 @@ a1 ke4 su1 di4 qu1		ns	p3
 		ns	p3
 		ns	p3
 e1 dang3
-e1 dang3 bi3 zhou1	e1 dang3 bi4 zhou1	nr	p
+e1 dang3 bi3 zhou1	e1 dang3 bi4 zhou1	nr
 e1 dang3 xiang1 wei2		n
 
 
@@ -633639,23 +633639,23 @@ a1 ba4 zang4 zu2 qiang1 zu2 zi4 zhi4 zhou1		ns	p2.4.6
 
 
 
+		nr
+
+		nr
+
+
+		nr
 		nr	p
 
 		nr
 
 
-		nr	p
-		nr	p
-
-		nr
-
-
 
 
 		nr
 
 
-		nr	p
+		nr
 
 a1 ma1
 
@@ -633664,7 +633664,7 @@ a1 hair2
 
 
 a1 gu1
-		nr	p
+		nr
 
 		nr	p
 			p
@@ -634074,8 +634074,8 @@ a1 wur4		nr
 		nrt
 			p
 			p
-		nr	p
-		nr	p
+		nr
+		nr
 
 		nr
 		nr	p
@@ -634299,13 +634299,13 @@ a1 shui2
 
 
 
+		nr
 		nr	p
-		nr	p
 
 
 
 
-		nr	p
+		nr
 			p
 			p
 
@@ -634434,7 +634434,7 @@ e1 shun4 qu3 rong2
 
 
 e1 dang3
-e1 dang3 bi3 zhou1	e1 dang3 bi4 zhou1	nr	p
+e1 dang3 bi3 zhou1	e1 dang3 bi4 zhou1	nr
 e1 dang3 xiang1 wei2		n
 		nr	p
 a1 bi2 di4 yu4		n
@@ -634977,7 +634977,7 @@ lu4 lüe3
 
 
 		ns	p
-		nr	p
+		nr
 
 		nt
 
@@ -634996,7 +634996,7 @@ lu4 lüe3
 
 
 		n
-		nr	p
+		nr
 		l
 
 		n
@@ -635133,14 +635133,14 @@ chen2 guan1 xi1		nr	p1
 		nr
 
 
-		nr	p
+		nr
 
 
 
 
 		nr	p
 
-		nr	p
+		nr
 
 		nr	p
 
@@ -635181,7 +635181,7 @@ chen2 shi2 wei4 dao4
 
 
 		nr	p
-	chen2 shi1 ju2 lü3	nr	p
+	chen2 shi1 ju2 lü3	nr
 		nr	p1
 
 
@@ -635304,7 +635304,7 @@ chen2 fan1 ta4
 		i
 
 		i
-		nr	p
+		nr
 		i
 
 
@@ -637328,14 +637328,14 @@ chen2 guan1 xi1		nr	p1
 
 
 
-		nr	p
+		nr
 			p1
 			p1.2.3.4
 
 
 
 		nr	p
-		nr	p
+		nr
 
 
 
@@ -637377,7 +637377,7 @@ chen2 shi2 wei4 dao4
 		nr	p1
 
 		nr	p
-	chen2 shi1 ju2 lü3	nr	p
+	chen2 shi1 ju2 lü3	nr
 
 
 
@@ -637503,7 +637503,7 @@ chen2 fan1 ta4
 		i
 
 		i
-		nr	p
+		nr
 		i
 
 		nr
@@ -638246,7 +638246,7 @@ lu4 lüe3
 
 
 		ns	p
-		nr	p
+		nr
 
 		nt
 			p1
@@ -638316,7 +638316,7 @@ lu4 chu3
 		n
 		n
 		n
-		nr	p
+		nr
 		l
 
 
@@ -638508,7 +638508,7 @@ yang2 cha1
 
 
 
-		nr	p
+		nr
 
 
 
@@ -641625,8 +641625,8 @@ yan4 tie1
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -641662,8 +641662,8 @@ yan4 bo2 ren2 hu4		ns	p
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 		nr	p
 
@@ -641694,12 +641694,12 @@ yan4 hang2		nr	p
 
 		nr
 		i
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		nr
 		i
-		nr	p
+		nr
 
 
 
@@ -641734,7 +641734,7 @@ yan4 hang2		nr	p
 
 
 
-		nr	p
+		nr
 
 
 qin2
@@ -643014,12 +643014,12 @@ yong1		nr	p
 		n
 		i
 		i
-		nr	p
+		nr
 		l
+		nr
 		nr	p
 		nr	p
-		nr	p
-		nr	p
+		nr
 		i
 		i
 		l
@@ -643029,9 +643029,9 @@ yong1		nr	p
 
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
 		nr	p
 		nr	p
@@ -643049,9 +643049,9 @@ yong1		nr	p
 
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
 
 
@@ -645965,10 +645965,10 @@ yun2		ns	p
 
 
 		ns	p
-		nr	p
+		nr
 		nr	p
 
-		nr	p
+		nr
 
 		nr	p
 
@@ -646031,7 +646031,7 @@ yun2 jie1 yue4 di4		v
 		l
 		nr	p
 yun2 tian1 wu4 di4		ns	p
-		nr	p
+		nr
 
 
 
@@ -646051,7 +646051,7 @@ yun2 tian1 wu4 di4		ns	p
 
 		ns	p
 
-		nr	p
+		nr
 
 
 
@@ -646060,15 +646060,15 @@ yun2 tian1 wu4 di4		ns	p
 
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		i
-		nr	p
-		nr	p
+		nr
+		nr
 		ns	p
 		z
-		nr	p
+		nr
 		ns	p
 
 
@@ -646101,8 +646101,8 @@ yun2 qiao2 pian1
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -646130,8 +646130,8 @@ yun2 cai5	yun2 cai3	nr
 yun2 che4 wu4 juan4
 
 		n
-		nr	p
-		nr	p
+		nr
+		nr
 
 		i
 
@@ -646150,7 +646150,7 @@ yun2 tai4 du5	yun2 tai4 du4
 
 
 
-		nr	p
+		nr
 		i
 		nr	p
 		n
@@ -646175,7 +646175,7 @@ yun2 tai4 du5	yun2 tai4 du4
 
 
 
-yun2 zhao1 yu3 mu4		nr	p
+yun2 zhao1 yu3 mu4		nr
 		nz	p
 		n
 
@@ -646208,14 +646208,14 @@ yun2 zhao1 yu3 mu4		nr	p
 		ns	p
 
 
-		nr	p
+		nr
 		l
 
 
 
 
 
-		nr	p
+		nr
 
 
 
@@ -646270,7 +646270,7 @@ yun2 ni2 zhi1 cha1		n
 
 
 		nr
-		nr	p
+		nr
 		vn
 
 			p
@@ -646339,9 +646339,9 @@ yun2 wei2
 
 		i
 		i
-		nr	p
+		nr
 yun2 chuang1 wu4 jian4
-		nr	p
+		nr
 
 
 
@@ -646418,9 +646418,9 @@ yun2 zan1
 
 
 yun2 xing1
-yun2 xing1 xia2 wei4		nr	p
+yun2 xing1 xia2 wei4		nr
 
-		nr	p
+		nr
 
 
 		j
@@ -646443,7 +646443,7 @@ yun2 zhuang1 xiu1 ju1 zi4 shi4 xiao3 yue4 fu3
 
 
 
-		nr	p
+		nr
 		nz	p
 		nz	p
 
@@ -646461,7 +646461,7 @@ yun2 yin1
 
 
 		n
-		nr	p
+		nr
 
 
 
@@ -646492,9 +646492,9 @@ yun2 chang2
 		ns	p1
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		l
 
 
@@ -646515,7 +646515,7 @@ yun2 peng1
 
 
 		l
-		nr	p
+		nr
 
 
 
@@ -646531,7 +646531,7 @@ yun2 peng1
 		n
 
 		nr	p
-		nr	p
+		nr
 
 
 
@@ -646539,10 +646539,10 @@ yun2 peng1
 		nr	p
 		ns	p
 
-		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
+		nr
 		n
 
 
@@ -646566,7 +646566,7 @@ yun2 jie1 yue4 di4		n
 
 		ns
 		n
-		nr	p
+		nr
 yun2 ji2 xiang3 ying4		n
 
 
@@ -646588,7 +646588,7 @@ yun2 ji2 xiang3 ying4		n
 		n
 yun2 wu4 jing4 ji4
 		nr	p
-		nr	p
+		nr
 
 
 		nr
@@ -646606,9 +646606,9 @@ yun2 tou2 zi5
 
 
 
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
 
 
@@ -646630,7 +646630,7 @@ yun2 tou2 zi5
 
 
 		n
-		nr	p
+		nr
 		nr
 
 
@@ -646888,10 +646888,10 @@ lei2 gong1 da3 dou4 fu5 jian3 ruan3 de5 qi1			p
 		n
 
 		i
-		nr	p
+		nr
 
 		i
-		nr	p
+		nr
 
 			p
 
@@ -647126,14 +647126,14 @@ lei2 nian3
 
 
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
 
 
-		nr	p
+		nr
 
 
 		n
@@ -655045,7 +655045,7 @@ wei2		nr	p
 
 
 
-		nr	p
+		nr
 
 		nr	p
 			p1
@@ -655146,7 +655146,7 @@ han2 guo2 yin2 hang2			p2
 
 
 		z
-		nr	p
+		nr
 
 
 			p
@@ -655194,10 +655194,10 @@ han2 bang4 zi5			p
 			p1
 		ns	p
 
-		nr	p
+		nr
 
 		nr	p
-		nr	p
+		nr
 			p1
 han2 xi1 zai3 ye4 yan4 tu2
 
@@ -655401,7 +655401,7 @@ wei2 ying4 wu4		nr	p1
 
 
 
-		nr	p
+		nr
 
 
 		nr	p
@@ -655506,7 +655506,7 @@ han2 guo2 yin2 hang2			p2
 			p1
 
 		z
-		nr	p
+		nr
 
 			p2.4
 
@@ -655545,10 +655545,10 @@ han2 bang4 zi5			p
 			p1
 		ns	p
 
-		nr	p
+		nr
 
 		nr	p
-		nr	p
+		nr
 			p1
 han2 xi1 zai3 ye4 yan4 tu2
 			p1
@@ -656023,7 +656023,7 @@ shao2 guan1 di4 qu1
 		ns	p2
 	shao2 dao5
 		nz
-		nr	p
+		nr
 
 
 
@@ -656074,7 +656074,7 @@ shao2 xiao1
 
 
 		nz
-		nr	p
+		nr
 
 
 
@@ -659298,7 +659298,7 @@ gu4		v
 
 		i
 
-		nr	p
+		nr
 
 		n
 		nr
@@ -659357,9 +659357,9 @@ gu4 ying3 can2 xing2		i
 		nr
 		i
 		i
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		nr
 
 
@@ -660674,7 +660674,7 @@ gu4		v
 
 
 
-		nr	p
+		nr
 
 		i
 
@@ -660754,9 +660754,9 @@ gu4 ying3 can2 xing2		i
 		nr
 		i
 		i
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		nr
 
 
@@ -672069,11 +672069,11 @@ feng2		nr	p
 
 
 		nr	p1
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 
-		nr	p
+		nr
 		nr	p
 
 		nr	p1
@@ -672105,7 +672105,7 @@ feng2 ying4
 		nr	p1
 
 ping2 he2
-		nr	p
+		nr
 
 
 		nr	p1
@@ -683613,8 +683613,8 @@ wei4 fu1 ren5	wei4 fu1 ren2
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		ns	p1
 
 
@@ -683636,8 +683636,8 @@ wei4 du1 qu1		ns	p2
 wei4 que1 xin1
 		nr	p
 wei4 que1 xin1
-		nr	p
-		nr	p
+		nr
+		nr
 
 		v
 		v
@@ -684417,7 +684417,7 @@ lu3 xue1
 			p
 lu3 gang4
 
-		nr	p
+		nr
 		nz	p
 
 
@@ -684431,7 +684431,7 @@ lu3 piao2
 
 		nr
 
-lu2 dian4 ling2 guang1	lu3 dian4 ling2 guang1	nr	p
+lu2 dian4 ling2 guang1	lu3 dian4 ling2 guang1	nr
 			p
 
 		nr	p2
@@ -684466,7 +684466,7 @@ lu2 dian4 ling2 guang1	lu3 dian4 ling2 guang1	nr	p
 
 
 
-		nr	p
+		nr
 
 
 		nz	p
@@ -684495,14 +684495,14 @@ lu2 dian4 ling2 guang1	lu3 dian4 ling2 guang1	nr	p
 
 
 
-		nr	p
+		nr
 		nz	p
 		v
 
 
 lu3 nan4 wei4 yi3		i
 
-		nr	p
+		nr
 
 
 
@@ -684511,7 +684511,7 @@ lu3 nan4 wei4 yi3		i
 
 
 		i
-		nr	p
+		nr
 		ns	p
 
 
@@ -684599,7 +684599,7 @@ bao4 bo2 ma3 li4			p
 
 
 		nr	p
-		nr	p
+		nr
 
 
 
@@ -686289,7 +686289,7 @@ lu3 fu2 er3 gong1			p
 		nr	p
 lu3 xue1
 
-		nr	p
+		nr
 
 
 		nr
@@ -686319,7 +686319,7 @@ lu3 xue1
 			p
 
 
-		nr	p
+		nr
 		nz	p
 
 
@@ -686333,12 +686333,12 @@ lu3 piao2
 
 		nr
 
-lu2 dian4 ling2 guang1	lu3 dian4 ling2 guang1	nr	p
+lu2 dian4 ling2 guang1	lu3 dian4 ling2 guang1	nr
 
 			p
 
 
-		nr	p
+		nr
 
 
 		nr	p1
@@ -686392,7 +686392,7 @@ lu2 dian4 ling2 guang1	lu3 dian4 ling2 guang1	nr	p
 
 
 
-		nr	p
+		nr
 		nz	p
 		v
 lu3 nan4 wei4 yi3		i
@@ -686405,7 +686405,7 @@ lu3 nan4 wei4 yi3		i
 
 
 		i
-		nr	p
+		nr
 		ns	p
 
 
@@ -686488,7 +686488,7 @@ bao4 bo2 ma3 li4			p
 
 
 		nr	p
-		nr	p
+		nr
 
 
 
@@ -687667,7 +687667,7 @@ feng4		nr	p
 feng4 dao3 luan2 dian1
 
 
-		nr	p
+		nr
 
 
 feng4 guan1		nr	p
@@ -687720,13 +687720,13 @@ feng4 huangr2
 feng4 bu3
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		ns	p
 		ns	p2
 
 
-		nr	p
+		nr
 	feng4 chui4
 
 
@@ -687748,7 +687748,7 @@ feng4 bu3
 
 
 	feng4 zi5
-	feng4 zi5 long2 sun1	nr	p
+	feng4 zi5 long2 sun1	nr
 
 
 
@@ -687783,7 +687783,7 @@ feng4 yi3 luo2
 
 
 
-		nr	p
+		nr
 
 
 
@@ -687801,7 +687801,7 @@ feng4 yi3 luo2
 
 
 
-		nr	p
+		nr
 
 
 
@@ -687831,15 +687831,15 @@ feng4 yi3 luo2
 
 
 
-		nr	p
+		nr
 
-		nr	p
+		nr
 
 
-		nr	p
+		nr
 		i
 		nr
-		nr	p
+		nr
 
 
 		nr	p
@@ -687849,8 +687849,8 @@ feng4 yi3 luo2
 
 			p
 		ns	p2
-feng4 bo2 luan2 piao1		nr	p
-feng4 bo2 luan2 piao1		nr	p
+feng4 bo2 luan2 piao1		nr
+feng4 bo2 luan2 piao1		nr
 
 
 
@@ -687888,14 +687888,14 @@ feng4 huangr2
 
 
 
-		nr	p
+		nr
 
 
 
 
 
 
-		nr	p
+		nr
 
 
 
@@ -687915,12 +687915,12 @@ feng4 huangr2
 			p2
 		nr	p
 
-		nr	p
-		nr	p
-		nr	p
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
+		nr
+		nr
+		nr
 
 	feng4 qiao2
 
@@ -687941,8 +687941,8 @@ feng4 fei4 lin2 fu3
 
 feng4 she4
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -688008,7 +688008,7 @@ feng4 que1	feng4 que4
 		i
 
 
-		nr	p
+		nr
 
 		i
 
@@ -688035,11 +688035,11 @@ feng4 tou2 shu4 yan4
 
 
 
-		nr	p
+		nr
 
 
 
-		nr	p
+		nr
 
 		n
 
@@ -693914,14 +693914,14 @@ jian3
 xian2		ns	p
 
 xian2 wan2 zi5
-		nr	p
+		nr
 
 
 
 		n
 
 
-		nr	p
+		nr
 		n
 
 
@@ -693965,7 +693965,7 @@ xian2 si1 sir1
 
 xian2 tuo1
 
-		nr	p
+		nr
 
 
 
@@ -694454,7 +694454,7 @@ lu4 li2
 
 		nr	p
 
-		nr	p
+		nr
 
 
 		nr
@@ -695280,7 +695280,7 @@ cu1 mi2
 
 mai4		nr	p
 
-		nr	p
+		nr
 
 		n
 
@@ -695344,7 +695344,7 @@ mai4 qu1
 
 
 
-		nr	p
+		nr
 		nrt
 		n
 
@@ -695358,8 +695358,8 @@ mai4 dang1 lao2 shu1 shu5	mai4 dang1 lao2 shu2 shu5		p3
 
 mai4 ma3 zi5
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 		vn
 		nr
@@ -695375,8 +695375,8 @@ mai4 ganr3
 			p2
 			p2.3
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -695464,7 +695464,7 @@ mai4 shan1
 
 mai4		nr	p
 
-		nr	p
+		nr
 
 
 			p
@@ -695511,7 +695511,7 @@ mai4 zi5		nr
 
 
 
-		nr	p
+		nr
 		nrt
 
 
@@ -695546,8 +695546,8 @@ mai4 ge3 ti2		nr	p
 mai4 ge3 ti2 xian4		ns	p3
 mai4 ma3 zi5
 
-		nr	p
-		nr	p
+		nr
+		nr
 
 		vn
 		n
@@ -695563,8 +695563,8 @@ mai4 ganr3
 
 
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 
@@ -696158,16 +696158,16 @@ huangr2
 
 
 
-		nr	p
+		nr
 
 		n
 
 
 huang2 guan1
 huang2 guan1 zhuo2 mu4 niao3
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 huang2 guan1 ti3
 		ns	p
 
@@ -696183,15 +696183,15 @@ huang2 guan1 ti3
 huang2 nan2 zang4 zu2 zi4 zhi4 zhou1		ns	p2.4
 huang2 juan4
 huang2 juan4 you4 fu4		n
-huang2 juan4 qing1 deng1		nr	p
+huang2 juan4 qing1 deng1		nr
 		ns	p
 
 
 
 		ns	p
 huang2 kour3
-		nr	p
-huang2 kou3 xiaor3		nr	p
+		nr
+huang2 kou3 xiaor3		nr
 
 
 
@@ -696237,13 +696237,13 @@ huang2 tu3 di4 mao4		nz
 
 		n
 
-		nr	p
+		nr
 		n
 
 
 		nr
 
-		nr	p
+		nr
 		nr	p
 
 		nr	p
@@ -696404,8 +696404,8 @@ huang2 bo4	huang2 bo2	nr
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		nr	p
 		nr	p
 		nr
@@ -696421,7 +696421,7 @@ huang2 bo4	huang2 bo2	nr
 
 		nr	p
 		nr	p
-		nr	p
+		nr
 
 
 
@@ -696492,7 +696492,7 @@ huang2 mao2 tuanr2
 
 		nr
 		nr	p
-		nr	p
+		nr
 	huang2 liu4 liu5
 
 			p1
@@ -696590,7 +696590,7 @@ huang2 fa1 dai4 bei4		v
 		n
 
 huang2 pi2 zi5		nr	p
-		nr	p
+		nr
 
 		nr	p
 
@@ -696646,7 +696646,7 @@ huang2 pi2 zi5		nr	p
 huang2 rang3 rang3
 
 		n
-		nr	p
+		nr
 		ns	p
 		i
 
@@ -696726,7 +696726,7 @@ huang2 chou1
 
 
 
-		nr	p
+		nr
 
 
 
@@ -696768,7 +696768,7 @@ huang2 fu4 guan1 bei1
 		nr
 		nr
 
-		nr	p
+		nr
 		nr	p
 
 huang2 tai2 gua1 wan4
@@ -696814,7 +696814,7 @@ huang2 hua1 gang1 qi1 shi2 er4 lie4 shi4			p
 
 
 
-		nr	p
+		nr
 
 
 
@@ -697012,7 +697012,7 @@ huang2 jin1 di4 dai4
 
 		n
 
-		nr	p
+		nr
 
 
 		i
@@ -697020,13 +697020,13 @@ huang2 jin1 di4 dai4
 		n
 
 
-huang2 zhong1 chang2 qi4		nr	p
+huang2 zhong1 chang2 qi4		nr
 
 		nr
 
 huang2 zuan4
 		vn
-		nr	p
+		nr
 huang2 chang2 ye4			p1
 		ns	p
 
@@ -697053,12 +697053,12 @@ huang2 yuan4 zi5
 
 
 		n
-huang2 que4 si4 chan2		nr	p
+huang2 que4 si4 chan2		nr
 
-		nr	p
+		nr
 
 
-		nr	p
+		nr
 
 
 
@@ -697182,8 +697182,8 @@ huang2 hu2
 
 
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 		nr	p
@@ -697194,7 +697194,7 @@ huang2 hu2
 huang2 shu3 lang2 gei3 ji1 bai4 nian2 mei2 an1 hao3 xin1
 		n
 
-		nr	p
+		nr
 		v
 		nr	p
 
@@ -697245,7 +697245,7 @@ huangr2
 			p1
 
 
-		nr	p
+		nr
 
 huang2 xing1		ns	p1
 		ns	p
@@ -697258,9 +697258,9 @@ huang2 xing1		ns	p1
 huang2 guan1
 huang2 guan1 ti3
 huang2 guan1 zhuo2 mu4 niao3
-		nr	p
-		nr	p
-		nr	p
+		nr
+		nr
+		nr
 		ns	p
 
 
@@ -697279,7 +697279,7 @@ huang2 nan2 zang4 zu2 zi4 zhi4 zhou1		ns	p2.4
 
 huang2 juan4
 huang2 juan4 you4 fu4		n
-huang2 juan4 qing1 deng1		nr	p
+huang2 juan4 qing1 deng1		nr
 huang2 li5	huang2 li4	n
 		ns	p
 
@@ -697294,10 +697294,10 @@ huang2 fa4 qi1	huang2 fa3 qi1
 huang2 fa4 tai2 bei4	huang2 fa3 tai2 bei4	v
 		ns	p
 huang2 kour3
-		nr	p
-huang2 kou3 xiaor3		nr	p
+		nr
+huang2 kou3 xiaor3		nr
 
-		nr	p
+		nr
 		nr	p
 
 huang2 tai2 gua1 wan4
@@ -697337,7 +697337,7 @@ huang2 tu3 di4 mao4		nz
 
 		n
 
-		nr	p
+		nr
 
 		ns	p
 		ns	p
@@ -697353,7 +697353,7 @@ huang2 tu3 di4 mao4		nz
 
 		nr
 
-		nr	p
+		nr
 		nr	p
 
 		nr	p
@@ -697512,7 +697512,7 @@ huang2 qu1 mei2 jun1		n
 
 
 		nr	p
-		nr	p
+		nr
 
 		n
 			p3.4
@@ -697535,8 +697535,8 @@ huang2 bo4	huang2 bo2	nr
 
 
 
-		nr	p
-		nr	p
+		nr
+		nr
 		nr	p
 		nr	p2
 		nr	p
@@ -697586,7 +697586,7 @@ huang2 mao2 tuanr2
 
 		nr
 		nr	p
-		nr	p
+		nr
 		ns	p
 
 
@@ -697714,7 +697714,7 @@ huang2 dan1
 		n
 
 huang2 pi2 zi5		nr	p
-		nr	p
+		nr
 
 
 
@@ -697771,7 +697771,7 @@ huang2 pi2 zi5		nr	p
 huang2 rang3 rang3
 
 		n
-		nr	p
+		nr
 		ns	p
 		i
 
@@ -697849,7 +697849,7 @@ huang2 chou1
 
 
 
-		nr	p
+		nr
 
 
 
@@ -697939,7 +697939,7 @@ huang2 wei3 yan2
 
 
 
-		nr	p
+		nr
 
 
 
@@ -698115,7 +698115,7 @@ huang2 jin1 di4 dai4
 
 
 
-		nr	p
+		nr
 
 
 		i
@@ -698123,7 +698123,7 @@ huang2 jin1 di4 dai4
 
 		n
 
-huang2 zhong1 chang2 qi4		nr	p
+huang2 zhong1 chang2 qi4		nr
 
 		nr	p
 huang2 zuan4
@@ -698136,7 +698136,7 @@ huang2 zuan4
 		n
 
 		vn
-		nr	p
+		nr
 
 huang2 chang2 ye4			p1
 		ns	p
@@ -698164,12 +698164,12 @@ huang2 yuan4 zi5
 
 
 		n
-huang2 que4 si4 chan2		nr	p
+huang2 que4 si4 chan2		nr
 
-		nr	p
+		nr
 
 
-		nr	p
+		nr
 
 
 
@@ -698264,8 +698264,8 @@ huang2 cong1 shao4 nian2
 
 
 		nr
-		nr	p
-		nr	p
+		nr
+		nr
 
 
 		nr	p
@@ -698276,7 +698276,7 @@ huang2 cong1 shao4 nian2
 huang2 shu3 lang2 gei3 ji1 bai4 nian2 mei2 an1 hao3 xin1
 		n
 
-		nr	p
+		nr
 		v
 		nr	p
 		ns	p2

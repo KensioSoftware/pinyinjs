@@ -13,16 +13,16 @@
       "keys": "standard.keys",
       "readings": "standard.entries",
       "frequencies": "standard.freq",
-      "bytes": 1419418,
-      "compressedBytes": 391193
+      "bytes": 1419392,
+      "compressedBytes": 391166
     },
     "full": {
       "entries": 461647,
       "keys": "full.keys",
       "readings": "full.entries",
       "frequencies": "full.freq",
-      "bytes": 9389763,
-      "compressedBytes": 2453000
+      "bytes": 9387685,
+      "compressedBytes": 2453041
     }
   },
   "counts": {

@@ -34,4 +34,20 @@ export const KEPT_NAMES: ReadonlySet<string> = new Set([
   "河陽",
   "国华",
   "國華",
+  // jieba tags these `nr`, and they hold no word CC-CEDICT capitalises, so
+  // the test for sayings in proper-noun.ts would take their capitals. They
+  // were read out of the 1,051 keys it demotes, which are otherwise 成语 and
+  // longer sayings.
+  "斯琴高娃",
+  "梅园新村",
+  "梅園新村",
+  "乌孙公主",
+  "烏孫公主",
+  "北宫婴儿",
+  "北宮嬰兒",
+  "北郭先生",
+  "黎丘丈人",
+  "玄元皇帝",
+  "乾嘉学派",
+  "乾嘉學派",
 ]);
