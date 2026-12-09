@@ -11,6 +11,7 @@ import type { GroupingContext } from "../orthography/rule.js";
 import { toCharacters } from "../script/characters.js";
 import { matchesAt } from "./hint-lattice.js";
 import type { ResolvedHints } from "./hints.js";
+import { namedPositions } from "./names.js";
 import type { TextRun } from "./runs.js";
 import type { DecodedWord, ScoredWord } from "./word.js";
 
@@ -84,7 +85,10 @@ function hintedPositions(
   hints: ResolvedHints,
   characters: readonly string[],
 ): ReadonlySet<number> {
-  const hinted = new Set(hints.at.keys());
+  const hinted = new Set([
+    ...hints.at.keys(),
+    ...namedPositions(hints.names ?? [], characters),
+  ]);
   for (const hint of hints.words) {
     for (let at = 0; at < characters.length; at++) {
       if (matchesAt(hint, characters, at)) {

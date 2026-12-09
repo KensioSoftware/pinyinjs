@@ -88,13 +88,14 @@ describe("a lone character the dictionary flags as a name", () => {
     ];
 
     // When each is converted
-    // Then the surname keeps its capital
+    // Then the surname keeps its capital, and a given name before a title
+    // takes one too
     assertArrayEquals(convertAll(texts), [
       "Lǎo Wáng láile.",
       "Nà shì Xiǎo Lǐ de shū.",
       "Tā xìng Máo.",
       "Wáng xiānsheng láile.",
-      "Qǐng nǐ gàosu Lǐ mín xiānsheng.",
+      "Qǐng nǐ gàosu Lǐ Mín xiānsheng.",
       "Tā gěi Lǐ hùshi yìběn zázhì.",
       "Lǐ Huá láile.",
       "Tāmen jiào tā Jí mǔ.",

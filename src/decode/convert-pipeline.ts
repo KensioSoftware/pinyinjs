@@ -16,7 +16,8 @@ import {
 import { toLatinPunctuationParts } from "../orthography/punctuation.js";
 import { readNumbersIn } from "../numerals/text.js";
 import { toCharacters } from "../script/characters.js";
-import { hintsWithin, resolveHints } from "./hints.js";
+import { hintsWithin } from "./hints.js";
+import { resolveCallerHints } from "./names.js";
 import { splitRuns, surroundingCharacters } from "./runs.js";
 import type { ConvertedPiece, ConvertOptions, Written } from "./pieces.js";
 import { surrounding, writeNumbers } from "./numbers.js";
@@ -44,7 +45,6 @@ export function convertWith(
     grouping = true,
     numbers = "read",
     sandhi,
-    readings,
   } = options;
   const written: Written = { notation, apostrophe, capitals };
   const converted: ConvertedPiece[] = [];
@@ -52,7 +52,7 @@ export function convertWith(
   const runs = [...splitRuns(text)];
   // Parsed once for the whole text rather than per run, so that a malformed
   // hint is reported whether or not a run happens to reach it.
-  const hints = readings === undefined ? undefined : resolveHints(readings);
+  const hints = resolveCallerHints(options);
   // Where each run starts, in code points, so a caller counting positions from
   // the start of the text can be met where the run puts them.
   const starts: number[] = [];

@@ -13,6 +13,7 @@ import {
   assertSetSize,
   assertStringIncludes,
   assertStringNotIncludes,
+  assertThrowsError,
   assertTrue,
   assertUndefined,
 } from "@kensio/smartass";
@@ -487,6 +488,86 @@ describe("the examples in docs/", () => {
       assertIdentical(
         convert(dictionary, "贾(假)门贾(假)氏(事)"),
         "Jiǎ(jiǎ)mén Jiǎ(jiǎ)shì(shì)",
+      );
+    });
+
+    it("writes a given name before a title, as the page shows", () => {
+      assertIdentical(
+        convert(dictionary, "请你告诉李民先生。"),
+        "Qǐng nǐ gàosu Lǐ Mín xiānsheng.",
+      );
+      assertIdentical(
+        convert(dictionary, "王小明同学来了。"),
+        "Wáng Xiǎomíng tóngxué láile.",
+      );
+      assertIdentical(
+        convert(dictionary, "向王老师问好。"),
+        "Xiàng Wáng lǎoshī wènhǎo.",
+      );
+      // Characters of a foreign name, kinship terms, 将军 and 同志 are left.
+      assertIdentical(convert(dictionary, "伍德太太"), "Wǔ Dé tàitai");
+      assertIdentical(convert(dictionary, "熊妈妈"), "xióng māma");
+      assertStringIncludes(
+        convert(dictionary, "领导全党同志"),
+        "quán dǎng tóngzhì",
+      );
+    });
+
+    it("writes the names a caller declares, as the converting page shows", () => {
+      assertIdentical(
+        convert(dictionary, "何伟说：“好。”"),
+        "Hé wěi shuō: “Hǎo.”",
+      );
+      assertIdentical(convert(dictionary, "廖化来了"), "liào huà láile");
+      assertIdentical(
+        convert(dictionary, "何伟说：“好。”", { names: ["何伟"] }),
+        "Hé Wěi shuō: “Hǎo.”",
+      );
+      assertIdentical(
+        convert(dictionary, "王小明来了", { names: ["王小明"] }),
+        "Wáng Xiǎomíng láile",
+      );
+      assertIdentical(
+        convert(dictionary, "欧阳修是诗人。", { names: ["欧阳修"] }),
+        "Ōuyáng Xiū shì shīrén.",
+      );
+      assertIdentical(
+        convert(dictionary, "小美的妈妈来了。", {
+          names: [{ name: "小美", surname: "" }],
+        }),
+        "Xiǎoměi de māma láile.",
+      );
+      assertIdentical(
+        convert(dictionary, "单雄信很勇敢。", { names: ["单雄信"] }),
+        "Shàn Xióngxìn hěn yǒnggǎn.",
+      );
+      assertIdentical(
+        convert(dictionary, "乐毅来了", {
+          names: [{ name: "乐毅", reading: "yuè yì" }],
+        }),
+        "Yuè Yì láile",
+      );
+      assertIdentical(
+        convert(dictionary, "廖化作先锋", { names: ["廖化"] }),
+        "Liào Huà zuò xiānfēng",
+      );
+      assertIdentical(
+        convert(dictionary, "王明天来", { names: ["王明"] }),
+        "Wáng Míng tiān lái",
+      );
+    });
+
+    it("throws on a name the converting page says it refuses", () => {
+      assertThrowsError(() => convert(dictionary, "王", { names: ["王"] }));
+      assertThrowsError(() =>
+        convert(dictionary, "王明", {
+          names: [{ name: "王明", surname: "李" }],
+        }),
+      );
+      assertThrowsError(() =>
+        convert(dictionary, "王明", {
+          names: [{ name: "王明", reading: "wáng" }],
+        }),
       );
     });
 
@@ -1065,10 +1146,34 @@ describe("the examples in docs/", () => {
       assertArrayEquals(dictionary.lookup("白求恩")?.nameBoundaries ?? [], [1]);
       assertIdentical(convert(dictionary, "白求恩"), "Bái Qiú'ēn");
       // And a name the tag misses never reaches the rule at all.
-      assertIdentical(dictionary.lookup("习近平")?.partOfSpeech, "nrfg");
-      assertFalse(dictionary.lookup("习近平")?.isProperNoun ?? true);
-      assertIdentical(convert(dictionary, "习近平"), "xíjìnpíng");
+      assertIdentical(dictionary.lookup("周恩来")?.partOfSpeech, "t");
       assertIdentical(convert(dictionary, "周恩来"), "zhōu'ēnlái");
+      // An untagged abbreviation that opens with a surname divides like one.
+      assertIdentical(convert(dictionary, "苏超"), "Sū Chāo");
+    });
+
+    it("divides the famous people jieba tags nrfg where CC-CEDICT capitalises them", () => {
+      assertIdentical(dictionary.lookup("郑和")?.partOfSpeech, "nrfg");
+      assertIdentical(convert(dictionary, "郑和"), "Zhèng Hé");
+      assertIdentical(convert(dictionary, "习近平"), "Xí Jìnpíng");
+      // The same tag on words CC-CEDICT writes in lower case adds no capital.
+      assertIdentical(dictionary.lookup("庄稼人")?.partOfSpeech, "nrfg");
+      assertFalse(dictionary.lookup("庄稼人")?.isProperNoun ?? true);
+      assertIdentical(convert(dictionary, "庄稼人"), "zhuāngjiarén");
+    });
+
+    it("divides an untagged CC-CEDICT person after a listed surname", () => {
+      assertIdentical(dictionary.lookup("沈括")?.partOfSpeech, "");
+      assertIdentical(convert(dictionary, "沈括"), "Shěn Kuò");
+      assertIdentical(convert(dictionary, "张角"), "Zhāng Jué");
+    });
+
+    it("takes a boundary from the English where the pinyin gives none", () => {
+      assertArrayEquals(dictionary.lookup("祖冲之")?.nameBoundaries ?? [], [1]);
+      assertIdentical(convert(dictionary, "祖冲之"), "Zǔ Chōngzhī");
+      assertIdentical(convert(dictionary, "敖闰"), "Áo Rùn");
+      // "Marx" is one word, so 马克思 stays whole.
+      assertIdentical(convert(dictionary, "马克思"), "Mǎkèsī");
     });
 
     it("skips a capitalised cross-reference, as the page shows", () => {

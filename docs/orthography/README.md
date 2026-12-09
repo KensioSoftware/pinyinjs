@@ -257,7 +257,25 @@ This handles compound surnames, generic terms and transliterated names according
 
 Every recorded boundary is applied. Among tagged entries with boundaries, 48% of organisations (`nt`) and 1.6% of people (`nr`) have more than one boundary.
 
-Only `nr` and `nt` entries use this rule:
+Only `nr` and `nt` entries use this rule, with two additions for people:
+
+- jieba tags some famous people `nrfg` (郑和, 祖冲之, 习近平). These are proper nouns where CC-CEDICT capitalises a sense, and they divide like `nr`. The tag also covers 刘家 and 庄稼人, which CC-CEDICT writes in lower case and which stay that way.
+- CC-CEDICT lists people jieba lacks, such as 沈括 `Shen3 Kuo4` and 张角 `Zhang1 Jue2`. An entry with no tag divides where it states one boundary, that boundary falls after a listed surname, and the given name has one or two characters.
+
+```ts
+convert(dictionary, "郑和"); // "Zhèng Hé"
+convert(dictionary, "沈括"); // "Shěn Kuò"
+convert(dictionary, "习近平"); // "Xí Jìnpíng"
+```
+
+Some names are entered in one piece. 祖冲之 is `Zu3 chong1 zhi1` and 敖闰 is `Ao2 run4`. Their English spells them as two words ("Zu Chongzhi", "Ao Run"), and the dictionary build takes the boundary from there when the first word is a listed surname. 马克思 is `Ma3 ke4 si1` as well, and its English is "Marx".
+
+```ts
+convert(dictionary, "祖冲之"); // "Zǔ Chōngzhī"
+convert(dictionary, "马克思"); // "Mǎkèsī"
+```
+
+The other tags stay out:
 
 | Tag  | With a boundary | Why not                                                                                                              |
 | ---- | --------------: | -------------------------------------------------------------------------------------------------------------------- |
@@ -270,7 +288,8 @@ Known source-data errors include:
 
 - Abbreviations with too many capitalised parts. 中共中央 becomes `Zhōng Gòng Zhōngyāng`, while the intended grouping is `Zhōnggòng Zhōngyāng`.
 - Transliterated names marked as Chinese names. CC-CEDICT's capitalisation makes 白求恩 (Bethune) become `Bái Qiú'ēn`.
-- Missing proper-noun tags. 习近平 is tagged `nrfg` and 周恩来 is tagged `t`, so neither reaches this rule.
+- Missing proper-noun tags. 周恩来 is tagged `t` and never reaches this rule.
+- Untagged entries that are abbreviations. CC-CEDICT writes 苏超 (the Scottish Premiership) `Su1 Chao1`, and 苏 is a surname, so it becomes `Sū Chāo`. 马面 and 雷公, two figures of folk religion, divide the same way.
 
 ### 老王 is Lǎo Wáng
 
@@ -316,6 +335,16 @@ A one-character word keeps its capital where the words around it mark a name:
 - 本, 朝 or 代 after a dynasty (宋本, a Song edition)
 
 A kinship term such as 妈妈 leaves 熊 alone. Children's stories call a mother bear 熊妈妈.
+
+A surname, one or two characters the dictionary does not know as words, and a title make a personal name. The given name takes a capital as well, and two characters of it are joined:
+
+```ts
+convert(dictionary, "请你告诉李民先生。"); // "Qǐng nǐ gàosu Lǐ Mín xiānsheng."
+convert(dictionary, "王小明同学来了。"); // "Wáng Xiǎomíng tóngxué láile."
+convert(dictionary, "向王老师问好。"); // "Xiàng Wáng lǎoshī wènhǎo."
+```
+
+The given name has to be loose characters that are no surname, no function word and no character typical of a foreign name (斯, 尔, 德, 特 and others), so 伍德太太 and 韦斯特先生 are left as they were. Kinship terms, 将军 and 同志 do not count as titles here (熊妈妈, 宁朔将军, 全党同志). Names a text holds without a title are better declared with the [`names` option](../converting/#personal-names).
 
 Some surnames are ordinary words too common for the dictionary to flag (马 a horse, 严 strict, 张 a measure word). A title after one of them gives it a capital, and so does 本, 朝 or 代 after an unflagged dynasty such as 明. A number or a demonstrative in front cancels this (两张老师的照片 is two photos). The list is in `src/orthography/surnames.ts` and leaves out surnames that are also a preposition or a verb a title follows, such as 向 and 谢 (向老师问好, 谢老师).
 

@@ -1,6 +1,7 @@
 import type { Dictionary } from "../dictionary/dictionary.js";
 import { toCharacters } from "../script/characters.js";
 import { applyHints, type ResolvedHints } from "./hints.js";
+import { applyNames } from "./name-lattice.js";
 import type { Lattice, LatticeEdge } from "./lattice-types.js";
 
 export {
@@ -35,7 +36,9 @@ export function buildLattice(
   }
 
   const lattice = { characters, edges };
-  return hints === undefined ? lattice : applyHints(lattice, hints);
+  return hints === undefined
+    ? lattice
+    : applyNames(applyHints(lattice, hints), hints.names ?? []);
 }
 
 /**

@@ -10,6 +10,7 @@ import type { Locale } from "../script/script.js";
 import type { Syllable, ToneNotation } from "../syllable/syllable.js";
 import type { ReadingConfidence } from "./confidence.js";
 import type { ReadingHints } from "./hints.js";
+import type { NameHints } from "./names.js";
 import type { SandhiOptions } from "./sandhi.js";
 
 /**
@@ -55,6 +56,22 @@ export interface ConvertOptions {
    * See {@link ReadingHints}.
    */
   readonly readings?: ReadingHints;
+  /**
+   * Personal names the caller knows the text holds.
+   *
+   * The dictionary lists the names its sources list, and one it lacks decodes
+   * a character at a time: 何伟说 is `Hé wěi shuō`. A declared name is written
+   * the way GB/T 16159 writes a personal name, its surname and given name
+   * apart and each with a capital.
+   *
+   * ```ts
+   * convert(dictionary, "何伟说：“好。”", { names: ["何伟"] }); // "Hé Wěi shuō: “Hǎo.”"
+   * ```
+   *
+   * A declared name wins over any dictionary word running across it. See
+   * {@link NameHints}.
+   */
+  readonly names?: NameHints;
 }
 
 /**

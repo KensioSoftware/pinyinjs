@@ -1,6 +1,7 @@
 import { toCharacters } from "../script/characters.js";
 import { readSyllable, type Syllable } from "../syllable/syllable.js";
 import { NEUTRAL_TONE } from "../tone/tone.js";
+import type { NameHint } from "./names.js";
 
 /**
  * A reading a caller asserts for a word, wherever that word occurs.
@@ -72,6 +73,13 @@ export interface ResolvedHints {
    * that true, so nothing downstream has to check it.
    */
   readonly at: ReadonlyMap<number, Syllable>;
+  /**
+   * The personal names a caller declared, longest first.
+   *
+   * Carried with the readings because they reach the lattice the same way and
+   * at the same point. See {@link import("./names.js").applyNames}.
+   */
+  readonly names?: readonly NameHint[];
 }
 
 /**

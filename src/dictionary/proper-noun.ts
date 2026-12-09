@@ -25,9 +25,20 @@ import {
 } from "../sources/cedict.js";
 import { isProperNounTag, type JiebaEntry } from "../sources/jieba.js";
 import type { Syllable } from "../syllable/syllable.js";
+import { glossBoundaries } from "./gloss-boundary.js";
 import { KEPT_NAMES } from "./kept-names.js";
 import { isSayingShaped } from "./saying-shape.js";
 import { leadsNames, type NameMassTable } from "./name-mass.js";
+
+/**
+ * jieba's tag for some famous people, such as 郑和 and 祖冲之.
+ *
+ * It is not one of jieba's proper-noun tags, and it is noisy: jieba gives it
+ * to 刘家, 庄稼人 and a few sayings as well. So it proposes a proper noun only
+ * where CC-CEDICT capitalises a stated sense, which 郑和 `[Zheng4 He2]` and
+ * 祖冲之 `[Zu3 chong1 zhi1]` both have and 庄稼人 does not.
+ */
+const FAMOUS_PERSON_TAG = "nrfg";
 
 /**
  * What the sources between them say about a word's name-hood.
@@ -69,12 +80,13 @@ export function properNounOf(
   lookup: NameLookup,
 ): ProperNoun {
   const partOfSpeech = jiebaEntry?.partOfSpeech ?? "";
+  const isStatedName = statedOf(senses).some((entry) => entry.isProperNoun);
   const proposed =
     jiebaEntry === undefined
       ? statedOf(cedictEntries).some((entry) => entry.isProperNoun)
-      : isProperNounTag(partOfSpeech) &&
-        (senses.length === 0 ||
-          statedOf(senses).some((entry) => entry.isProperNoun));
+      : (isProperNounTag(partOfSpeech) &&
+          (senses.length === 0 || isStatedName)) ||
+        (partOfSpeech === FAMOUS_PERSON_TAG && isStatedName);
   const isProperNoun =
     proposed &&
     (isSingleCharacter(word)
@@ -86,7 +98,8 @@ export function properNounOf(
     isProperNoun && isAligned
       ? (cedictEntries
           .map((entry) => nameBoundariesOf(entry.readings))
-          .find((found) => found.length > 0) ?? [])
+          .find((found) => found.length > 0) ??
+        glossBoundaries(word, cedictEntries))
       : [];
   return {
     isProperNoun,
