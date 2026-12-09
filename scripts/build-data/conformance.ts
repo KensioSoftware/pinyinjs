@@ -113,7 +113,7 @@ const body = [
   `"format":${String(CONFORMANCE_FORMAT)},`,
   `"pinyinjs":${toJson(version)},`,
   `"dataFormat":${String(DATA_FORMAT)},`,
-  `"offsets":"utf-16",`,
+  `"offsets":"code-points",`,
   `"suites":[`,
   suites.map((suite) => suiteJson(suite)).join(",\n"),
   "]}",

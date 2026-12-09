@@ -185,6 +185,28 @@ const CONVERT_VARIANTS: readonly ConvertOptions[] = [
   { numbers: "keep" },
 ];
 
+/**
+ * Texts converted with reading hints, each hint chosen to change the reading
+ * the unhinted conversion gives. The `convert` suite converts each text without
+ * hints as well, as the control.
+ */
+const HINTED_TEXTS: readonly (readonly [string, ConvertOptions])[] = [
+  ["银行", { readings: { 银行: "yin2 xing2" } }],
+  ["重要", { readings: { 重要: "chong2 yao4" } }],
+  ["我得去银行还钱", { readings: [{ word: "还钱", reading: "hai2 qian2" }] }],
+  ["长大", { readings: [{ at: 0, reading: "chang2" }] }],
+  ["他数了数桌上的数字", { readings: [{ at: 1, reading: "shu4" }] }],
+  [
+    "长时间看手机会损伤眼睛",
+    {
+      readings: [
+        { word: "长时间", reading: "zhang3 shi2 jian1" },
+        { at: 6, reading: "kuai4" },
+      ],
+    },
+  ],
+];
+
 const SLUG_VARIANTS: readonly SlugOptions[] = [
   {},
   { tones: "numbers" },
@@ -213,7 +235,8 @@ const NUMERAL_VARIANTS: readonly NumeralOptions[] = [
   { liang: "never" },
   { counts: true },
   { yao: true },
-  { zero: "〇" },
+  // `zero` applies to the digits style only, and 〇 is its default.
+  { style: "digits", zero: "零" },
 ];
 
 const NUMERAL_VALUES: readonly string[] = [
@@ -287,14 +310,17 @@ function textSuites(context: ConformanceContext): ConformanceSuite[] {
   const all = texts();
   const plain = textsOnly();
 
-  const convertInputs = all.flatMap(({ text, locale }) =>
-    CONVERT_VARIANTS.map((options) => [
-      text,
-      locale !== undefined && options.locale === undefined
-        ? { ...options, locale }
-        : options,
-    ]),
-  );
+  const convertInputs = [
+    ...all.flatMap(({ text, locale }) =>
+      CONVERT_VARIANTS.map((options) => [
+        text,
+        locale !== undefined && options.locale === undefined
+          ? { ...options, locale }
+          : options,
+      ]),
+    ),
+    ...HINTED_TEXTS,
+  ];
 
   return [
     suite(

@@ -34,13 +34,13 @@ Keys in a `.keys` file are sorted by UTF-16 code unit. A reader that binary-sear
 
 The file is JSON. Its top level holds five fields:
 
-| Field        | Meaning                                                                  |
-| ------------ | ------------------------------------------------------------------------ |
-| `format`     | The version of this file's layout, raised when a field changes meaning   |
-| `pinyinjs`   | The pinyinjs version that wrote it                                       |
-| `dataFormat` | The data format version of the files it was written against              |
-| `offsets`    | The unit every position in an output is counted in, currently `"utf-16"` |
-| `suites`     | The suites, in a fixed order                                             |
+| Field        | Meaning                                                                |
+| ------------ | ---------------------------------------------------------------------- |
+| `format`     | The version of this file's layout, raised when a field changes meaning |
+| `pinyinjs`   | The pinyinjs version that wrote it                                     |
+| `dataFormat` | The data format version of the files it was written against            |
+| `offsets`    | The unit positions are counted in, currently `"code-points"`           |
+| `suites`     | The suites, in a fixed order                                           |
 
 Each suite makes one call over many inputs:
 
@@ -74,7 +74,7 @@ A suite stands alone. An implementation that has not ported a function yet can s
 Compare `output` as JSON values, with three rules:
 
 - `null` stands for `undefined`. A property pinyinjs set to `undefined` appears with the value `null`. A property pinyinjs left out is missing from the object.
-- Positions (`at`, `length` and the ranges `match` returns) count UTF-16 code units, the way JavaScript string indices do. An API that counts Unicode scalars or grapheme clusters has to convert before comparing. The difference shows on characters outside the Basic Multilingual Plane and on pinyin written with combining tone marks.
+- Positions count Unicode code points. That covers `at` and `length` in outputs (segments, checked syllables and the ranges `match` returns) and `at` in a positional reading hint. A character outside the Basic Multilingual Plane, such as 𠮷, counts as one. In Swift these are indices into `unicodeScalars`.
 - Numbers are IEEE 754 doubles, and an equality test on the parsed values is enough.
 
 The file records behaviour and makes no claim about correctness. Where pinyinjs reads a word wrong, the file holds the wrong reading. A fix to pinyinjs changes the file in the next release, and another implementation picks the fix up by moving its pin and porting whatever then fails.
