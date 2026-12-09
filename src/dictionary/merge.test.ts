@@ -1253,6 +1253,99 @@ describe("merging the sources", () => {
       assertTrue(byWord.get("梁山伯")?.isProperNoun ?? false);
     });
 
+    it("drops a person-name tag from a saying CC-CEDICT lacks", () => {
+      // jieba tags 瑞雪兆丰年 and 廖化作先锋 `nr`, and 瑞 and 廖 start names.
+      // Every word inside them is one CC-CEDICT writes in lower case, and a
+      // person's name this long would hold a capitalised one.
+      const { byWord } = merge({
+        phrase: new Map([
+          ["瑞雪兆丰年", ["ruì", "xuě", "zhào", "fēng", "nián"]],
+          ["廖化作先锋", ["liào", "huà", "zuò", "xiān", "fēng"]],
+          ["廖承志", ["liào", "chéng", "zhì"]],
+        ]),
+        cedict: [
+          cedictEntry("瑞雪", "瑞雪", "rui4 xue3", {
+            definitions: ["timely snow"],
+          }),
+          cedictEntry("豐年", "丰年", "feng1 nian2", {
+            definitions: ["prosperous year"],
+          }),
+          cedictEntry("先鋒", "先锋", "xian1 feng1", {
+            definitions: ["vanguard"],
+          }),
+        ],
+        jieba: new Map([
+          ["瑞雪兆丰年", { frequency: 4, partOfSpeech: "nr" }],
+          ["廖化作先锋", { frequency: 2, partOfSpeech: "nr" }],
+          ["瑞", { frequency: 10, partOfSpeech: "ns" }],
+          ["廖", { frequency: 10, partOfSpeech: "nr" }],
+          ["瑞丽", { frequency: 60, partOfSpeech: "ns" }],
+          ["廖承志", { frequency: 30, partOfSpeech: "nr" }],
+        ]),
+      });
+      assertTrue(byWord.get("廖承志")?.isProperNoun ?? false);
+      assertFalse(byWord.get("瑞雪兆丰年")?.isProperNoun ?? true);
+      assertFalse(byWord.get("廖化作先锋")?.isProperNoun ?? true);
+    });
+
+    it("drops a person-name tag from a 成语 with no capitalised word", () => {
+      const { byWord } = merge({
+        phrase: new Map([
+          ["云开雾散", ["yún", "kāi", "wù", "sàn"]],
+          ["东挪西凑", ["dōng", "nuó", "xī", "còu"]],
+          ["东方朔", ["dōng", "fāng", "shuò"]],
+        ]),
+        jieba: new Map([
+          ["云开雾散", { frequency: 3, partOfSpeech: "nr" }],
+          ["东挪西凑", { frequency: 3, partOfSpeech: "nr" }],
+          ["云", { frequency: 10, partOfSpeech: "ns" }],
+          ["东", { frequency: 10, partOfSpeech: "ns" }],
+          ["云中鹤", { frequency: 30, partOfSpeech: "nr" }],
+          ["东方朔", { frequency: 30, partOfSpeech: "nr" }],
+        ]),
+      });
+      assertTrue(byWord.get("东方朔")?.isProperNoun ?? false);
+      assertFalse(byWord.get("云开雾散")?.isProperNoun ?? true);
+      assertFalse(byWord.get("东挪西凑")?.isProperNoun ?? true);
+    });
+
+    it("keeps a long person's name that holds a capitalised word", () => {
+      // 公孙 is a double surname, wherever it sits in the name.
+      const { byWord } = merge({
+        phrase: new Map([["公孙大娘", ["gōng", "sūn", "dà", "niáng"]]]),
+        cedict: [
+          cedictEntry("公孫", "公孙", "Gong1 sun1", {
+            isProperNoun: true,
+            definitions: ["two-character surname Gongsun"],
+          }),
+        ],
+        jieba: new Map([
+          ["公孙大娘", { frequency: 3, partOfSpeech: "nr" }],
+          ["公孙", { frequency: 300, partOfSpeech: "nr" }],
+        ]),
+      });
+      assertTrue(byWord.get("公孙大娘")?.isProperNoun ?? false);
+    });
+
+    it("keeps a long place the saying test leaves to the first character", () => {
+      // 东沙群岛 is the Pratas Islands. CC-CEDICT holds no word inside it, and
+      // the test for sayings reads only `nr`.
+      const { byWord } = merge({
+        phrase: new Map([["东沙群岛", ["dōng", "shā", "qún", "dǎo"]]]),
+        cedict: [
+          cedictEntry("群島", "群岛", "qun2 dao3", {
+            definitions: ["group of islands", "archipelago"],
+          }),
+        ],
+        jieba: new Map([
+          ["东沙群岛", { frequency: 3, partOfSpeech: "ns" }],
+          ["东", { frequency: 10, partOfSpeech: "ns" }],
+          ["东方朔", { frequency: 30, partOfSpeech: "nr" }],
+        ]),
+      });
+      assertTrue(byWord.get("东沙群岛")?.isProperNoun ?? false);
+    });
+
     it("keeps a listed name that neither test would keep", () => {
       // 静 starts far more ordinary words than names, and CC-CEDICT has no
       // 静安寺 or 静安 to open it with. Jing'an Temple is listed.
