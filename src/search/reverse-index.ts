@@ -76,6 +76,7 @@ export class ReverseIndex {
   readonly #keys: KeyIndex;
   readonly #postings: Uint32Array;
   readonly #starts: Uint32Array;
+  #longestKey: number | undefined;
 
   /**
    * Wrap already-grouped postings. Use {@link ReverseIndex.of} or
@@ -106,6 +107,23 @@ export class ReverseIndex {
    */
   get size(): number {
     return this.#keys.size;
+  }
+
+  /**
+   * The length of the longest key, in code units. Zero for an empty index.
+   *
+   * A query longer than this cannot be any key, and `candidates` asks before it
+   * spends anything on one. Worked out on first use and kept.
+   */
+  get longestKey(): number {
+    if (this.#longestKey === undefined) {
+      let longest = 0;
+      for (let at = 0; at < this.#keys.size; at++) {
+        longest = Math.max(longest, this.#keys.keyAt(at).length);
+      }
+      this.#longestKey = longest;
+    }
+    return this.#longestKey;
   }
 
   /**

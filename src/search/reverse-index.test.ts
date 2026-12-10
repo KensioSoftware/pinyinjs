@@ -173,6 +173,16 @@ describe("deriving a reverse index", () => {
     // Map and Set assertions do not apply to it.
     assertIdentical(empty.size, 0);
     assertArrayLength([...empty.positionsFor("shi")], 0);
+    assertIdentical(empty.longestKey, 0);
+  });
+
+  it("knows how long its longest key is", () => {
+    const artifact = buildArtifact([
+      entry("是", "shì"),
+      entry("银行", "yín háng"),
+    ]);
+    const derived = ReverseIndex.of(Dictionary.from(artifact));
+    assertIdentical(derived.longestKey, "yinhang".length);
   });
 
   it("skips a key it cannot recover a reading for", () => {

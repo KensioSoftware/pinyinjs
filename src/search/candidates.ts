@@ -101,7 +101,14 @@ export function candidates(
   options: CandidateOptions = {},
 ): readonly string[] {
   const { key, written } = readQuery(query);
-  if (key === "") {
+  // Every key tried is the query with letters added, so a query longer than
+  // the longest key reaches nothing. Asked first, because the keys tried grow
+  // with the query and a long paste would otherwise build thousands of them.
+  if (
+    key === "" ||
+    key.length > index.longestKey ||
+    (options.limit ?? 1) <= 0
+  ) {
     return [];
   }
 

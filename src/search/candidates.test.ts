@@ -218,6 +218,11 @@ describe("answering a pinyin query with hanzi", () => {
       assertArrayLength(candidates(found, "shi", { limit: 0 }), 0);
       assertArrayLength(candidates(found, "shi", { limit: -1 }), 0);
     });
+
+    it("finds nothing for a query longer than any reading", () => {
+      const found = indexOf([entry("是", "shì")]);
+      assertArrayLength(candidates(found, "shi".repeat(4000)), 0);
+    });
   });
 
   describe("script", () => {
