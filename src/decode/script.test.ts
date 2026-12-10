@@ -265,6 +265,19 @@ describe("script conversion", () => {
       assertIdentical(convert("羣眾", "zh-Hans"), "群众");
       assertIdentical(convert("麪包", "zh-Hans"), "面包");
     });
+
+    it("reports a variant glyph as it was written", () => {
+      for (const to of ["zh-Hans", "zh-Hant-HK"] as const) {
+        const { choices } = toScriptPieces(dictionary, tables, "麪包裏", {
+          from: "Hant",
+          to,
+        });
+        assertArrayEquals(
+          choices.map((choice) => choice.from),
+          ["麪", "包", "裏"],
+        );
+      }
+    });
   });
 
   describe("confidence", () => {

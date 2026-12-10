@@ -160,6 +160,19 @@ describe("answering a pinyin query with hanzi", () => {
       assertTrue(candidates(index, "wan").includes("玩"));
     });
 
+    it("finds a word whose 儿化 syllable is not the last", () => {
+      const inner = indexOf([
+        entry("今儿个", "jīnr ge"),
+        entry("不然", "bù rán"),
+        entry("不安", "bù ān"),
+      ]);
+      assertArrayEquals(candidates(inner, "jinge"), ["今儿个"]);
+      assertArrayEquals(candidates(inner, "jinrge"), ["今儿个"]);
+      // The r tried inside a query has to be the 儿化 one. `buan` reaches the
+      // `buran` group, and 不然 is read rán, so it stays out.
+      assertArrayEquals(candidates(inner, "buan"), ["不安"]);
+    });
+
     it("does not let 儿 itself shed its r", () => {
       // 儿 is `er2`, not an 儿化 suffix, so `e` must not reach it even though
       // the search asks the `er` group as well as the `e` one.
@@ -204,6 +217,11 @@ describe("answering a pinyin query with hanzi", () => {
       assertArrayEquals(candidates(found, "shi", { limit: 2 }), ["是", "事"]);
       assertArrayLength(candidates(found, "shi", { limit: 0 }), 0);
       assertArrayLength(candidates(found, "shi", { limit: -1 }), 0);
+    });
+
+    it("finds nothing for a query longer than any reading", () => {
+      const found = indexOf([entry("是", "shì")]);
+      assertArrayLength(candidates(found, "shi".repeat(4000)), 0);
     });
   });
 
