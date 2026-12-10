@@ -92,9 +92,18 @@ export function toScriptPieces(
         region,
         isAligned,
       );
-      choices.push(...chosen);
+      const written = toCharacters(word.text);
+      // The conversion reads the folded glyphs, but `from` is the character
+      // as it was written. Folding maps one character to one, so the two line up.
+      choices.push(
+        ...chosen.map((choice, index) =>
+          written[index] === undefined || written[index] === choice.from
+            ? choice
+            : { ...choice, from: written[index] },
+        ),
+      );
       converted += chosen.map((choice) => choice.to).join("");
-      from += toCharacters(word.text).length;
+      from += written.length;
     }
   }
 
