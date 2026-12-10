@@ -11,10 +11,26 @@ export interface TokenisedPinyin {
   readonly wordStarts: ReadonlySet<number>;
 }
 
+/** Punctuation before a word. */
+const LEADING_PUNCTUATION = /^[^\p{L}\p{N}]+/u;
+
 /**
- * Punctuation to discard before reading a word, so that `wánr.` reads as `wánr`.
+ * Punctuation after a word. Combining marks are kept, because a decomposed
+ * tone mark (`ma` and U+0300) ends the syllable it belongs to.
  */
-const TRAILING_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
+const TRAILING_PUNCTUATION = /[^\p{L}\p{N}\p{M}]+$/u;
+
+/**
+ * Discard the punctuation around a word, so that `wánr.` reads as `wánr`.
+ *
+ * A colon straight after `u` is kept. It is the `ü` of `nu:` and `lu:`.
+ */
+function trimPunctuation(word: string): string {
+  const trimmed = word.replace(LEADING_PUNCTUATION, "");
+  return trimmed.replace(TRAILING_PUNCTUATION, (tail, offset: number) =>
+    tail.startsWith(":") && /u$/iu.test(trimmed.slice(0, offset)) ? ":" : "",
+  );
+}
 
 /**
  * Break a pinyin string into syllables, recording where its words begin.
@@ -28,7 +44,7 @@ export function tokenisePinyin(text: string): TokenisedPinyin {
   const wordStarts = new Set<number>();
 
   for (const rawWord of text.split(/\s+/u)) {
-    const word = rawWord.replaceAll(TRAILING_PUNCTUATION, "");
+    const word = trimPunctuation(rawWord);
     if (word === "") {
       continue;
     }

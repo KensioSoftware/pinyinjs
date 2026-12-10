@@ -28,6 +28,15 @@ describe("tokenising pinyin for scoring", () => {
       assertArrayEquals(tokenisePinyin("“hǎo”").syllables, ["hǎo"]);
     });
 
+    it("keeps a decomposed tone mark at the end of a word", () => {
+      assertArrayEquals(tokenisePinyin("mà.").syllables, ["mà"]);
+    });
+
+    it("keeps the colon that writes ü", () => {
+      assertArrayEquals(tokenisePinyin("nu: lu:,").syllables, ["nu:", "lu:"]);
+      assertArrayEquals(tokenisePinyin("hao:").syllables, ["hao"]);
+    });
+
     it("keeps the digits of tone-numbered pinyin", () => {
       assertArrayEquals(tokenisePinyin("hao3.").syllables, ["hao3"]);
     });
