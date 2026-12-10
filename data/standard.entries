@@ -11840,7 +11840,7 @@ liu2		zg
 		nr	p1
 		nr	p2
 		nr	p1
-		nrfg
+		nrfg	p1
 		nr	p1
 		nr	p1
 liu2 shao4 qi2		nr	p1
@@ -12749,7 +12749,7 @@ pi3 chai2		n
 		i
 liu2
 		nr	p1
-		nrfg
+		nrfg	p1
 		nr	p2
 		nr	p1
 		nr	p1
@@ -26100,7 +26100,7 @@ ning4 si3 bu4 qu1	ning2 si3 bu4 qu1	i
 		ns	p
 		ns	p2
 ning4 ken3		nr
-		nrfg
+		nrfg	p
 ning2 du1		ns	p
 		nr
 rong3
@@ -27486,7 +27486,7 @@ ning4 si3 bu4 qu1	ning2 si3 bu4 qu1	i
 ning4 wei2 yu4 sui4		i
 		ns	p1
 ning4 ken3		nr
-		nrfg
+		nrfg	p
 ning2 du1		ns	p
 		ns	p
 		nr
@@ -29858,7 +29858,7 @@ zuo3 you4 wei2 nan2		i
 zuo3 you4 wei2 nan2		i
 		i
 		nr
-		nrfg
+		nrfg	p1
 		f
 		i
 		m
@@ -31508,11 +31508,11 @@ kang1		nr
 		nr	p
 		nr	p
 		nr	p
-kang1 you3 wei2		nrfg
-kang1 you3 wei2		nrfg
+kang1 you3 wei2		nrfg	p1
+kang1 you3 wei2		nrfg	p1
 		nr
 		ns	p
-		nrfg
+		nrfg	p
 		nr	p1
 		nr
 yong1		a
@@ -32150,7 +32150,7 @@ zhang1		q
 		nr	p
 		nr	p
 		nr	p
-		nrfg
+		nrfg	p1
 		nr
 		nr	p1
 		nr	p1
@@ -32160,7 +32160,7 @@ zhang1		q
 		nr
 		ns	p
 		nr	p
-		nrfg
+		nrfg	p1
 		ns	p2
 		i
 		nr	p1
@@ -32169,7 +32169,7 @@ zhang1		q
 		nr	p1
 zhang1 luo5	zhang1 luo2	nr
 		nr	p1
-		nrfg
+		nrfg	p1
 		nr	p1
 		nr	p1
 		nr
@@ -32264,7 +32264,7 @@ zhang1		q
 		nr	p
 		nr	p
 		nr	p1
-		nrfg
+		nrfg	p1
 		nr	p1
 		nr	p1
 		ns	p
@@ -32274,7 +32274,7 @@ zhang1		q
 		nr
 		ns	p
 		nr	p
-		nrfg
+		nrfg	p1
 		ns	p2
 		i
 	,zhang1 ya2 wu3 zhua3	i
@@ -32283,7 +32283,7 @@ zhang1		q
 zhang1 luo5	zhang1 luo2	nr
 		nr	p1
 		nr	p1
-		nrfg
+		nrfg	p1
 		nr	p1
 		nr	p1
 		nr
@@ -33016,7 +33016,7 @@ xu2		nr	p
 		nr	p1
 		nr	p1
 		nr	p1
-		nrfg
+		nrfg	p1
 		nr	p1
 		nr
 		nr	p1
@@ -41466,7 +41466,7 @@ wen2		n
 		nz	p2
 		n
 		n
-		nrfg
+		nrfg	p
 		nz
 		nz
 		n
@@ -42119,7 +42119,7 @@ shi1		nr
 		n
 		nrt
 		nrt
-		nrfg
+		nrfg	p1
 		v
 		nr
 		nr
@@ -44930,7 +44930,7 @@ li3 zi5		nr
 		nr	p
 		nr	p1
 		nr	p1
-		nrfg
+		nrfg	p1
 		nr	p1
 		nr	p1
 		nr	p1
@@ -44947,7 +44947,7 @@ li3 zi5		nr
 		nr	p1
 		nr	p1
 		nr	p1
-		nrfg
+		nrfg	p1
 		nr	p1
 		nr	p1
 		nr	p1
@@ -44956,7 +44956,7 @@ li3 zi5		nr
 		nr	p1
 		nr	p1
 		nr	p1
-		nrfg
+		nrfg	p1
 		nr	p1
 		nr	p1
 		nr	p1
@@ -62885,7 +62885,7 @@ zu3		nr
 		nr
 		nr
 		nr
-		nrfg
+		nrfg	p1
 		n
 		n
 		n
@@ -62904,7 +62904,7 @@ zu3		nr
 		nr
 		nr
 		nr
-		nrfg
+		nrfg	p1
 		n
 		nr
 		l
@@ -69400,8 +69400,8 @@ dao4
 sha4		zg
 zhu4		zg
 jian3		nr
-		nrfg
-		nrfg
+		nrfg	p1
+		nrfg	p1
 pian1		nr
 		z
 		nr
@@ -74446,7 +74446,7 @@ meng3 gu3 yu3	meng2 gu3 yu3	nz	p
 		ns	p
 		ns	p
 		ns	p
-		nrfg
+		nrfg	p1
 		nr
 		nr
 		nr
@@ -78238,7 +78238,7 @@ shen1		x
 zhou4
 tong2
 zhan1		nr	p
-		nrfg
+		nrfg	p1
 		nr	p
 ming4
 e4
@@ -86016,7 +86016,7 @@ wa3
 di3		nr
 zou1		nr	p
 		nr	p1
-		nrfg
+		nrfg	p1
 ye4		g
 lin2		n
 		n
@@ -86064,10 +86064,10 @@ lang2		nr		lang4
 jia2		nr
 kuai4		g
 zheng4		ns	p
-		nrfg
+		nrfg	p1
 		ns	p
 		ns	p2
-		nrfg
+		nrfg	p1
 		nr	p1
 		a
 		i
@@ -86235,7 +86235,7 @@ ru3		zg
 chu4		zg
 zou1		nr	p
 		nr	p1
-		nrfg
+		nrfg	p1
 wu1		nr
 yun2		ns
 		ns	p
@@ -86280,10 +86280,10 @@ bi4
 xun2		zg
 zeng1		zg
 zheng4		ns	p
-		nrfg
+		nrfg	p1
 		ns	p
 		ns	p2
-		nrfg
+		nrfg	p1
 		nr	p1
 		a
 		i
@@ -87022,12 +87022,12 @@ jin1 zi5		n
 		nr	p
 		nz
 		nz
-		nrfg
+		nrfg	p1
 		nz
 		nz
 		nz
 		ns	p
-		nrfg
+		nrfg	p1
 		nr	p
 		nr
 		nz	p
@@ -92496,7 +92496,7 @@ han2		j
 		nr
 		ns	p
 		ns	p
-		nrfg
+		nrfg	p1
 		nr	p
 		ns	p
 		nz	p
@@ -92530,7 +92530,7 @@ han2		j
 		nr
 		ns	p
 		ns	p
-		nrfg
+		nrfg	p1
 		nr	p
 		ns	p
 		nz	p

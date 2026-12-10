@@ -51,6 +51,54 @@ convert(dictionary, "校长", { readings: [{ at: 1, reading: "cháng" }] }); // 
 
 The list form accepts both word and positional hints. An unmarked syllable means neutral tone, so `{ 的: "de" }` specifies the particle. Hints change readings without changing word spacing. Invalid pinyin in a hint throws an error.
 
+<a id="personal-names"></a>
+
+## Personal names
+
+The dictionary holds the names its sources list. A name it lacks decodes one character at a time, and each character is read as the word it happens to be:
+
+```ts
+convert(dictionary, "何伟说：“好。”"); // "Hé wěi shuō: “Hǎo.”"
+convert(dictionary, "廖化来了"); // "liào huà láile"
+```
+
+Use the `names` option when your application knows which people a text mentions (the cast of a graded reader, or the subject of a page). Each declared name is written as GB/T 16159 writes a personal name, with the surname and the given name apart and a capital on each:
+
+```ts
+convert(dictionary, "何伟说：“好。”", { names: ["何伟"] }); // "Hé Wěi shuō: “Hǎo.”"
+convert(dictionary, "王小明来了", { names: ["王小明"] }); // "Wáng Xiǎomíng láile"
+convert(dictionary, "欧阳修是诗人。", { names: ["欧阳修"] }); // "Ōuyáng Xiū shì shīrén."
+```
+
+The surname is found from a list of about three hundred single-character surnames and thirty two-character ones (欧阳, 司马, 诸葛). For a surname outside that list, or a given name used alone, pass an object with `surname` set:
+
+```ts
+convert(dictionary, "小美的妈妈来了。", {
+  names: [{ name: "小美", surname: "" }],
+}); // "Xiǎoměi de māma láile."
+```
+
+Each character takes the reading the decoder would give it, and a surname with a reading of its own takes that reading (单 is `Shàn`, 曾 is `Zēng`). A `reading` sets the whole name:
+
+```ts
+convert(dictionary, "单雄信很勇敢。", { names: ["单雄信"] }); // "Shàn Xióngxìn hěn yǒnggǎn."
+convert(dictionary, "乐毅来了", {
+  names: [{ name: "乐毅", reading: "yuè yì" }],
+}); // "Yuè Yì láile"
+```
+
+A declared name breaks any dictionary word that runs across it. 廖化作先锋 is a saying in the dictionary, and declaring 廖化 takes it apart:
+
+```ts
+convert(dictionary, "廖化作先锋", { names: ["廖化"] }); // "Liào Huà zuò xiānfēng"
+```
+
+The name applies wherever its characters stand, so declare names only for texts that hold them. With 王明 declared, 王明天来 reads `Wáng Míng tiān lái`.
+
+A position in `readings` outranks the reading a name gives its surname. `convertGreedily` ignores names, as it ignores `readings`.
+
+A name of fewer than two characters, a `surname` the name does not start with, or a `reading` with the wrong number of syllables throws an error.
+
 ## Non-Han text
 
 Latin letters and other non-Han text are preserved, subject to the number and punctuation settings below.

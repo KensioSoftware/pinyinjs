@@ -87,6 +87,7 @@ export {
   joinPieces,
 } from "./decode/convert.js";
 export type { ConvertedPiece, ConvertOptions } from "./decode/convert.js";
+export type { NameHints, PersonalName } from "./decode/names.js";
 
 export { isUncertain, scoreReadings } from "./decode/confidence.js";
 export type {

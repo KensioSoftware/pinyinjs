@@ -34,7 +34,7 @@ const HINT_COST = 0;
  */
 export function shiftHints(hints: ResolvedHints, by: number): ResolvedHints {
   return {
-    words: hints.words,
+    ...hints,
     at: new Map([...hints.at].map(([at, syllable]) => [at + by, syllable])),
   };
 }
@@ -58,7 +58,7 @@ export function hintsWithin(
       at.set(position - from, syllable);
     }
   }
-  return { words: hints.words, at };
+  return { ...hints, at };
 }
 
 /**

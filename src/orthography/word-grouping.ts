@@ -8,6 +8,7 @@
 import type { DecodedWord } from "../decode/word.js";
 export { ADDRESS_PREFIX, COUNTED_UNIT } from "./address-grouping.js";
 import { characterCount, toCharacters } from "../script/characters.js";
+import { isDividedName } from "./divided-name.js";
 import { divideAt, type GroupingRule } from "./rule.js";
 import { LONGEST_SPACED_WORD, SPACED_WORD_FORMS } from "./word-list.js";
 
@@ -117,8 +118,6 @@ export const SPACED_WORD_LIST: GroupingRule = {
   },
 };
 
-const DIVIDED_TAGS = new Set(["nr", "nt"]);
-
 /**
  * The parts of a proper name are written apart: 齐白石 is `Qí Báishí`.
  *
@@ -163,7 +162,7 @@ export const NAME_PARTS: GroupingRule = {
       if (boundaries.length === 0 || !word.isProperNoun) {
         return [word];
       }
-      if (!DIVIDED_TAGS.has(word.partOfSpeech)) {
+      if (!isDividedName(word, boundaries)) {
         return [word];
       }
       const parts = divideAt(word, boundaries);
