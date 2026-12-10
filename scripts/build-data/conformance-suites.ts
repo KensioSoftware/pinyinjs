@@ -4,7 +4,11 @@ import {
   convertPieces,
 } from "../../src/decode/convert.js";
 import type { ConvertOptions } from "../../src/decode/convert-options.js";
-import { toScript, toScriptPieces } from "../../src/decode/script.js";
+import {
+  type ScriptOptions,
+  toScript,
+  toScriptPieces,
+} from "../../src/decode/script.js";
 import { segment } from "../../src/decode/segment.js";
 import type { Dictionary } from "../../src/dictionary/dictionary.js";
 import type { Tier } from "../../src/dictionary/tiers.js";
@@ -222,6 +226,30 @@ const HTML_VARIANTS: readonly HtmlOptions[] = [
   { lang: false },
 ];
 
+/**
+ * 繁體 texts written with variant glyphs, which conversion folds before it reads.
+ * `toScriptPieces` still has to report each character as it was written.
+ */
+const VARIANT_GLYPH_TEXTS: readonly string[] = ["麪包裏", "羣眾在屋裏"];
+
+/**
+ * Typed answers the converted pinyin never contains: the `u:` spelling of ü, a
+ * decomposed tone mark (a vowel and a combining mark), and punctuation after
+ * both.
+ */
+const TYPED_EDGE_CASES: readonly (readonly [string, string])[] = [
+  ["女", "nu:3"],
+  ["女", "nu:"],
+  ["绿色", "lu: se."],
+  ["妈", "ma\u0304"],
+  ["马", "ma\u030C."],
+];
+
+/**
+ * Queries that leave off an 儿化 r inside a word, as well as at the end.
+ */
+const INNER_ERHUA_QUERIES: readonly string[] = ["jinge", "jinrge", "yihuir"];
+
 const CHECK_VARIANTS: readonly CheckOptions[] = [
   {},
   { tones: "required" },
@@ -416,14 +444,18 @@ function textSuites(context: ConformanceContext): ConformanceSuite[] {
       "toScriptPieces",
       "toScriptPieces(dictionary, scriptTables, args[0], args[1])",
       "full",
-      plain.flatMap((text) => [
-        [text, { to: "zh-Hant" }],
-        [text, { to: "zh-Hans" }],
-      ]),
-      (
-        text: string,
-        options: { readonly to: (typeof SCRIPT_TARGETS)[number] },
-      ) => toScriptPieces(full, scriptTables, text, options),
+      [
+        ...plain.flatMap((text) => [
+          [text, { to: "zh-Hant" }],
+          [text, { to: "zh-Hans" }],
+        ]),
+        ...VARIANT_GLYPH_TEXTS.flatMap((text) => [
+          [text, { from: "Hant", to: "zh-Hant-HK" }],
+          [text, { from: "Hant", to: "zh-Hans" }],
+        ]),
+      ],
+      (text: string, options: ScriptOptions) =>
+        toScriptPieces(full, scriptTables, text, options),
     ),
     ...matchAndCheckSuites(full, plain),
   ];
@@ -460,7 +492,7 @@ function matchAndCheckSuites(
       "check",
       "check(dictionary, args[0], args[1], args[2])",
       "full",
-      typed.flatMap((args) =>
+      [...typed, ...TYPED_EDGE_CASES].flatMap((args) =>
         CHECK_VARIANTS.map((options) => [...args, options]),
       ),
       (text: string, written: string, options: CheckOptions) =>
@@ -512,17 +544,20 @@ function wordSuites(context: ConformanceContext): ConformanceSuite[] {
       "candidates",
       "candidates(ReverseIndex.of(dictionary), args[0], args[1])",
       "full",
-      searched.flatMap((key) => {
-        const numbered = convert(dictionaries.full, key, {
-          notation: "numbers",
-        })
-          .replaceAll(/[\s']/gu, "")
-          .toLowerCase();
-        return [
-          [numbered, { limit: 10 }],
-          [numbered.replaceAll(/\d/gu, ""), { limit: 10 }],
-        ];
-      }),
+      [
+        ...INNER_ERHUA_QUERIES.map((query) => [query, { limit: 10 }]),
+        ...searched.flatMap((key) => {
+          const numbered = convert(dictionaries.full, key, {
+            notation: "numbers",
+          })
+            .replaceAll(/[\s']/gu, "")
+            .toLowerCase();
+          return [
+            [numbered, { limit: 10 }],
+            [numbered.replaceAll(/\d/gu, ""), { limit: 10 }],
+          ];
+        }),
+      ],
       (query: string, options: { readonly limit: number }) =>
         candidates(reverseIndex, query, options),
     ),
