@@ -30,18 +30,38 @@ function readingOf(index: ReverseIndex, word: string): string {
 }
 
 /**
- * The positions in every group a query can reach, likeliest first.
+ * Every key a typed query can stand for.
  *
- * Two groups, not one: the query as typed, and the query with the 儿化 r on the
- * end. `wan` has to reach 玩儿 as well as 玩, and the r is kept in the key so
- * that `wanr` can still reach only 玩儿. Whatever the second group brings in is
- * then made honest by the filter, which is what stops `e` answering with 儿.
+ * The query as typed, and the query with the 儿化 r added. `wan` has to reach
+ * 玩儿 as well as 玩, and the r is kept in the key so that `wanr` can still
+ * reach only 玩儿. The r can be left off inside a word too, so `jinge` has to
+ * reach 今儿个 (`jinrge`). The query names no syllable boundaries, so the r is
+ * tried at each position. Most of those keys hold nothing, and a lookup that
+ * misses is one binary search. Only one r is restored inside a word. Four words
+ * in the full dictionary have two, and they are idioms long enough to type
+ * whole.
+ *
+ * Whatever these keys bring in is made honest by the filter, which is what
+ * stops `e` answering with 儿 and `buan` answering with 不然.
  */
-function rankedPositions(index: ReverseIndex, key: string): readonly number[] {
-  const found = [
-    ...index.positionsFor(key),
-    ...index.positionsFor(`${key}${ERHUA}`),
-  ];
+function keysOf(key: string): ReadonlySet<string> {
+  // A set, because an r beside an r is the same key either side of it.
+  const keys = new Set([key, `${key}${ERHUA}`]);
+  for (let at = 1; at < key.length; at++) {
+    const inner = `${key.slice(0, at)}${ERHUA}${key.slice(at)}`;
+    keys.add(inner).add(`${inner}${ERHUA}`);
+  }
+  return keys;
+}
+
+/**
+ * The positions in every group the keys reach, likeliest first.
+ */
+function rankedPositions(
+  index: ReverseIndex,
+  keys: Iterable<string>,
+): readonly number[] {
+  const found = [...keys].flatMap((key) => [...index.positionsFor(key)]);
   // Both groups are already ranked, so this only has to interleave them. Sorted
   // rather than merged because the comparison is one array read and the lists
   // are short: the busiest reading in the full dictionary has 805 words in it.
@@ -87,7 +107,7 @@ export function candidates(
 
   const writings = new Map<string, readonly string[]>();
   const found: string[] = [];
-  for (const position of rankedPositions(index, key)) {
+  for (const position of rankedPositions(index, keysOf(key))) {
     const word = index.dictionary.wordAt(position);
     // A key whose glyphs are not the canonical ones can never be returned by
     // `Dictionary.lookup`, which folds them before it searches, so offering it
@@ -142,7 +162,7 @@ export function homophonesOf(
   }
 
   const found: string[] = [];
-  for (const position of rankedPositions(index, readingKey(reading))) {
+  for (const position of rankedPositions(index, [readingKey(reading)])) {
     const candidate = index.dictionary.wordAt(position);
     if (toCanonicalGlyphs(candidate) !== candidate) {
       continue;
