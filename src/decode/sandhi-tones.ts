@@ -136,7 +136,7 @@ export const ORDINAL_CHARACTER = "第";
  *   `èrshíyī suì`. The signal is a numeral word before it with nothing numeric
  *   after, which is what leaves 一百一十's middle 一 alone: 十 follows it, so it
  *   is counting the ten.
- * - **An ordinal.** 第一个 is `dìyī gè`. 第一百二十 still counts its hundred, so
+ * - **An ordinal.** 第一个 is `dì-yī gè`. 第一百二十 still counts its hundred, so
  *   only a 一 that ends the ordinal keeps the tone.
  * - **A name for a date, a floor, a year or a class**: 一月, 一号, 一楼,
  *   二零零一年. {@link import("./yi-names.js").isNamingNumber} sets these out,

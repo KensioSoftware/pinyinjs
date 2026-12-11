@@ -12,6 +12,13 @@ export interface SpacedWord {
   readonly parts: readonly string[];
   /** Which clause of the standard, and why no rule can reach it. */
   readonly reason: string;
+  /**
+   * Whether the entry is a name divided from its generic, which holds only
+   * where the name stands alone. 长江 is `Cháng Jiāng`, and the 长江 of
+   * 长江大桥 is the specific of a larger name and is written `Chángjiāng
+   * Dàqiáo`.
+   */
+  readonly isName?: true;
 }
 
 /**
@@ -36,28 +43,6 @@ export interface SpacedWord {
  * and written as one word.
  */
 export const SPACED_WORDS: readonly SpacedWord[] = [
-  // ── 6.1.3 数词和量词分写 ──────────────────────────────────
-  {
-    word: "一个",
-    parts: ["一", "个"],
-    reason: "Numeral and measure word are written separately.",
-  },
-  {
-    word: "一天",
-    parts: ["一", "天"],
-    reason: "Numeral and measure word are written separately.",
-  },
-  {
-    word: "两个",
-    parts: ["两", "个"],
-    reason: "Numeral and measure word are written separately.",
-  },
-  {
-    word: "几个",
-    parts: ["几", "个"],
-    reason: "Numeral and measure word are written separately.",
-  },
-
   // ── 6.2.3 否定副词分写 ──────────────────────────────────
   {
     word: "不是",
@@ -82,26 +67,31 @@ export const SPACED_WORDS: readonly SpacedWord[] = [
     parts: ["黄", "河"],
     reason:
       "Proper name and generic term are written separately and both capitalised. No rule reaches a two-character name: 青海 is Qīnghǎi and 上海 is Shànghǎi.",
+    isName: true,
   },
   {
     word: "长江",
     parts: ["长", "江"],
     reason: "Proper name and generic term are written separately.",
+    isName: true,
   },
   {
     word: "泰山",
     parts: ["泰", "山"],
     reason: "Proper name and generic term are written separately.",
+    isName: true,
   },
   {
     word: "华山",
     parts: ["华", "山"],
     reason: "Proper name and generic term are written separately.",
+    isName: true,
   },
   {
     word: "珠江",
     parts: ["珠", "江"],
     reason: "Proper name and generic term are written separately.",
+    isName: true,
   },
 
   // ── 6.3.4 国名、民族名加"人"连写 ────────────────────────
@@ -122,12 +112,12 @@ export const SPACED_WORDS: readonly SpacedWord[] = [
     reason: "A nationality is written as one word.",
   },
 
-  // ── 6.2.2 动词与补语，补语是动词的分写 ──────────────────
+  // ── 6.1.1 词 ───────────────────────────────────────────
   {
-    word: "还给",
-    parts: ["还", "给"],
+    word: "在理",
+    parts: ["在理"],
     reason:
-      "A verb is written apart from a complement that is itself a verb. Not reachable by tag: 开会 and 睡觉 are also verb pairs and are written together.",
+      "One word, *reasonable*. Only the full tier holds it, as a phrase, and the decode reads 在 and 理 as words of their own.",
   },
 ];
 
@@ -136,6 +126,15 @@ export const SPACED_WORDS: readonly SpacedWord[] = [
  */
 export const SPACED_WORD_FORMS: ReadonlyMap<string, readonly string[]> =
   new Map(SPACED_WORDS.map((spaced) => [spaced.word, spaced.parts]));
+
+/**
+ * The entries that divide a name from its generic only where it stands alone.
+ */
+export const SPACED_NAMES: ReadonlySet<string> = new Set(
+  SPACED_WORDS.filter((spaced) => spaced.isName === true).map(
+    (spaced) => spaced.word,
+  ),
+);
 
 /**
  * The longest word in the table, which bounds how far a scan has to look.

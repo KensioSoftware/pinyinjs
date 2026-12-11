@@ -35,7 +35,7 @@ convert(dictionary, "一天"); // "yì tiān", before first tone
 convert(dictionary, "一起"); // "yìqǐ", before third tone
 convert(dictionary, "一个"); // "yí gè", before fourth tone
 convert(dictionary, "一样"); // "yíyàng"
-convert(dictionary, "第一"); // "dìyī", ordinal, unchanged
+convert(dictionary, "第一"); // "dì-yī", ordinal, unchanged
 ```
 
 ### The characters 一 and 不
@@ -102,12 +102,12 @@ Counting uses can change the tone of 一. Digit sequences and ordinals retain it
 ```ts
 convert(dictionary, "十一月"); // "shíyīyuè", a last digit, not a quantity
 convert(dictionary, "十一点"); // "shíyīdiǎn"
-convert(dictionary, "第一次"); // "dìyīcì", ordinal
+convert(dictionary, "第一次"); // "dì-yī cì", ordinal
 convert(dictionary, "万一你来"); // "wànyī nǐ lái"
 convert(dictionary, "31日"); // "sānshíyī rì", the same through the digits
 convert(dictionary, "一个"); // "yí gè", still counting, so still assimilates
 convert(dictionary, "当时一个人"); // "dāngshí yí gè rén", 时 is not 十
-convert(dictionary, "那是一条狗"); // "nà shì yìtiáo gǒu", nor is 是
+convert(dictionary, "那是一条狗"); // "nà shì yì tiáo gǒu", nor is 是
 ```
 
 The rule identifies a number-final 一 by a preceding numeral and the absence of a following numeral. The middle 一 in 一百一十 still counts 十 and remains eligible for sandhi.
@@ -120,7 +120,7 @@ convert(dictionary, "十月一号"); // "shíyuè yī hào"
 convert(dictionary, "十月一日"); // "shíyuè yī rì"
 convert(dictionary, "一九八六年"); // "yī jiǔ bā liù nián"
 convert(dictionary, "一楼"); // "yī lóu"
-convert(dictionary, "三年级一班"); // "sān niánjí yībān"
+convert(dictionary, "三年级一班"); // "sān niánjí yī bān"
 convert(dictionary, "1月1日"); // "yīyuè yī rì"
 convert(dictionary, "一个月"); // "yí gè yuè", a count
 convert(dictionary, "一日三餐"); // "yírìsāncān", also a count

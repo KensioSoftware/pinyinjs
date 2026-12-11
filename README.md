@@ -241,18 +241,21 @@ the space the full-width glyph carried. Brackets and quotation marks are left
 alone. `punctuation: "keep"` leaves everything as it was.
 
 **Word spacing.** 分词连写 is applied to the decoded words. Aspect particles
-attach to their verb, suffixes to their stem, and the generic half of a place
-name separates and capitalises. A small curated list covers words the standard
-writes in a way no rule reaches.
+attach to their verb (a 了 that ends a sentence stands alone), suffixes to their
+stem, and the generic half of a place name separates and capitalises. A numeral
+is written apart from its measure word, and 第 takes a hyphen before its
+number. A small curated list covers words the standard writes in a way no rule
+reaches.
 
 ```ts
 convert(dictionary, "他看了"); // "tā kànle"
-convert(dictionary, "我还给你了。"); // "Wǒ huán gěi nǐ le.", sentence-final 了
+convert(dictionary, "我还给你了。"); // "Wǒ huángěi nǐ le.", sentence-final 了
 convert(dictionary, "作者"); // "zuòzhě"
 convert(dictionary, "南京市"); // "Nánjīng Shì"
 convert(dictionary, "南京市", { grouping: false }); // "Nánjīngshì"
 convert(dictionary, "不是"); // "bú shì"
 convert(dictionary, "一个"); // "yí gè"
+convert(dictionary, "第一天"); // "dì-yī tiān"
 convert(dictionary, "黄河"); // "Huáng Hé"
 convert(dictionary, "中国人"); // "Zhōngguórén"
 ```
@@ -270,7 +273,7 @@ convert(dictionary, "爸爸妈妈"); // "bàba māma", that shape, but two words
 ```
 
 **A 成语 that can be read as two disyllables** takes the same hyphen, from a
-curated list of 117. The rest are written solid, as the standard writes them.
+curated list of 118. The rest are written solid, as the standard writes them.
 
 ```ts
 convert(dictionary, "风平浪静"); // "fēngpíng-làngjìng"

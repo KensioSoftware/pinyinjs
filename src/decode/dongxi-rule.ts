@@ -58,8 +58,8 @@ function isOrientedAt(context: EdgeContext, at: number): boolean {
  * 东西 taken apart where it names the directions.
  *
  * 这条路是东西走向的 came out `dōngxi zǒuxiàng`, a road running thing-wise.
- * Taking the edge away leaves 东 and 西 their own readings, `dōng xī`. The
- * spacing follows the decode and writes them apart.
+ * Taking the edge away leaves 东 and 西 their own readings, `dōng xī`, and
+ * `COMPASS_PAIR` in `src/orthography/compass.ts` writes them as one word.
  *
  * Over 88,866 lines of Tatoeba and zh.wikipedia the rule moves one decode in
  * each of the standard and full tiers, and over both CPP splits it moves 20 in

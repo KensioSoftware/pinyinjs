@@ -35,6 +35,11 @@ export interface GroupingContext {
   readonly after: readonly DecodedWord[];
   /** The positions in the run whose reading a caller asserted. */
   readonly hinted?: ReadonlySet<number>;
+  /**
+   * Whether the punctuation after the run ends a sentence, as the 。 after
+   * 我了解了 does. A run with nothing after it has no ending to go by.
+   */
+  readonly endsSentence?: boolean;
 }
 
 /**

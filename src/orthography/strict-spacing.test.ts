@@ -1,0 +1,134 @@
+import { fileURLToPath } from "node:url";
+
+import { assertIdentical } from "@kensio/smartass";
+import { describe, it } from "vitest";
+
+import { convert } from "../decode/convert.js";
+import { fileSource } from "../dictionary/node-source.js";
+import { loadDictionary } from "../dictionary/source.js";
+
+const dataDirectory = fileURLToPath(new URL("../../data", import.meta.url));
+const tiers = {
+  standard: await loadDictionary(fileSource(dataDirectory), "standard"),
+  full: await loadDictionary(fileSource(dataDirectory), "full"),
+};
+
+/**
+ * Sentences from a converter comparison held to GB/T 16159-2012 for spacing,
+ * capitals and punctuation, with the pinyin the standard writes.
+ */
+const CASES: readonly (readonly [string, string])[] = [
+  ["我了解了。", "Wǒ liǎojiě le."],
+  ["我得走了。", "Wǒ děi zǒu le."],
+  ["请把书还给我。", "Qǐng bǎ shū huángěi wǒ."],
+  ["你在干什么？", "Nǐ zài gàn shénme?"],
+  ["南京市长江大桥", "Nánjīng Shì Chángjiāng Dàqiáo"],
+  ["他说的确实在理。", "Tā shuō de quèshí zàilǐ."],
+  ["这条路是东西走向的。", "Zhè tiáo lù shì dōngxī zǒuxiàng de."],
+  ["我们一起吃一顿饭。", "Wǒmen yìqǐ chī yí dùn fàn."],
+  ["第一天", "dì-yī tiān"],
+  ["一模一样", "yìmú-yíyàng"],
+  ["等一会儿", "děng yíhuìr"],
+  ["他看了三本书。", "Tā kànle sān běn shū."],
+];
+
+describe("strict GB/T 16159 spacing", () => {
+  for (const [tier, dictionary] of Object.entries(tiers)) {
+    for (const [text, wanted] of CASES) {
+      it(`writes ${text} as ${wanted} in the ${tier} tier`, () => {
+        // Given a sentence the standard spaces in a particular way
+        // When it is converted with that tier's dictionary
+        // Then the spacing, hyphens and capitals are the standard's
+        assertIdentical(convert(dictionary, text), wanted);
+      });
+    }
+  }
+});
+
+describe("sentence-final 了", () => {
+  const { standard } = tiers;
+
+  it("stands alone before a sentence's closing mark", () => {
+    // Given a 了 that ends a sentence, inside and outside a quotation
+    // When converted
+    // Then it is written apart from the verb
+    assertIdentical(convert(standard, "我累了！"), "Wǒ lèi le!");
+    assertIdentical(convert(standard, "“我来了。”"), "“Wǒ lái le.”");
+    assertIdentical(convert(standard, "我累了……"), "Wǒ lèi le……");
+    assertIdentical(convert(standard, "我了解了 。"), "Wǒ liǎojiě le .");
+    assertIdentical(convert(standard, "我累了……！"), "Wǒ lèi le……!");
+  });
+
+  it("stays attached anywhere else", () => {
+    // Given a 了 before a comma, inside a sentence, at an unpunctuated end
+    // or before an ellipsis that is only a pause
+    // When converted
+    // Then it attaches to its verb as the aspect particle
+    assertIdentical(convert(standard, "我累了，你呢？"), "Wǒ lèile, nǐ ne?");
+    assertIdentical(convert(standard, "他看了"), "tā kànle");
+    assertIdentical(convert(standard, "我累了……你呢"), "wǒ lèile……nǐ ne");
+    assertIdentical(convert(standard, "我累了……，你呢"), "wǒ lèile……, nǐ ne");
+  });
+});
+
+describe("numerals, measure words and ordinals", () => {
+  const { standard } = tiers;
+
+  it("writes a numeral apart from the measure word it counts with", () => {
+    assertIdentical(convert(standard, "一只猫"), "yì zhī māo");
+    assertIdentical(convert(standard, "两个人"), "liǎng gè rén");
+    assertIdentical(convert(standard, "几天"), "jǐ tiān");
+  });
+
+  it("keeps the words a numeral and a measure word make", () => {
+    // Given 一些, 十分 (very) and 二次 (secondary)
+    // When converted
+    // Then each stays one word
+    assertIdentical(convert(standard, "一些"), "yìxiē");
+    assertIdentical(convert(standard, "十分"), "shífēn");
+    assertIdentical(convert(standard, "一下"), "yíxià");
+  });
+
+  it("joins 第 to its number with a hyphen", () => {
+    assertIdentical(convert(standard, "第二次"), "dì-èr cì");
+    assertIdentical(convert(standard, "第十二"), "dì-shí'èr");
+  });
+
+  it("leaves a 第 word that is more than a number and a measure", () => {
+    assertIdentical(convert(standard, "第三方"), "dìsānfāng");
+  });
+
+  it("leaves an ordinal the decode cut through its number", () => {
+    // Given 第一百五十六, which decodes as 第一 and 百五十六
+    // When converted
+    // Then 一 keeps the ordinal tone it was read with
+    assertIdentical(convert(standard, "第一百五十六"), "dìyī bǎiwǔshíliù");
+  });
+});
+
+describe("set phrases", () => {
+  it("writes 什么 apart from the verb of a phrase", () => {
+    assertIdentical(convert(tiers.standard, "没什么"), "méi shénme");
+  });
+
+  it("keeps 为什么, which is a pronoun", () => {
+    assertIdentical(convert(tiers.standard, "为什么"), "wèishénme");
+  });
+
+  it("writes 一下 apart from the verb of a phrase", () => {
+    assertIdentical(convert(tiers.full, "等一下"), "děng yíxià");
+  });
+});
+
+describe("listed names inside a larger name", () => {
+  it("divides a listed name standing alone", () => {
+    assertIdentical(convert(tiers.standard, "长江"), "Cháng Jiāng");
+  });
+
+  it("divides two listed names side by side", () => {
+    assertIdentical(
+      convert(tiers.standard, "长江黄河"),
+      "Cháng Jiāng Huáng Hé",
+    );
+  });
+});

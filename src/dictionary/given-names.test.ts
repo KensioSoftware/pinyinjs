@@ -22,11 +22,11 @@ describe("given names the sources lack", () => {
     // Then the name is one word with one capital
     assertIdentical(
       convert(dictionary, "文东今天来了。"),
-      "Wéndōng jīntiān láile.",
+      "Wéndōng jīntiān lái le.",
     );
     assertIdentical(
       convert(dictionary, "文東今天來了。", { locale: "zh-TW" }),
-      "Wéndōng jīntiān láile.",
+      "Wéndōng jīntiān lái le.",
     );
   });
 
@@ -46,7 +46,7 @@ describe("given names the sources lack", () => {
     // Then every one reads Guóxīng with its capital
     assertIdentical(
       convert(dictionary, "国兴今天来了。"),
-      "Guóxīng jīntiān láile.",
+      "Guóxīng jīntiān lái le.",
     );
     assertIdentical(
       convert(dictionary, "玩的时候国兴家的狗想回家。"),
@@ -59,7 +59,7 @@ describe("given names the sources lack", () => {
   });
 
   it("writes a transliterated name with the apostrophe it needs", () => {
-    assertIdentical(convert(dictionary, "拉胡尔来了。"), "Lāhú'ěr láile.");
+    assertIdentical(convert(dictionary, "拉胡尔来了。"), "Lāhú'ěr lái le.");
   });
 
   it("capitalises the speech a name introduces", () => {

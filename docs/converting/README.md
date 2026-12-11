@@ -75,7 +75,7 @@ The surname is found from a list of about three hundred single-character surname
 ```ts
 convert(dictionary, "小美的妈妈来了。", {
   names: [{ name: "小美", surname: "" }],
-}); // "Xiǎoměi de māma láile."
+}); // "Xiǎoměi de māma lái le."
 ```
 
 Each character takes the reading the decoder would give it, and a surname with a reading of its own takes that reading (单 is `Shàn`, 曾 is `Zēng`). A `reading` sets the whole name:
@@ -343,7 +343,7 @@ convert(dictionary, "胡子不长在前额上"); // "húzi bù zhǎng zài qián
 convert(dictionary, "他有长头发。"); // "Tā yǒu cháng tóufa."
 convert(dictionary, "树长叶子"); // "shù zhǎng yèzi"
 convert(dictionary, "我看见一个长头发的女生"); // "wǒ kànjiàn yí gè cháng tóufa de nǚshēng"
-convert(dictionary, "这是我第一次长胡子"); // "zhè shì wǒ dìyīcì zhǎng húzi"
+convert(dictionary, "这是我第一次长胡子"); // "zhè shì wǒ dì-yī cì zhǎng húzi"
 ```
 
 A preceding measure word can be part of a longer dictionary entry. For example, the rule finds 个 inside 一个. Ordinals are excluded because they can describe when an action happened.
@@ -825,7 +825,7 @@ In 88,866 corpus lines the rule changed 28 readings in the standard tier and 35 
 The rule takes the word 的确 apart where a verb comes before it and 实 after it:
 
 ```ts
-convert(dictionary, "他说的确实在理。"); // "Tā shuō de quèshí zài lǐ."
+convert(dictionary, "他说的确实在理。"); // "Tā shuō de quèshí zàilǐ."
 convert(dictionary, "我的确实在不知道"); // "wǒ dí quèshí zài bù zhīdào"
 ```
 
@@ -840,13 +840,13 @@ The one 的确实 in 88,866 corpus lines and both CPP splits is 战争的确实�
 The rule takes the word 东西 apart where it names the two directions:
 
 ```ts
-convert(dictionary, "这条路是东西走向的。"); // "Zhè tiáo lù shì dōng xī zǒuxiàng de."
+convert(dictionary, "这条路是东西走向的。"); // "Zhè tiáo lù shì dōngxī zǒuxiàng de."
 convert(dictionary, "这东西两块钱"); // "zhè dōngxi liǎng kuài qián"
 ```
 
 The dictionary holds 东西 as `dōngxi`, the thing, and the compass sense in longer words such as 东西方 and 各奔东西. The rule reads the directions before 走向 or 方向, before 两 and a side (东西两侧, 东西两端, 东西两厢), and before a 向 followed by 的 or the end of the run (东西向的街道). 把东西向他扔过去 is the thing.
 
-东 and 西 then read as words of their own and are written apart. The dictionary marks a lone 东 as a proper noun (the surname Dong), and it takes no capital here because nothing around it is a name. See [a lone character is a name only beside one](../orthography/#a-lone-character-is-a-name-only-beside-one).
+东 and 西 then read as words of their own, and the orthography pass writes them as one word again, `dōngxī`, the way the dictionary writes 南北 `nánběi`. The dictionary marks a lone 东 as a proper noun (the surname Dong), and the joined word takes no capital. See [the compass 东西](../orthography/#the-compass-东西).
 
 In 88,866 corpus lines the rule changed one reading in each of the standard and full tiers, and over both CPP splits it changed 20 in each, all corrections.
 
@@ -858,7 +858,7 @@ The rule reads the 行 of 一行 as `háng` where it is a trade or a line of tex
 
 ```ts
 convert(dictionary, "毕竟只有他干过这一行。"); // "Bìjìng zhǐyǒu tā gànguo zhè yì háng."
-convert(dictionary, "我们一行人到了。"); // "Wǒmen yìxíng rén dàole."
+convert(dictionary, "我们一行人到了。"); // "Wǒmen yìxíng rén dào le."
 ```
 
 The dictionary holds 一行 as `yìxíng`, a party travelling together. The rule reads `háng` where 这, 那, 哪, 干, 做 or 爱 comes before the 一 (这一行, 干一行爱一行, 这一行字). A party is counted by what follows it. A 人, a 们 or a number after the 行 keeps `xíng` (这一行人, 他们一行三人). A tagged word starting at the 行 keeps its own reading, as in 这一行程.

@@ -30,7 +30,7 @@ describe("a given name before a title", () => {
     // Then the given name is capitalised, and two characters of it joined
     assertArrayEquals(convertAll(texts), [
       "Qǐng nǐ gàosu Lǐ Mín xiānsheng.",
-      "Wáng Xiǎomíng tóngxué láile.",
+      "Wáng Xiǎomíng tóngxué lái le.",
       "Hé Wěi xiānsheng shuōhǎo.",
       "Qǐng nǐ gàosu Wáng Xiǎomíng tóngxué.",
     ]);
@@ -57,7 +57,7 @@ describe("a given name before a title", () => {
     assertArrayEquals(convertAll(texts), [
       "Lǐ hé lǎoshī",
       "Xiàng Wáng lǎoshī wènhǎo.",
-      "Yúshì lǎoshī láile.",
+      "Yúshì lǎoshī lái le.",
       "liǎng zhāng lǎoshī de zhàopiān",
       "Wǔ Dé tàitai",
       "Wǒ kànjiàn xióng māma.",

@@ -77,7 +77,7 @@ describe("word grouping", () => {
     });
 
     it("leaves a sentence-final 了 alone", () => {
-      // 我还给你了 is `Wǒ huán gěi nǐ le`: the 了 after a pronoun closes the
+      // 我还给你了 is `Wǒ huángěi nǐ le`: the 了 after a pronoun closes the
       // sentence rather than marking aspect, so it is written on its own.
       assertArrayEquals(
         grouped([word("你", "nǐ", "r"), word("了", "le", "ul")]),

@@ -16,6 +16,7 @@ The decoder finds words. The orthography pass then decides which neighbouring wo
 
 ```ts
 convert(dictionary, "他看了"); // "tā kànle", aspect particle attaches
+convert(dictionary, "我了解了。"); // "Wǒ liǎojiě le.", sentence-final 了 stands alone
 convert(dictionary, "走着"); // "zǒuzhe"
 convert(dictionary, "我的"); // "wǒ de", 的 stands alone
 convert(dictionary, "桌子"); // "zhuōzi", suffix attaches to its stem
@@ -27,7 +28,8 @@ convert(dictionary, "南京市", { grouping: false }); // "Nánjīngshì"
 
 The implemented rules cover:
 
-- the aspect particles 了, 着 and 过 attaching to a verb or adjective
+- the aspect particles 了, 着 and 过 attaching to a verb or adjective, except a
+  了 that ends a sentence (see [sentence-final 了](#sentence-final-了))
 - 着 also attaching to a verb jieba gives its catch-all tag `zg` (穿着 is
   `chuānzhe`), and the 繁體 著 attaching wherever it reads `zhe` (jieba tags it
   as the noun 著 `zhù`)
@@ -35,6 +37,11 @@ The implemented rules cover:
 - the generic half of an administrative place name, where the word is tagged
   `ns` **and** the part before the generic is itself a dictionary entry
 - numbers and dates written in 汉字 (see [numbers and dates](#numbers-and-dates))
+- a numeral written apart from its measure word, and 第 joined to its number
+  with a hyphen (see [measure words and ordinals](#measure-words-and-ordinals))
+- 什么, 一下 and 一会儿 written apart from the verb of a set phrase (see
+  [set phrases](#set-phrases))
+- the compass 东西 written as one word (see [the compass 东西](#the-compass-东西))
 
 The second condition prevents incorrect place-name splits. For example, 上山下乡 is tagged `ns`, but it should remain one word.
 
@@ -44,10 +51,9 @@ A curated word list handles spacing that cannot be determined reliably from thes
 
 ```ts
 convert(dictionary, "不是"); // "bú shì"
-convert(dictionary, "一天"); // "yì tiān"
 convert(dictionary, "黄河"); // "Huáng Hé"
 convert(dictionary, "中国人"); // "Zhōngguórén"
-convert(dictionary, "我还给你了。"); // "Wǒ huán gěi nǐ le."
+convert(dictionary, "他说的确实在理。"); // "Tā shuō de quèshí zàilǐ."
 ```
 
 These entries require word-specific handling:
@@ -55,10 +61,21 @@ These entries require word-specific handling:
 | Wanted               | Why no rule reaches it                                           |
 | -------------------- | ---------------------------------------------------------------- |
 | 不是 `bú shì`        | jieba tags it `c`, the same tag as 不但 `bùdàn`                  |
-| 一天 `yì tiān`       | of 247 numeral+量词 candidates many are lexicalised: 大米, 层次  |
 | 黄河 `Huáng Hé`      | 青海 is `Qīnghǎi` and 上海 is `Shànghǎi`; nothing separates them |
 | 中国人 `Zhōngguórén` | no suffix tag marks 人, and the decode splits it                 |
-| 还给 `huán gěi`      | 开会 and 睡觉 are also verb pairs and are written together       |
+| 在理 `zàilǐ`         | only the full tier holds it, and the decode reads 在 and 理      |
+
+The list writes 在理 as one word wherever the decode gives 在 and 理 side by side. In 他在理头发 that is wrong (`zàilǐ tóufa`). Neither the corpus nor the 例句 hold a case of it.
+
+A name divided from its generic (黄河, 长江 and the rest of 6.3.1) is divided only where it stands alone. Before another proper noun it is the specific of a larger name, and stays one word:
+
+```ts
+convert(dictionary, "长江"); // "Cháng Jiāng"
+convert(dictionary, "南京市长江大桥"); // "Nánjīng Shì Chángjiāng Dàqiáo"
+convert(dictionary, "长江黄河"); // "Cháng Jiāng Huáng Hé", two names
+```
+
+The verb and complement of 还给 are both one syllable, and the standard joins them (`huángěi`). The decode reads 还给 as one word, so it needs no entry. Where 还 means _also_, as in 他还给我食物, the decode still reads it `huán`, and the spacing follows that reading.
 
 Words outside the list use the general rules:
 
@@ -90,6 +107,63 @@ convert(dictionary, "2026年12月8号"); // "èr líng èr liù nián shí'èryu
 A number with a place in it (十, 百, 千, 万 or 亿) is one word (正词法 6.1.5). A year or a string with a zero in it is read digit by digit, and each digit is a word. 月 joins the number to make a month, as 十二月 is `shí'èryuè`. 号, 日, 周 and 年 are written apart from the number before them. 几 asks for a number and is written apart from 号 and from 月.
 
 Some words stay as the dictionary has them. 千年 on its own and 四周 (all around, as in 看了看四周) keep one word. Two neighbouring digits, as in 三四年 and 两三年, give a range and are left as the decode cut them. 九八年 is the year 98 and is read digit by digit.
+
+### Sentence-final 了
+
+The note to 6.1.4.4 writes a 了 that ends a sentence apart from the verb before it. That 了 is the modal particle as well as the aspect marker. A 了 anywhere else attaches:
+
+```ts
+convert(dictionary, "我得走了。"); // "Wǒ děi zǒu le."
+convert(dictionary, "他看了三本书。"); // "Tā kànle sān běn shū."
+convert(dictionary, "我累了，你呢？"); // "Wǒ lèile, nǐ ne?"
+convert(dictionary, "他看了"); // "tā kànle"
+```
+
+A 了 counts as sentence-final when it is the last word before 。, ！, ？ or a closing quotation mark and one of those, or before an ellipsis that ends the text. A 了 before a comma, a modal particle (吃了吗) or nothing at all is left attached. This is the same sentence punctuation that [sentence capitals](#capitals) go by.
+
+Over the 88,866 corpus lines this changes 4,748 conversions in the standard tier and 4,685 in the full tier. Each change moves one sentence-final 了 off its verb. A 了 that ends a clause before a comma, as in 我太累了，走不动了, keeps `lèile` while the 了 at the end of the sentence is written apart.
+
+### Measure words and ordinals
+
+6.1.3 writes a numeral apart from its measure word, and joins 第 to the number after it with a hyphen:
+
+```ts
+convert(dictionary, "我们一起吃一顿饭。"); // "Wǒmen yìqǐ chī yí dùn fàn."
+convert(dictionary, "一个人"); // "yí gè rén"
+convert(dictionary, "第一天"); // "dì-yī tiān"
+convert(dictionary, "第二次"); // "dì-èr cì"
+convert(dictionary, "第十二"); // "dì-shí'èr"
+convert(dictionary, "一些"); // "yìxiē", one word
+convert(dictionary, "第三方"); // "dìsānfāng", one word
+```
+
+The dictionary holds many of these pairs as words (一顿, 一只, 第一), and jieba tags the measure characters inconsistently (顿 as a measure word, 只 as an adverb, 条 as a noun). The rule therefore uses a list of measure words. A two-character word splits where it is a numeral from 一 to 十, 两 or 几, followed by a listed measure word. 二 is left out, since a count of two takes 两 and 二次 is _secondary_. Measure words that form another word with 一 are left off the list (一口, 一道, 一行, 一面, 一手, 一方, and 分, because of 十分), and 一些, 一点, 一下, 一切 and 四声 are kept whole. 年, 号, 日 and 周 belong to the [number rules](#numbers-and-dates).
+
+A 第 word is cut when the rest of it is a number, or a number and a listed measure word. A bare 第 before a number word takes the hyphen too. 第一百五十六 comes from the decode as 第一 and 百五十六, and is left as it was (`dìyī bǎiwǔshíliù`), since a hyphen there would change the 一 to the `yì` of 一百.
+
+Over the 88,866 corpus lines the numeral rule changes 4,632 words in the standard tier and 4,569 in the full tier, and the ordinal rule 763 and 748. A sample of 60 numeral splits held no errors. The errors found by searching are adverbs: 一头撞到车窗上 (_headlong_) is written `yì tóu`.
+
+### Set phrases
+
+jieba tags 干什么 and 没什么 `l`, a set phrase, and the full tier holds phrases with no tag at all, such as 等一会儿. The decode reads each as one word. GB/T 16159 writes the pronoun 什么 and the verbal measures 一下 and 一会儿 apart from the verb in front:
+
+```ts
+convert(dictionary, "你在干什么？"); // "Nǐ zài gàn shénme?"
+convert(dictionary, "没什么"); // "méi shénme"
+convert(dictionary, "为什么"); // "wèishénme", tagged a pronoun
+```
+
+`--tier full` writes 等一会儿 as `děng yíhuìr` by the same rule. The part in front has to be a dictionary word. Over the corpus the rule changes 103 phrases in each tier (all 没什么 and 干什么), and 14 more in the full tier (等一会儿). All are corrections.
+
+### The compass 东西
+
+The decode takes 东西 apart where it names the two directions (see [东西 as east and west](../converting/#dongxi-as-directions)). The orthography pass joins the two characters back into one word with no capital, the way the dictionary writes 南北:
+
+```ts
+convert(dictionary, "这条路是东西走向的。"); // "Zhè tiáo lù shì dōngxī zǒuxiàng de."
+```
+
+A 东 beside a 西 comes only from that rule. Elsewhere the decode reads the word 东西.
 
 ## Hyphens (重叠)
 
@@ -124,6 +198,7 @@ Four-syllable idioms (成语) take a hyphen when they consist of two independent
 ```ts
 convert(dictionary, "风平浪静"); // "fēngpíng-làngjìng"
 convert(dictionary, "千军万马"); // "qiānjūn-wànmǎ"
+convert(dictionary, "一模一样"); // "yìmú-yíyàng"
 convert(dictionary, "層出不窮"); // "céngchū-bùqióng", either script
 convert(dictionary, "不亦乐乎"); // "búyìlèhū", cannot be halved
 convert(dictionary, "目不转睛"); // "mùbùzhuǎnjīng", 目 ｜ 不转睛
@@ -131,7 +206,7 @@ convert(dictionary, "目不转睛"); // "mùbùzhuǎnjīng", 目 ｜ 不转睛
 
 Two dictionary matches alone cannot establish this boundary. That test also matches phrases requiring a space and misses some examples specified by the standard.
 
-The list contains 117 idioms in both scripts and covers 15.2% of four-character idioms in the measured corpus. Unlisted idioms retain the spacing produced by the general rules.
+The list contains 118 idioms in both scripts and covers 15.2% of the four-character `i`-tagged idioms in the measured corpus. 一模一样 is listed as well and is tagged `l`. Unlisted idioms retain the spacing produced by the general rules.
 
 ## Capitals
 
@@ -182,7 +257,7 @@ A word that jieba tags as a name and CC-CEDICT does not hold at all has no lower
 
 ```ts
 convert(dictionary, "她只是个小姑娘"); // "tā zhǐshì gè xiǎogūniáng"
-convert(dictionary, "我有一只黑狗"); // "wǒ yǒu yìzhī hēigǒu"
+convert(dictionary, "我有一只黑狗"); // "wǒ yǒu yì zhī hēigǒu"
 convert(dictionary, "梁山伯"); // "Liángshānbó"
 convert(dictionary, "肯塔基州"); // "Kěntǎjī Zhōu"
 ```
@@ -203,9 +278,9 @@ This removed the flag from 1,039 keys. Places and organisations are read the old
 A given name that no source lists decodes a character at a time. 文东 came out `Wén Dōng`, with 东 flagged as a place, and 小美的 lost its 美 to 美的, the company Midea, and read the 的 `dí`. The given names found in the Chinese Boost graded reading are listed in `src/dictionary/given-names.ts`, which enters each as a person's name, one word with one capital:
 
 ```ts
-convert(dictionary, "文东今天来了。"); // "Wéndōng jīntiān láile."
+convert(dictionary, "文东今天来了。"); // "Wéndōng jīntiān lái le."
 convert(dictionary, "小美的妈妈生病了。"); // "Xiǎoměi de māma shēngbìng le."
-convert(dictionary, "拉胡尔来了。"); // "Lāhú'ěr láile."
+convert(dictionary, "拉胡尔来了。"); // "Lāhú'ěr lái le."
 ```
 
 Each is entered at a count of 100, within the range jieba counts the given names it does list. That is enough to keep 小美 whole against 美的 and to leave 美国兴起 as 美国 兴起. 新雨 and 爱雪 are names in the same series and are not listed, since 一场新雨 (_a fresh rain_) and 我爱雪 (_I love snow_) took them.
@@ -315,7 +390,7 @@ convert(dictionary, "他姓毛"); // "tā xìng Máo"
 convert(dictionary, "这只小猫的毛是雪白的。"); // "Zhè zhī xiǎomāo de máo shì xuěbái de."
 convert(dictionary, "天上的云很白。"); // "Tiānshàng de yún hěn bái."
 convert(dictionary, "我们往东走。"); // "Wǒmen wǎng dōng zǒu."
-convert(dictionary, "王先生来了。"); // "Wáng xiānsheng láile."
+convert(dictionary, "王先生来了。"); // "Wáng xiānsheng lái le."
 convert(dictionary, "他们叫他吉姆。"); // "Tāmen jiào tā Jí mǔ."
 convert(dictionary, "马奶奶见了冯奶奶"); // "Mǎ nǎinai jiànle Féng nǎinai"
 convert(dictionary, "郑板桥嫁女"); // "Zhèng Bǎnqiáo jiànǚ"
@@ -340,7 +415,7 @@ A surname, one or two characters the dictionary does not know as words, and a ti
 
 ```ts
 convert(dictionary, "请你告诉李民先生。"); // "Qǐng nǐ gàosu Lǐ Mín xiānsheng."
-convert(dictionary, "王小明同学来了。"); // "Wáng Xiǎomíng tóngxué láile."
+convert(dictionary, "王小明同学来了。"); // "Wáng Xiǎomíng tóngxué lái le."
 convert(dictionary, "向王老师问好。"); // "Xiàng Wáng lǎoshī wènhǎo."
 ```
 

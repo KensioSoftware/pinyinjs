@@ -60,9 +60,9 @@ $ pinyinjs explain 银行
   háng    word    xíng +14.6  héng +16.6  hàng +17.6
 
 $ pinyinjs explain 长江大桥
-长江大桥  Cháng Jiāng Dàqiáo
+长江大桥  Chángjiāng Dàqiáo
   Cháng   word    zhǎng +14.6
-  Jiāng   locked
+  jiāng   locked
   Dà      word    dài +12.6
   qiáo    locked
 ```

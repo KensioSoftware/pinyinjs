@@ -33,7 +33,7 @@ A piece is either a syllable or the text between two of them:
 
 ```ts
 const pieces = convertPieces(dictionary, "长江大桥");
-joinPieces(pieces); // "Cháng Jiāng Dàqiáo"
+joinPieces(pieces); // "Chángjiāng Dàqiáo"
 ```
 
 ## The three states
