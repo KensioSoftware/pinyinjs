@@ -121,11 +121,15 @@ function ordinalParts(
 ): readonly DecodedWord[] {
   const characters = toCharacters(word.text);
   const following = toCharacters(next?.text ?? "")[0] ?? "";
-  if (characters[0] !== ORDINAL || ORDINAL_NUMBERS.has(following)) {
-    return [word];
-  }
   const last = characters.at(-1) ?? "";
   const hasMeasure = characters.length > 2 && MEASURE_WORDS.has(last);
+  // A measure word closes the number, so a number after it is another one.
+  if (
+    characters[0] !== ORDINAL ||
+    (!hasMeasure && ORDINAL_NUMBERS.has(following))
+  ) {
+    return [word];
+  }
   const number = characters.slice(1, hasMeasure ? -1 : undefined);
   const split = isNumber(number) ? splitAt(word, 1) : undefined;
   if (split === undefined) {

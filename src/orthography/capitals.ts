@@ -76,13 +76,19 @@ const LEADING_ELLIPSIS = /^(?:…|\.\.\.)/u;
  * Whether the text after a Han run starts by ending a sentence.
  *
  * The 。 of 我了解了。 does, and so does the 。 of “我了解了。” inside its
- * quotation mark and the one after it in “我了解了”。 A comma does not, and an
- * ellipsis does only where it ends the text, as {@link isSentence} reads it:
- * `isLast` says whether anything comes after this text.
+ * quotation mark and the one after it in “我了解了”。 Spaces before the mark
+ * are skipped. A comma does not end a sentence. An ellipsis does where a
+ * closing mark follows it (我了解了……！) or where it ends the text, as
+ * {@link isSentence} reads it: `isLast` says whether anything comes after this
+ * text.
  */
 export function startsBySentenceEnding(text: string, isLast: boolean): boolean {
-  const rest = text.replace(CLOSING_QUOTES, "");
+  const rest = text.trimStart().replace(CLOSING_QUOTES, "");
   if (LEADING_ELLIPSIS.test(rest)) {
+    const after = toCharacters(rest.replace(/^(?:…|\.)+/u, ""));
+    if (after.length > 0 && isEnding(after[0] ?? "", after, 0)) {
+      return true;
+    }
     return isLast && ELLIPSIS.test(rest);
   }
   const characters = toCharacters(rest);

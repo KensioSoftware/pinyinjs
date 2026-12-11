@@ -96,6 +96,13 @@ describe("the ordinal hyphen", () => {
     );
   });
 
+  it("hyphenates an ordinal with its measure before a number word", () => {
+    assertArrayEquals(
+      written(ORDINAL_HYPHEN, [word("第一次", "dì yī cì"), word("一", "yī")]),
+      ["第", "-一", "次", "一"],
+    );
+  });
+
   it("leaves 第 alone where a number word follows it", () => {
     assertArrayEquals(
       written(ORDINAL_HYPHEN, [

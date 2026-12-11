@@ -55,6 +55,8 @@ describe("sentence-final 了", () => {
     assertIdentical(convert(standard, "我累了！"), "Wǒ lèi le!");
     assertIdentical(convert(standard, "“我来了。”"), "“Wǒ lái le.”");
     assertIdentical(convert(standard, "我累了……"), "Wǒ lèi le……");
+    assertIdentical(convert(standard, "我了解了 。"), "Wǒ liǎojiě le .");
+    assertIdentical(convert(standard, "我累了……！"), "Wǒ lèi le……!");
   });
 
   it("stays attached anywhere else", () => {
