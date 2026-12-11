@@ -25,9 +25,9 @@
  * keeps today's output and a wrong one breaks it.
  *
  * It is not a complete 成语 list and is not meant to become one — 22,192 of them
- * exist. Measured over 88,866 lines of Tatoeba and zh.wikipedia, the 117 here
- * cover 264 of the 1,737 four-character `i`-tagged words that turn up, or
- * 15.2%. Most of what is left is either genuinely not 2+2 (据我所知, 一无所知,
+ * exist. Measured over 88,866 lines of Tatoeba and zh.wikipedia, the `i`-tagged
+ * entries here cover 264 of the 1,737 four-character `i`-tagged words that turn
+ * up, or 15.2%. 一模一样 is tagged `l` and is listed as well. Most of what is left is either genuinely not 2+2 (据我所知, 一无所知,
  * 心不在焉, 难以置信) or not a 成语 at all (非常感谢, 重新启动, 可口可乐), which
  * is the shape a curated list should have: the cases it declines are mostly
  * cases it should decline.
@@ -58,6 +58,7 @@ const HANS: readonly string[] = [
   "自给自足",
   "全心全意",
   "一心一意",
+  "一模一样",
   "平起平坐",
   "不慌不忙",
   "所作所为",
@@ -191,6 +192,7 @@ const HANT: readonly string[] = [
   "自給自足",
   "全心全意",
   "一心一意",
+  "一模一樣",
   "平起平坐",
   "不慌不忙",
   "所作所為",

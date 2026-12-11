@@ -23,8 +23,7 @@ import type { ConvertedPiece, ConvertOptions, Written } from "./pieces.js";
 import { surrounding, writeNumbers } from "./numbers.js";
 import { contextAround } from "./run-context.js";
 import type { Decode } from "./decoders.js";
-import { glossContext } from "./glosses.js";
-import { hintedIn, wordsOf } from "./run-words.js";
+import { groupRuns } from "./grouping-context.js";
 import { writeRun, rewrite } from "./write-run.js";
 
 /**
@@ -90,16 +89,7 @@ export function convertWith(
       locale,
     );
   });
-  // Grouped once every run is decoded, because a run either side of a
-  // bracketed gloss reads on from the other: the 氏 after 门贾(假) makes its
-  // 贾 a surname.
-  const ungrouped = scored.map((words) => words.map((one) => one.word));
-  const decoded = scored.map((words, at) =>
-    wordsOf(words, dictionary, grouping, {
-      ...glossContext(runs, ungrouped, at),
-      hinted: hintedIn(withinRuns[at], runs[at]),
-    }),
-  );
+  const decoded = groupRuns(scored, runs, withinRuns, dictionary, grouping);
 
   for (const [at, run] of runs.entries()) {
     const words = decoded[at] ?? [];

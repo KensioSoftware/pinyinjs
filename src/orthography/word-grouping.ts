@@ -10,7 +10,11 @@ export { ADDRESS_PREFIX, COUNTED_UNIT } from "./address-grouping.js";
 import { characterCount, toCharacters } from "../script/characters.js";
 import { isDividedName } from "./divided-name.js";
 import { divideAt, type GroupingRule } from "./rule.js";
-import { LONGEST_SPACED_WORD, SPACED_WORD_FORMS } from "./word-list.js";
+import {
+  LONGEST_SPACED_WORD,
+  SPACED_NAMES,
+  SPACED_WORD_FORMS,
+} from "./word-list.js";
 
 /**
  * The character span each decoded word covers, in order.
@@ -68,7 +72,9 @@ function respace(
  *
  * Longest-first, so 一个人 would beat 一个 if both were listed. A listed entry
  * has to end on a word boundary too: it is a claim about whole words, not
- * about the middle of one.
+ * about the middle of one. A listed name followed by another proper noun is
+ * the specific of a larger name and is left whole: 长江大桥 is `Chángjiāng
+ * Dàqiáo`. Two listed names side by side are two names, 长江黄河.
  */
 function longestListedFrom(
   spans: readonly { readonly at: number; readonly word: DecodedWord }[],
@@ -79,7 +85,12 @@ function longestListedFrom(
   for (let end = spans.length; end > index; end--) {
     const covered = spans.slice(index, end).map((span) => span.word);
     const text = covered.map((word) => word.text).join("");
-    if (characterCount(text) <= LONGEST_SPACED_WORD) {
+    const after = spans[end]?.word;
+    const isInName =
+      SPACED_NAMES.has(text) &&
+      after?.isProperNoun === true &&
+      !SPACED_NAMES.has(after.text);
+    if (characterCount(text) <= LONGEST_SPACED_WORD && !isInName) {
       const parts = SPACED_WORD_FORMS.get(text);
       const written = parts === undefined ? undefined : respace(covered, parts);
       if (written !== undefined) {

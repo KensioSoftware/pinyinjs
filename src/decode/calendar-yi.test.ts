@@ -91,12 +91,12 @@ describe("一 that names rather than counts", () => {
     // When each is converted
     // Then 一 is yī in each
     assertArrayEquals(converted(texts), [
-      "dìyī",
-      "dìyīcì",
+      "dì-yī",
+      "dì-yī cì",
       "yī lóu",
       "tā zhù zài yī lóu",
       "yīniánjí",
-      "sān niánjí yībān",
+      "sān niánjí yī bān",
       "yī hào xiàn",
     ]);
   });

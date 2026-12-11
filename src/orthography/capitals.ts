@@ -63,6 +63,33 @@ function isEnding(
 const ELLIPSIS = /(?:…|\.\.\.)\s*$/u;
 
 /**
+ * Quotation marks a sentence's closing mark may follow: 他说“我走了”。
+ */
+const CLOSING_QUOTES = /^[”’」』]*/u;
+
+/**
+ * An ellipsis at the start of some text, which is a pause unless it ends it.
+ */
+const LEADING_ELLIPSIS = /^(?:…|\.\.\.)/u;
+
+/**
+ * Whether the text after a Han run starts by ending a sentence.
+ *
+ * The 。 of 我了解了。 does, and so does the 。 of “我了解了。” inside its
+ * quotation mark and the one after it in “我了解了”。 A comma does not, and an
+ * ellipsis does only where it ends the text, as {@link isSentence} reads it:
+ * `isLast` says whether anything comes after this text.
+ */
+export function startsBySentenceEnding(text: string, isLast: boolean): boolean {
+  const rest = text.replace(CLOSING_QUOTES, "");
+  if (LEADING_ELLIPSIS.test(rest)) {
+    return isLast && ELLIPSIS.test(rest);
+  }
+  const characters = toCharacters(rest);
+  return isEnding(characters[0] ?? "", characters, 0);
+}
+
+/**
  * Whether text is punctuated as a sentence rather than quoted as a word.
  */
 export function isSentence(text: string): boolean {

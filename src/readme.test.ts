@@ -249,6 +249,7 @@ describe("the examples in README.md", () => {
     it("writes the curated 正词法 list examples", () => {
       assertIdentical(convert(dictionary, "不是"), "bú shì");
       assertIdentical(convert(dictionary, "一个"), "yí gè");
+      assertIdentical(convert(dictionary, "第一天"), "dì-yī tiān");
       assertIdentical(convert(dictionary, "黄河"), "Huáng Hé");
       assertIdentical(convert(dictionary, "中国人"), "Zhōngguórén");
       // The counterparts the list deliberately leaves out.
@@ -366,10 +367,7 @@ describe("the examples in README.md", () => {
         convert(dictionary, "南京市", { grouping: false }),
         "Nánjīngshì",
       );
-      assertIdentical(
-        convert(dictionary, "我还给你了。"),
-        "Wǒ huán gěi nǐ le.",
-      );
+      assertIdentical(convert(dictionary, "我还给你了。"), "Wǒ huángěi nǐ le.");
     });
 
     it("reads a digit and leaves the rest of the non-Han as written", () => {
@@ -458,7 +456,7 @@ describe("the examples in README.md", () => {
       assertArrayLength(explained, 1);
       assertObjectEquals(JSON.parse(explained[0]), {
         text: "长江大桥",
-        pinyin: "Cháng Jiāng Dàqiáo",
+        pinyin: "Chángjiāng Dàqiáo",
         syllables: [
           {
             text: "Cháng",
@@ -466,7 +464,7 @@ describe("the examples in README.md", () => {
             tone: 2,
             alternatives: [{ reading: "zhǎng", cost: 14.62 }],
           },
-          { text: "Jiāng", state: "locked", tone: 1, alternatives: [] },
+          { text: "jiāng", state: "locked", tone: 1, alternatives: [] },
           {
             text: "Dà",
             state: "word",

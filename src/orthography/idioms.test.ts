@@ -100,9 +100,9 @@ describe("the list itself", () => {
   });
 
   it("holds the number the documentation quotes", () => {
-    // README.md and docs/orthography/ both say 117. Growing the list is fine;
+    // README.md and docs/orthography/ both say 118. Growing the list is fine;
     // growing it without saying so is what this catches.
-    assertArrayLength(HYPHENATED_IDIOMS, 117);
+    assertArrayLength(HYPHENATED_IDIOMS, 118);
   });
 
   it("takes either script as the key", () => {

@@ -146,7 +146,7 @@ describe("readings a reference dictionary gives", () => {
     );
     assertIdentical(
       convert(dictionary, "一丘之貉。貉子的皮很暖。金玟来了。"),
-      "Yìqiūzhīhé. Háozi de pí hěn nuǎn. Jīn wén láile.",
+      "Yìqiūzhīhé. Háozi de pí hěn nuǎn. Jīn wén lái le.",
     );
     assertIdentical(
       convert(dictionary, "牛蒡很好吃。他扑过来了。"),
@@ -450,7 +450,7 @@ describe("readings a 成语 dictionary gives", () => {
     // Then each reads as it did
     assertIdentical(
       convert(dictionary, "我知道他被骗了。家乡的景色很美。"),
-      "Wǒ zhīdào tā bèi piànle. Jiāxiāng de jǐngsè hěn měi.",
+      "Wǒ zhīdào tā bèi piàn le. Jiāxiāng de jǐngsè hěn měi.",
     );
     assertIdentical(
       convert(dictionary, "他骑马。他杀了人。他们在争论。"),
