@@ -67,6 +67,7 @@ describe("sentence-final 了", () => {
     assertIdentical(convert(standard, "我累了，你呢？"), "Wǒ lèile, nǐ ne?");
     assertIdentical(convert(standard, "他看了"), "tā kànle");
     assertIdentical(convert(standard, "我累了……你呢"), "wǒ lèile……nǐ ne");
+    assertIdentical(convert(standard, "我累了……，你呢"), "wǒ lèile……, nǐ ne");
   });
 });
 
