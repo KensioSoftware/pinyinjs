@@ -6,11 +6,12 @@ export const HAN = /\p{Script=Han}/u;
 
 /**
  * Punctuation that belongs to Chinese text: the CJK symbols block, the
- * fullwidth forms, the vertical forms, curly quotes, the ellipsis, the dash and
- * the middle dot. The ideographic space is left out, because a space ends a
- * stretch whichever width it is.
+ * fullwidth punctuation and digits, the vertical forms, curly quotes, the
+ * ellipsis, the dash and the middle dot. The ideographic space is left out,
+ * because a space ends a stretch whichever width it is. So are the fullwidth
+ * Latin letters, which end a stretch as ASCII letters do.
  */
-export const CHINESE_MARK = /[、-〿︰-﹏！-｠‘-‟…—·・]/u;
+export const CHINESE_MARK = /[、-〿︰-﹏！-＠［-｀｛-｠‘-‟…—·・]/u;
 
 /**
  * ASCII a stretch can carry inside it: digits, and the decimal point and

@@ -76,34 +76,39 @@ export function convertInline(
   text: string,
   options: InlineOptions = {},
 ): string {
-  const segments = splitStretches(text);
   const written: string[] = [];
-  for (const [at, segment] of segments.entries()) {
+  let end = 0;
+  for (const segment of splitStretches(text)) {
     if (!segment.isChinese) {
       written.push(segment.text);
+      end += segment.text.length;
       continue;
     }
-    const after = segments.slice(at + 1).map((next) => next.text);
-    const sentences = sentencesOf(segment.text);
-    for (const [index, sentence] of sentences.entries()) {
-      const following = [...sentences.slice(index + 1), ...after].join("");
+    for (const sentence of sentencesOf(segment.text)) {
+      end += sentence.length;
       const reading = readingOf(dictionary, readablePart(sentence), options);
-      written.push(sentence + bracketed(reading, following));
+      written.push(sentence + bracketed(reading, text, end));
     }
   }
   return written.join("");
 }
 
 /**
- * The reading as it is written after its stretch.
+ * The reading as it is written after its stretch, which ends at `end` in the
+ * text.
  *
  * Empty where the text already carries it, and followed by a space where the
  * next thing is a word rather than punctuation or a gap.
  */
-function bracketed(reading: string, following: string): string {
+function bracketed(reading: string, text: string, end: number): string {
   const written = `(${reading})`;
-  if (reading === "" || following.trimStart().startsWith(written)) {
+  let next = end;
+  while (next < text.length && /\s/u.test(text.charAt(next))) {
+    next++;
+  }
+  if (reading === "" || text.startsWith(written, next)) {
     return "";
   }
+  const following = text.slice(end, end + 2);
   return SPACED_AFTER.test(following) ? ` ${written} ` : ` ${written}`;
 }

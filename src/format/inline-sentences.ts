@@ -9,31 +9,45 @@ import { CLOSERS, HAN, PAIRS, SENTENCE_END } from "./inline-marks.js";
  * Cut a stretch after each sentence it holds, keeping closing marks with the
  * sentence they close.
  *
- * `我要去北京。你呢？` is two sentences and gets two readings. A cut is only
- * made where Han follows it, so `你好！！` stays whole.
+ * `我要去北京。你呢？` is two sentences and gets two readings. A piece with no
+ * Han in it is nothing to read on its own, so `你好！！` stays whole and the
+ * `1。` of `银行。1。北京` stays with `银行。`.
  */
 export function sentencesOf(stretch: string): readonly string[] {
   const sentences: string[] = [];
+  let held = "";
+  for (const piece of piecesOf(stretch)) {
+    const last = sentences.at(-1);
+    if (HAN.test(piece)) {
+      sentences.push(held + piece);
+      held = "";
+    } else if (last === undefined) {
+      held += piece;
+    } else {
+      sentences[sentences.length - 1] = last + piece;
+    }
+  }
+  return sentences;
+}
+
+/**
+ * Cut a stretch after each sentence-ending mark and the closing marks after it.
+ */
+function piecesOf(stretch: string): readonly string[] {
+  const pieces: string[] = [];
   let current = "";
   let isEnded = false;
   for (const character of toCharacters(stretch)) {
     if (isEnded && !SENTENCE_END.test(character) && !CLOSERS.has(character)) {
-      sentences.push(current);
+      pieces.push(current);
       current = "";
       isEnded = false;
     }
     current += character;
     isEnded ||= SENTENCE_END.test(character);
   }
-  // What follows the last cut may hold no Han, as in 你好。123, and is then
-  // nothing to read on its own.
-  const last = sentences.at(-1);
-  if (last !== undefined && !HAN.test(current)) {
-    sentences[sentences.length - 1] = last + current;
-  } else {
-    sentences.push(current);
-  }
-  return sentences;
+  pieces.push(current);
+  return pieces;
 }
 
 /**

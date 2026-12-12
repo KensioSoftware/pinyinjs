@@ -55,6 +55,17 @@ describe("writing readings inline", () => {
     assertIdentical(inline("银行好。1"), "银行好。1 (Yínháng hǎo. Yī)");
   });
 
+  it("keeps a number between sentences with the sentence before it", () => {
+    assertIdentical(
+      inline("银行。1。北京"),
+      "银行。1。 (Yínháng. Yī.) 北京 (Běijīng)",
+    );
+  });
+
+  it("reads a number at the start of a stretch with the sentence after it", () => {
+    assertIdentical(inline("1。银行"), "1。银行 (Yì. Yínháng)");
+  });
+
   it("leaves a full stop after the hanzi in the English", () => {
     assertIdentical(inline("It is 北京."), "It is 北京 (Běijīng).");
   });
@@ -77,6 +88,17 @@ describe("writing readings inline", () => {
     assertIdentical(inline("“银行 is bank”"), "“银行 (yínháng) is bank”");
   });
 
+  it("leaves a closing quote outside once its opener is closed", () => {
+    assertIdentical(
+      inline("“银行”北京” is"),
+      "“银行”北京 (“yínháng”Běijīng)” is",
+    );
+  });
+
+  it("starts a stretch after a mark that cannot start one", () => {
+    assertIdentical(inline("、北京"), "、北京 (Běijīng)");
+  });
+
   it("leaves an apostrophe after the hanzi in the English", () => {
     assertIdentical(inline("北京’s size"), "北京 (Běijīng)’s size");
   });
@@ -87,6 +109,10 @@ describe("writing readings inline", () => {
 
   it("ends a stretch at Latin letters, which a conversion would run together", () => {
     assertIdentical(inline("银行ATM北京"), "银行 (yínháng) ATM北京 (Běijīng)");
+  });
+
+  it("ends a stretch at fullwidth Latin letters too", () => {
+    assertIdentical(inline("银Ａ北京"), "银 (yín) Ａ北京 (Běijīng)");
   });
 
   it("keeps a Markdown mark against the bracket rather than spacing it off", () => {
