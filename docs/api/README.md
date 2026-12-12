@@ -21,6 +21,7 @@ The package has two JavaScript entry points:
 | `convertPieces(dictionary, text, options?)`          | the same, per syllable, with confidence           |
 | `convertToHtml(dictionary, text, options?)`          | the same, as HTML                                 |
 | `convertToAnnotatedHtml(dictionary, text, options?)` | hanzi and pinyin together, as ruby HTML           |
+| `convertInline(dictionary, text, options?)`          | pinyin in brackets after the Chinese in a text    |
 | `segment(dictionary, text)`                          | split text into words                             |
 | `match(dictionary, haystack, query)`                 | where a pinyin query matches a text               |
 | `candidates(index, query, options?)`                 | pinyin → the hanzi it could be                    |
@@ -51,6 +52,8 @@ See [converting](../converting/), [options](../options/) and
 | `convertPieces`                                         | the same, one piece at a time, with confidence |
 | `convertGreedily`                                       | the longest-match baseline                     |
 | `joinPieces`                                            | pieces → the string `convert` would return     |
+| `convertInline`                                         | pinyin in brackets after the Chinese in a text |
+| `InlineOptions`                                         | type                                           |
 | `isUncertain`                                           | was this syllable a guess?                     |
 | `scoreReadings`                                         | price every reading a stretch offers           |
 | `ConvertOptions`, `ConvertedPiece`                      | types                                          |

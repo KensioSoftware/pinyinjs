@@ -116,6 +116,8 @@ export {
   type WriteWord,
 } from "./format/transcription.js";
 export type { HtmlOptions } from "./format/html.js";
+export { convertInline } from "./format/inline.js";
+export type { InlineOptions } from "./format/inline.js";
 
 export { slug } from "./format/slug.js";
 export type {

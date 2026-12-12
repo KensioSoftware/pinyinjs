@@ -15,6 +15,7 @@ Wǒ yào qù Běijīng.
 | `convert`    | hanzi to pinyin                                     |
 | `html`       | the same, as HTML                                   |
 | `annotate`   | hanzi with its reading above, as ruby HTML          |
+| `inline`     | text with pinyin in brackets after the Chinese      |
 | `segment`    | split text into words                               |
 | `match`      | filter text by a pinyin query, best first           |
 | `check`      | mark typed pinyin against the text                  |
@@ -219,6 +220,21 @@ $ pinyinjs annotate --system bopomofo 银
 
 See [HTML output](../html/).
 
+### inline
+
+```console
+$ printf ' - 零 zero\n - 一 one\n' | pinyinjs inline
+ - 零 (líng) zero
+ - 一 (yī) one
+
+$ pinyinjs inline --system wade-giles "北京 is Peking"
+北京 (Pei³-ching¹) is Peking
+```
+
+`inline` writes each line of its input back with the reading in brackets after
+each stretch of Chinese. The rest of the line is unchanged. See
+[readings in mixed text](../converting/#readings-in-mixed-text).
+
 ### script
 
 ```console
@@ -266,8 +282,8 @@ Prints the loaded dictionary’s source and size. Use it to check which dictiona
 
 ## Options
 
-These conversion flags apply to `convert`, `html`, `annotate`, `explain` and
-`check`:
+These conversion flags apply to `convert`, `html`, `annotate`, `inline`,
+`explain` and `check`:
 
 | Flag                    | Library option                |
 | ----------------------- | ----------------------------- |
@@ -287,6 +303,7 @@ Additional flags depend on the command:
   [greedy baseline](../converting/#the-greedy-baseline).
 - `html` and `annotate` accept `--no-tone-classes`, `--no-uncertain`,
   `--no-lang` and `--system`.
+- `inline` accepts `--system`.
 - `check` accepts `--require-tones` and `--require-spacing`.
 - `sandhi` accepts `--third-tone` and `--no-sandhi`.
 - `number` accepts `--digits`, `--yao`, `--no-liang`, `--percent`,
