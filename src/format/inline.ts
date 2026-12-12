@@ -9,6 +9,8 @@ import { convert, convertPieces } from "../decode/convert.js";
 import type { ConvertOptions } from "../decode/convert.js";
 import type { Dictionary } from "../dictionary/dictionary.js";
 import type { TranscriptionSystem } from "../transcription/systems.js";
+import { CLOSERS } from "./inline-marks.js";
+import { withoutLoneMarks } from "./inline-pairs.js";
 import { readablePart, sentencesOf } from "./inline-sentences.js";
 import { splitStretches } from "./inline-stretches.js";
 import { toTranscription } from "./transcription.js";
@@ -66,7 +68,8 @@ function readingOf(
  * A stretch is Han characters with the Chinese punctuation and the digits
  * between them. A stretch holding more than one sentence gets a reading after
  * each, so a paragraph of Chinese reads sentence by sentence rather than ending
- * on one long bracket.
+ * on one long bracket. A quote mark or bracket goes into a reading only with
+ * its partner, so a quotation of two sentences reads without its quotes.
  *
  * A stretch already followed by its own reading in brackets is left alone, so
  * running a document through twice does not write every reading twice.
@@ -86,7 +89,9 @@ export function convertInline(
     }
     for (const sentence of sentencesOf(segment.text)) {
       end += sentence.length;
-      const reading = readingOf(dictionary, readablePart(sentence), options);
+      const reading = withoutLoneMarks(
+        readingOf(dictionary, readablePart(sentence), options),
+      );
       written.push(sentence + bracketed(reading, text, end));
     }
   }
@@ -97,13 +102,19 @@ export function convertInline(
  * The reading as it is written after its stretch, which ends at `end` in the
  * text.
  *
- * Empty where the text already carries it, and followed by a space where the
- * next thing is a word rather than punctuation or a gap.
+ * Empty where the text already carries it, after any space and closing marks,
+ * and followed by a space where the next thing is a word rather than
+ * punctuation or a gap. The closing quote of a quotation read sentence by
+ * sentence stands between the last sentence and its reading, and a second run
+ * finds the stretch ending before it.
  */
 function bracketed(reading: string, text: string, end: number): string {
   const written = `(${reading})`;
   let next = end;
-  while (next < text.length && /\s/u.test(text.charAt(next))) {
+  while (
+    next < text.length &&
+    (/\s/u.test(text.charAt(next)) || CLOSERS.has(text.charAt(next)))
+  ) {
     next++;
   }
   if (reading === "" || text.startsWith(written, next)) {

@@ -317,6 +317,16 @@ describe("the examples in docs/", () => {
         );
       });
 
+      it("reads a quotation of two sentences without its quotes, as the page shows", () => {
+        const text = "She said “我明天不去了。你呢？” and left.";
+        const once = convertInline(dictionary, text);
+        assertIdentical(
+          once,
+          "She said “我明天不去了。 (Wǒ míngtiān bú qù le.) 你呢？” (Nǐ ne?) and left.",
+        );
+        assertIdentical(convertInline(dictionary, once), once);
+      });
+
       it("gives the same result when run twice, as the page says", () => {
         const once = convertInline(dictionary, "我要去北京。你呢？ 零 zero");
         assertIdentical(convertInline(dictionary, once), once);
