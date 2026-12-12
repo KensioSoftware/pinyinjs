@@ -903,3 +903,26 @@ describe("the command list", () => {
     }
   });
 });
+
+describe("the inline command", () => {
+  it("writes each line back with the reading after its hanzi", async () => {
+    assertArrayEquals(await cli("inline", " - 银行 bank", " - 北京 Beijing"), [
+      " - 银行 (yínháng) bank",
+      " - 北京 (Běijīng) Beijing",
+    ]);
+  });
+
+  it("writes the reading in the system it was asked for", async () => {
+    assertArrayEquals(
+      await cli("inline", "--system", "bopomofo", "银 silver"),
+      ["银 (ㄧㄣˊ) silver"],
+    );
+  });
+
+  it("reports the text and what it became", async () => {
+    assertObjectEquals(await json("inline", "银 silver"), {
+      text: "银 silver",
+      inline: "银 (yín) silver",
+    });
+  });
+});

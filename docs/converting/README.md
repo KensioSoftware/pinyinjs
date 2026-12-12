@@ -126,6 +126,45 @@ When a number is spoken, adjacent Latin text is spaced accordingly. This gives `
 
 By default, `。，、；：？！` become their Latin equivalents. See [punctuation](../orthography/#punctuation) for the settings.
 
+## Readings in mixed text
+
+`convertInline` keeps the text as written and adds the reading in brackets after each stretch of Chinese. Use it for vocabulary lists, notes and English prose that quotes Chinese.
+
+```ts
+import { convertInline } from "@kensio/pinyinjs";
+
+convertInline(dictionary, "- 零 zero\n- 一 one");
+// "- 零 (líng) zero\n- 一 (yī) one"
+
+convertInline(dictionary, '零 "zero" is used for scores.');
+// '零 (líng) "zero" is used for scores.'
+```
+
+Everything outside the Chinese is left unchanged, including line breaks, list markers and Markdown.
+
+A stretch is a run of Han characters, together with any Chinese punctuation and digits between them. Whitespace and Latin letters end a stretch. A stretch that holds more than one sentence gets a reading after each sentence:
+
+```ts
+convertInline(dictionary, "我要去北京。你呢？");
+// "我要去北京。 (Wǒ yào qù Běijīng.) 你呢？ (Nǐ ne?)"
+```
+
+A stretch wrapped in one pair of quotes or brackets is read without them, so `the word “零” means zero` becomes `the word “零” (líng) means zero`. Digits written against the hanzi are read with them, so `1988年` becomes `1988年 (yī jiǔ bā bā nián)`.
+
+A stretch that is already followed by its own reading in brackets is left alone. Running a document through `convertInline` twice gives the same result as running it once.
+
+`convertInline` accepts every [conversion option](../options/), plus `transcription` for a reading in [another system](../romanization/):
+
+```ts
+convertInline(dictionary, "银行 bank", { notation: "numbers" });
+// "银行 (yin2hang2) bank"
+
+convertInline(dictionary, "北京 is Peking", { transcription: WADE_GILES });
+// "北京 (Pei³-ching¹) is Peking"
+```
+
+Each stretch is converted on its own. The decoder sees no context from the text around it.
+
 ## Spacing, capitals and apostrophes
 
 `convert` applies word spacing, capitalisation and apostrophes after selecting readings. Apostrophes mark potentially ambiguous syllable boundaries.

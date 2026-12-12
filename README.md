@@ -71,6 +71,7 @@ běijīng     běijīng   ㄅㄟˇ ㄐㄧㄥ     pei³-ching¹ běijīng   beeij
 | `convert`    | hanzi to pinyin                                     |
 | `html`       | the same, as HTML                                   |
 | `annotate`   | hanzi with its reading above, as ruby HTML          |
+| `inline`     | text with pinyin in brackets after the Chinese      |
 | `segment`    | split text into words                               |
 | `match`      | filter text by a pinyin query, best first           |
 | `check`      | mark typed pinyin against the text                  |

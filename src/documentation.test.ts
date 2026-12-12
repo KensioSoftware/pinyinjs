@@ -69,6 +69,7 @@ import { candidates, homophonesOf } from "./search/candidates.js";
 import { foldReading } from "./search/candidate-query.js";
 import { readingKey, ReverseIndex } from "./search/reverse-index.js";
 import { slug } from "./format/slug.js";
+import { convertInline } from "./format/inline.js";
 import { convertToWadeGiles } from "./format/transcription.js";
 import { readBopomofo, writeBopomofo } from "./transcription/bopomofo.js";
 import {
@@ -286,6 +287,55 @@ describe("the examples in docs/", () => {
   });
 
   describe("converting", () => {
+    describe("readings in mixed text", () => {
+      it("adds a reading after each item of a list, as the page shows", () => {
+        assertIdentical(
+          convertInline(dictionary, "- 零 zero\n- 一 one"),
+          "- 零 (líng) zero\n- 一 (yī) one",
+        );
+        assertIdentical(
+          convertInline(dictionary, '零 "zero" is used for scores.'),
+          '零 (líng) "zero" is used for scores.',
+        );
+      });
+
+      it("adds a reading after each sentence, as the page shows", () => {
+        assertIdentical(
+          convertInline(dictionary, "我要去北京。你呢？"),
+          "我要去北京。 (Wǒ yào qù Běijīng.) 你呢？ (Nǐ ne?)",
+        );
+      });
+
+      it("reads inside quotes and reads digits, as the page says", () => {
+        assertIdentical(
+          convertInline(dictionary, "the word “零” means zero"),
+          "the word “零” (líng) means zero",
+        );
+        assertIdentical(
+          convertInline(dictionary, "1988年"),
+          "1988年 (yī jiǔ bā bā nián)",
+        );
+      });
+
+      it("gives the same result when run twice, as the page says", () => {
+        const once = convertInline(dictionary, "我要去北京。你呢？ 零 zero");
+        assertIdentical(convertInline(dictionary, once), once);
+      });
+
+      it("takes the conversion options and a system, as the page shows", () => {
+        assertIdentical(
+          convertInline(dictionary, "银行 bank", { notation: "numbers" }),
+          "银行 (yin2hang2) bank",
+        );
+        assertIdentical(
+          convertInline(dictionary, "北京 is Peking", {
+            transcription: WADE_GILES,
+          }),
+          "北京 (Pei³-ching¹) is Peking",
+        );
+      });
+    });
+
     it("beats the greedy baseline on the spacing of 研究生命起源", () => {
       assertIdentical(
         convert(dictionary, "研究生命起源"),
@@ -3361,6 +3411,20 @@ describe("the examples in docs/", () => {
       assertIdentical(result.status, 0, result.errors.join("\n"));
       return result.output;
     }
+
+    it("adds readings to each line piped to inline, as the page shows", async () => {
+      const piped: CliEnvironment = {
+        ...environment,
+        readInput: () => Promise.resolve(" - 零 zero\n - 一 one\n"),
+      };
+      const result = await runCli(["inline"], piped);
+      assertIdentical(result.status, 0, result.errors.join("\n"));
+      assertArrayEquals(result.output, [" - 零 (líng) zero", " - 一 (yī) one"]);
+      assertArrayEquals(
+        await cli("inline", "--system", "wade-giles", "北京 is Peking"),
+        ["北京 (Pei³-ching¹) is Peking"],
+      );
+    });
 
     it("explains 长江大桥 as the page shows", async () => {
       assertArrayEquals(await cli("explain", "长江大桥"), [
