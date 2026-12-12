@@ -1,0 +1,113 @@
+import { sampleDictionary } from "#test/fixtures/decoder-dictionary.js";
+import { assertIdentical } from "@kensio/smartass";
+import { describe, it } from "vitest";
+
+import { BOPOMOFO } from "../transcription/systems.js";
+import { convertInline, type InlineOptions } from "./inline.js";
+
+const dictionary = sampleDictionary();
+
+/**
+ * Add readings to a text with the shared test dictionary.
+ */
+function inline(text: string, options?: InlineOptions): string {
+  return convertInline(dictionary, text, options);
+}
+
+describe("writing readings inline", () => {
+  it("writes the reading in brackets after the hanzi", () => {
+    assertIdentical(inline("银行 bank"), "银行 (yínháng) bank");
+  });
+
+  it("leaves list formatting and line breaks as they were", () => {
+    assertIdentical(
+      inline(" - 一 one\n - 大 big\n"),
+      " - 一 (yī) one\n - 大 (dà) big\n",
+    );
+  });
+
+  it("leaves text with no Chinese in it untouched", () => {
+    assertIdentical(inline('"zero", 2024 & <b>'), '"zero", 2024 & <b>');
+  });
+
+  it("writes a reading after each stretch of hanzi", () => {
+    assertIdentical(
+      inline('银行 "bank" and 北京 "Beijing"'),
+      '银行 (yínháng) "bank" and 北京 (Běijīng) "Beijing"',
+    );
+  });
+
+  it("keeps Chinese punctuation inside the stretch it divides", () => {
+    assertIdentical(
+      inline("银行，北京 are words"),
+      "银行，北京 (yínháng, Běijīng) are words",
+    );
+  });
+
+  it("writes a reading after each sentence of a longer stretch", () => {
+    assertIdentical(
+      inline("北京大。银行好！"),
+      "北京大。 (Běijīng dà.) 银行好！ (Yínháng hǎo!)",
+    );
+  });
+
+  it("keeps a number after the last sentence with that sentence", () => {
+    assertIdentical(inline("银行好。1"), "银行好。1 (Yínháng hǎo. Yī)");
+  });
+
+  it("leaves a full stop after the hanzi in the English", () => {
+    assertIdentical(inline("It is 北京."), "It is 北京 (Běijīng).");
+  });
+
+  it("keeps a closing quote with the sentence it closes", () => {
+    assertIdentical(
+      inline("“银行。”北京大。"),
+      "“银行。” (Yínháng.) 北京大。 (Běijīng dà.)",
+    );
+  });
+
+  it("reads inside the quotes that wrap a stretch", () => {
+    assertIdentical(
+      inline("the word “银行” means bank"),
+      "the word “银行” (yínháng) means bank",
+    );
+  });
+
+  it("leaves a quote outside a stretch it does not close", () => {
+    assertIdentical(inline("“银行 is bank”"), "“银行 (yínháng) is bank”");
+  });
+
+  it("leaves an apostrophe after the hanzi in the English", () => {
+    assertIdentical(inline("北京’s size"), "北京 (Běijīng)’s size");
+  });
+
+  it("reads digits written against the hanzi", () => {
+    assertIdentical(inline("buy 1个 now"), "buy 1个 (yí gè) now");
+  });
+
+  it("ends a stretch at Latin letters, which a conversion would run together", () => {
+    assertIdentical(inline("银行ATM北京"), "银行 (yínháng) ATM北京 (Běijīng)");
+  });
+
+  it("keeps a Markdown mark against the bracket rather than spacing it off", () => {
+    assertIdentical(inline("**银行** is bank"), "**银行 (yínháng)** is bank");
+  });
+
+  it("does not write a reading twice over text that already has it", () => {
+    assertIdentical(inline("银行 (yínháng) bank"), "银行 (yínháng) bank");
+  });
+
+  it("writes the reading in the system it was asked for", () => {
+    assertIdentical(
+      inline("银 is silver", { transcription: BOPOMOFO }),
+      "银 (ㄧㄣˊ) is silver",
+    );
+  });
+
+  it("passes the conversion options on to the reading", () => {
+    assertIdentical(
+      inline("银行 bank", { notation: "numbers" }),
+      "银行 (yin2hang2) bank",
+    );
+  });
+});

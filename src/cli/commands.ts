@@ -16,6 +16,7 @@ import { CHECK } from "./check-command.js";
 import { MATCH } from "./match-command.js";
 import { CONVERT } from "./convert-command.js";
 import { ANNOTATE, HTML } from "./html-commands.js";
+import { INLINE } from "./inline-command.js";
 import { SEGMENT } from "./segment-command.js";
 import { INFO } from "./info-command.js";
 import { NUMBER } from "./number-command.js";
@@ -35,6 +36,7 @@ export const COMMANDS: readonly Command[] = [
   CONVERT,
   HTML,
   ANNOTATE,
+  INLINE,
   SEGMENT,
   MATCH,
   CHECK,
