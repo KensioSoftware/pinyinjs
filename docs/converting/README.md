@@ -149,7 +149,14 @@ convertInline(dictionary, "我要去北京。你呢？");
 // "我要去北京。 (Wǒ yào qù Běijīng.) 你呢？ (Nǐ ne?)"
 ```
 
-A stretch wrapped in one pair of quotes or brackets is read without them, so `the word “零” means zero` becomes `the word “零” (líng) means zero`. Digits written against the hanzi are read with them, so `1988年` becomes `1988年 (yī jiǔ bā bā nián)`.
+A stretch wrapped in one pair of quotes or brackets is read without them, so `the word “零” means zero` becomes `the word “零” (líng) means zero`. A quote mark or bracket goes into a reading only with its partner. A quotation of two sentences gets a reading after each, and neither reading holds a quote:
+
+```ts
+convertInline(dictionary, "She said “我明天不去了。你呢？” and left.");
+// "She said “我明天不去了。 (Wǒ míngtiān bú qù le.) 你呢？” (Nǐ ne?) and left."
+```
+
+Digits written against the hanzi are read with them, so `1988年` becomes `1988年 (yī jiǔ bā bā nián)`.
 
 A stretch that is already followed by its own reading in brackets is left alone. Running a document through `convertInline` twice gives the same result as running it once.
 

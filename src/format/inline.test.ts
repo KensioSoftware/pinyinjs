@@ -84,6 +84,46 @@ describe("writing readings inline", () => {
     );
   });
 
+  it("reads each sentence of a quotation without its quotes", () => {
+    assertIdentical(
+      inline("she said “北京大。银行好！” and left"),
+      "she said “北京大。 (Běijīng dà.) 银行好！” (Yínháng hǎo!) and left",
+    );
+  });
+
+  it.each([
+    ["「", "」"],
+    ["『", "』"],
+    ["‘", "’"],
+    ["（", "）"],
+  ])("reads the sentences inside %s%s without the marks", (open, close) => {
+    assertIdentical(
+      inline(`${open}北京大。银行好！${close}`),
+      `${open}北京大。 (Běijīng dà.) 银行好！${close} (Yínháng hǎo!)`,
+    );
+  });
+
+  it("leaves the quotes out of the readings of a quotation inside a stretch", () => {
+    assertIdentical(
+      inline("北京：“银行大。银行好！”一。"),
+      "北京：“银行大。 (Běijīng: Yínháng dà.) 银行好！” (Yínháng hǎo!) 一。 (Yī.)",
+    );
+  });
+
+  it("leaves a quote with no partner in the stretch out of the reading", () => {
+    assertIdentical(inline("北京“银行"), "北京“银行 (Běijīng yínháng)");
+  });
+
+  it("does not write the readings of a quotation twice", () => {
+    for (const text of [
+      "she said “北京大。银行好！” and left",
+      "北京：“银行大。银行好！”一。",
+    ]) {
+      const once = inline(text);
+      assertIdentical(inline(once), once);
+    }
+  });
+
   it("leaves a quote outside a stretch it does not close", () => {
     assertIdentical(inline("“银行 is bank”"), "“银行 (yínháng) is bank”");
   });
