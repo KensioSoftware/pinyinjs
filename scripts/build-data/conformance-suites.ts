@@ -125,6 +125,9 @@ const MIXED_TEXTS: readonly string[] = [
   "你好嗎？",
   "這是臺灣的學校",
   "頭髮很長",
+  "熊妈回家",
+  "don’t 我们",
+  "“词”word",
 ];
 
 /**
