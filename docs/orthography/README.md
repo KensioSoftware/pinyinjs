@@ -453,7 +453,7 @@ A one-character word keeps its capital where the words around it mark a name:
 
 - 本, 朝 or 代 after a dynasty (宋本, a Song edition)
 
-A kinship term such as 妈妈 leaves 熊 alone. Children's stories call a mother bear 熊妈妈.
+A kinship term such as 妈妈 or 妈 leaves 熊 alone. Children's stories call a mother bear 熊妈妈 or 熊妈.
 
 A surname, one or two characters the dictionary does not know as words, and a title make a personal name. The given name takes a capital as well, and two characters of it are joined:
 

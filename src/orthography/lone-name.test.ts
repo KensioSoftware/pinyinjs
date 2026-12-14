@@ -139,15 +139,18 @@ describe("a surname the words around it mark as a name", () => {
   });
 
   it("leaves a counted character and a story's animal parent alone", () => {
-    // Given 张 counting photos, and 熊妈妈 a mother bear
-    const texts = ["我有两张老师的照片。", "我看见熊妈妈。"];
+    // Given 张 counting photos, and 熊妈妈 and 熊妈 a mother bear
+    const texts = ["我有两张老师的照片。", "我看见熊妈妈。", "熊妈回家"];
 
     // When each is converted
-    // Then neither takes a surname's capital
+    // Then none takes a surname's capital
     assertArrayEquals(convertAll(texts), [
       "Wǒ yǒu liǎng zhāng lǎoshī de zhàopiān.",
       "Wǒ kànjiàn xióng māma.",
+      "xióng mā huíjiā",
     ]);
+    // And 熊 is still a surname before a given name and a title
+    assertIdentical(convert(full, "熊妈老师"), "Xióng Mā lǎoshī");
   });
 
   it("writes a listed personal name as a surname and a given name", () => {
