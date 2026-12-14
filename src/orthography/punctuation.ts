@@ -111,6 +111,33 @@ const OPENING_QUOTES = new Set(["“", "‘", "「", "『", "《", "〈"]);
 const CLOSING_QUOTES = new Set(["”", "’", "」", "』", "》", "〉"]);
 
 /**
+ * Whether the closing mark at a position ends a quotation.
+ *
+ * `’` is also the English apostrophe, and `don’t` and `l’homme` have letters
+ * either side of it just as `‘cí’word` does. It closes a quotation only when a
+ * `‘` before it is still open. The other closing marks always do, even when
+ * the opening mark is in text not passed here.
+ */
+function closesQuotation(
+  closer: string,
+  characters: readonly string[],
+  at: number,
+): boolean {
+  if (closer !== "’") {
+    return CLOSING_QUOTES.has(closer);
+  }
+  for (let before = at - 1; before >= 0; before--) {
+    if (characters[before] === "‘") {
+      return true;
+    }
+    if (characters[before] === "’") {
+      return false;
+    }
+  }
+  return false;
+}
+
+/**
  * Whether a character is part of a word: a letter or a digit.
  */
 function isWordCharacter(character: string | undefined): boolean {
@@ -142,7 +169,7 @@ const latinCharacters: RewriteCharacters = (characters) =>
     }
     if (CLOSING.has(character)) {
       const isBeforeWord =
-        CLOSING_QUOTES.has(character) && isWordCharacter(next);
+        isWordCharacter(next) && closesQuotation(character, characters, at);
       return isBeforeWord ||
         (closesSpacedMark(characters, at) && isSpacedBefore(next))
         ? `${character} `

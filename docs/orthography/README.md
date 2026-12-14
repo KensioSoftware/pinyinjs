@@ -508,6 +508,8 @@ Brackets and quotation marks are left alone under either setting. A mark inside 
 convert(dictionary, "“我会回来，”汤姆说。"); // "“Wǒ huì huílai,” Tāngmǔ shuō."
 ```
 
+A closing quotation mark is spaced from a word after it. `’` is also the English apostrophe, and it counts as a closing mark only after an open `‘`. `don’t` and `l’homme` keep their apostrophes inside the word.
+
 Speech that a colon introduces starts with a capital, as a sentence does. A word quoted inside a sentence keeps its small letter:
 
 ```ts
