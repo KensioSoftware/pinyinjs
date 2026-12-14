@@ -126,7 +126,7 @@ convert(dictionary, "一个月"); // "yí gè yuè", a count
 convert(dictionary, "一日三餐"); // "yírìsāncān", also a count
 ```
 
-A counted 月, 号 or 楼 takes a measure word (一个月, 一栋楼), so a bare one after 一 is read as a name. 大一号 and 小一号 are sizes and still count. 一日 is a date only after 月, because on its own it is usually a span of time (一日三餐, 有朝一日). A 一 beside another digit (二零零一, 一九八六) is read digit by digit unless a place word follows (一二百). 班 is a class after 级 and a count anywhere else (下一班车). After 第, a 一 that a place word follows still counts, so 第120节 is `dì yìbǎi'èrshí jié`.
+A counted 月, 号 or 楼 takes a measure word (一个月, 一栋楼), so a bare one after 一 is read as a name. 大一号 and 小一号 are sizes and still count. 一日 is a date only after 月, because on its own it is usually a span of time (一日三餐, 有朝一日). A 一 beside another digit (二零零一, 一九八六) is read digit by digit unless a place word follows (一二百). 班 is a class after 级 and a count anywhere else (下一班车). After 第, a 一 that a place word follows still counts, so 第120节 is `dì yìbǎi èrshí jié`.
 
 These rules read the 汉字 only, since `yuè` is 越 and 乐 as often as 月. A digit takes the 汉字 either side of it from the text around the number.
 

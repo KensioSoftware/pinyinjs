@@ -18,7 +18,11 @@ describe("the 正词法 word list", () => {
     // A typo here would silently drop characters from a conversion, since the
     // parts are what gets written.
     for (const spaced of SPACED_WORDS) {
-      assertIdentical(spaced.parts.join(""), spaced.word);
+      // A part that opens with a hyphen is joined to the one before by it.
+      assertIdentical(
+        spaced.parts.map((part) => part.replace(/^-/u, "")).join(""),
+        spaced.word,
+      );
     }
   });
 

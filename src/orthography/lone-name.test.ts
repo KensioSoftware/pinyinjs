@@ -131,7 +131,7 @@ describe("a surname the words around it mark as a name", () => {
       "Wáng māma màile mó",
       "Wáng xiǎo èr zuòmǎimài",
       "Wáng xiǎo èr kāi fàndiàn",
-      "Wáng mázi de jiǎndāo",
+      "Wáng Mázi de jiǎndāo",
       "Mǎ nǎinai jiànle Féng nǎinai",
       "Lín Chōng bàng dǎ Hóng jiàotóu",
       "Wǒ jiànle Mǎ dàye.",
@@ -282,7 +282,7 @@ describe("a surname the words around it mark as a name", () => {
       "Wǒ kàndào yì zhī xióng.",
       "Wǒ tǎoyàn jiāng.",
       "Wǒmen wǎng dōng zǒu.",
-      "Dàyàn wǎng nán fēi qù.",
+      "Dàyàn wǎng nán fēiqù.",
       "Zhè tiáo jiāng hěn cháng.",
       "Yú zài chí lǐ yóu.",
     ]);

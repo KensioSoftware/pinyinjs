@@ -214,7 +214,7 @@ describe("readings a reference dictionary gives", () => {
     assertArrayEquals(readingOf("神神道道"), ["shén", "shen", "dāo", "dāo"]);
     assertIdentical(
       convert(dictionary, "这个人神神道道的。他知道这条道。"),
-      "Zhège rén shénshen-dāodāo de. Tā zhīdào zhè tiáo dào.",
+      "Zhège rén shénshendāodāo de. Tā zhīdào zhè tiáo dào.",
     );
   });
 

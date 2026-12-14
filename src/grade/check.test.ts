@@ -38,6 +38,7 @@ const dictionary = dictionaryOf([
   entry("净", "jìng"),
   entry("你好", "nǐ hǎo", { frequency: 5000 }),
   entry("干干净净", "gān gān jìng jìng", { frequency: 300 }),
+  entry("风平浪静", "fēng píng làng jìng", { frequency: 300 }),
 ]);
 
 /**
@@ -203,16 +204,16 @@ describe("word spacing", () => {
   });
 
   it("takes a hyphenated word joined or split", () => {
-    // 干干净净 is `gāngān-jìngjìng`, one orthographic word with a boundary
+    // 风平浪静 is `fēngpíng-làngjìng`, one orthographic word with a boundary
     // written inside it, so a learner rendering that mark as a space has not
     // invented a boundary and one running it together has not lost one.
     const graded = { spacing: "required" } as const;
     for (const typed of [
-      "gāngān-jìngjìng",
-      "gāngān jìngjìng",
-      "gāngānjìngjìng",
+      "fēngpíng-làngjìng",
+      "fēngpíng làngjìng",
+      "fēngpínglàngjìng",
     ]) {
-      assertTrue(passes("干干净净", typed, graded), typed);
+      assertTrue(passes("风平浪静", typed, graded), typed);
     }
   });
 

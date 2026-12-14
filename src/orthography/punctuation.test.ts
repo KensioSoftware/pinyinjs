@@ -53,7 +53,15 @@ describe("rewriting punctuation in the Latin script", () => {
     // with a bracket, and the quotation styles do not correspond one to one.
     assertIdentical(toLatinPunctuation("《Běijīng》"), "《Běijīng》");
     assertIdentical(toLatinPunctuation("“hǎo”"), "“hǎo”");
-    assertIdentical(toLatinPunctuation("”hǎo"), "”hǎo");
+  });
+
+  it("sets a quotation or title mark off from the word outside it", () => {
+    assertIdentical(toLatinPunctuation("”hǎo"), "” hǎo");
+    assertIdentical(toLatinPunctuation("shuō“hǎo”ma"), "shuō “hǎo” ma");
+    assertIdentical(
+      toLatinPunctuation("kàn《Běijīng》le"),
+      "kàn 《Běijīng》 le",
+    );
   });
 
   it("leaves text with nothing to rewrite exactly as it was", () => {

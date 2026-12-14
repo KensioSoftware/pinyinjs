@@ -138,7 +138,7 @@ export const GOLD_CASES: readonly GoldCase[] = [
   { hanzi: "我教英语", pinyin: "wǒ jiāo Yīngyǔ", script: "Hans", tags: ["polyphone", "rule-override"] },
   { hanzi: "私塾先生教孩子们写字", pinyin: "sīshú xiānsheng jiāo háizimen xiězì", script: "Hans", tags: ["polyphone", "rule-override"] },
   { hanzi: "学校下学期会开课教游泳", pinyin: "xuéxiào xià xuéqī huì kāikè jiāo yóuyǒng", script: "Hans", tags: ["polyphone", "rule-override"] },
-  { hanzi: "她兢兢业业地教了多年书", pinyin: "tā jīngjīng-yèyè de jiāole duōnián shū", script: "Hans", tags: ["polyphone", "rule-override"] },
+  { hanzi: "她兢兢业业地教了多年书", pinyin: "tā jīngjīngyèyè de jiāole duōnián shū", script: "Hans", tags: ["polyphone", "rule-override"] },
   { hanzi: "教育", pinyin: "jiàoyù", script: "Hans", tags: ["polyphone"] },
   { hanzi: "宗教", pinyin: "zōngjiào", script: "Hans", tags: ["polyphone"] },
   // 好学 is studious said of a person and easy to learn said of a language.
@@ -234,17 +234,17 @@ export const GOLD_CASES: readonly GoldCase[] = [
   { hanzi: "桌子", pinyin: "zhuōzi", script: "Hans", tags: ["orthography", "neutral-tone"] },
   { hanzi: "现代化", pinyin: "xiàndàihuà", script: "Hans", tags: ["orthography"] },
 
-  // ── 重叠: the hyphen goes inside the word ──────────────────
-  { hanzi: "干干净净", pinyin: "gāngān-jìngjìng", script: "Hans", tags: ["orthography", "hyphen"] },
-  { hanzi: "高高兴兴", pinyin: "gāogāo-xìngxìng", script: "Hans", tags: ["orthography", "hyphen"] },
-  { hanzi: "形形色色", pinyin: "xíngxíng-sèsè", script: "Hans", tags: ["orthography", "hyphen"] },
-  { hanzi: "研究研究", pinyin: "yánjiū-yánjiū", script: "Hans", tags: ["orthography", "hyphen"] },
-  { hanzi: "休息休息", pinyin: "xiūxi-xiūxi", script: "Hans", tags: ["orthography", "hyphen", "neutral-tone"] },
+  // ── 重叠: AABB solid, ABAB two words (2012, 5.4) ──────────────────
+  { hanzi: "干干净净", pinyin: "gāngānjìngjìng", script: "Hans", tags: ["orthography", "hyphen"] },
+  { hanzi: "高高兴兴", pinyin: "gāogāoxìngxìng", script: "Hans", tags: ["orthography", "hyphen"] },
+  { hanzi: "形形色色", pinyin: "xíngxíngsèsè", script: "Hans", tags: ["orthography", "hyphen"] },
+  { hanzi: "研究研究", pinyin: "yánjiū yánjiū", script: "Hans", tags: ["orthography", "hyphen"] },
+  { hanzi: "休息休息", pinyin: "xiūxi xiūxi", script: "Hans", tags: ["orthography", "hyphen", "neutral-tone"] },
   // 成语 that can be read as two disyllables, from the curated list.
   { hanzi: "风平浪静", pinyin: "fēngpíng-làngjìng", script: "Hans", tags: ["orthography", "hyphen"] },
   { hanzi: "千军万马", pinyin: "qiānjūn-wànmǎ", script: "Hans", tags: ["orthography", "hyphen"] },
   { hanzi: "小心翼翼", pinyin: "xiǎoxīn-yìyì", script: "Hans", tags: ["orthography", "hyphen"] },
-  { hanzi: "層出不窮", pinyin: "céngchū-bùqióng", script: "Hant", tags: ["orthography", "hyphen", "traditional"] },
+  { hanzi: "千軍萬馬", pinyin: "qiānjūn-wànmǎ", script: "Hant", tags: ["orthography", "hyphen", "traditional"] },
   // Not on the list and not 2+2: the standard writes these solid.
   { hanzi: "不亦乐乎", pinyin: "búyìlèhū", script: "Hans", tags: ["orthography", "hyphen"] },
   { hanzi: "目不转睛", pinyin: "mùbùzhuǎnjīng", script: "Hans", tags: ["orthography", "hyphen"] },
@@ -258,7 +258,7 @@ export const GOLD_CASES: readonly GoldCase[] = [
   { hanzi: "我有3个苹果。", pinyin: "Wǒ yǒu sān gè píngguǒ.", script: "Hans", tags: ["numbers", "sentence"] },
   { hanzi: "1988年", pinyin: "yī jiǔ bā bā nián", script: "Hans", tags: ["numbers"] },
   { hanzi: "25个", pinyin: "èrshíwǔ gè", script: "Hans", tags: ["numbers", "orthography"] },
-  { hanzi: "95%的人", pinyin: "bǎifēnzhījiǔshíwǔ de rén", script: "Hans", tags: ["numbers"] },
+  { hanzi: "95%的人", pinyin: "bǎi fēn zhī jiǔshíwǔ de rén", script: "Hans", tags: ["numbers"] },
   { hanzi: "3D打印", pinyin: "sān D dǎyìn", script: "Hans", tags: ["numbers"] },
   // The 量词 after the digits belongs to them, not to the noun behind it: 个人
   // is a common noun and 2个人 is two people. The 汉字 the digits stand for are

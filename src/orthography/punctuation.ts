@@ -99,13 +99,38 @@ function closesSpacedMark(characters: readonly string[], at: number): boolean {
 }
 
 /**
+ * The quotation and title marks, which are written apart from the words
+ * outside them.
+ *
+ * GB/T 16159-2012 6.1.11 writes “轰隆”一声 as `“hōnglōng” yī shēng`. The
+ * full-width glyphs carry their own space and the pinyin beside them does
+ * not. Brackets are left as they were: a full-width bracket still shows its
+ * space.
+ */
+const OPENING_QUOTES = new Set(["“", "‘", "「", "『", "《", "〈"]);
+const CLOSING_QUOTES = new Set(["”", "’", "」", "』", "》", "〉"]);
+
+/**
+ * Whether a character is part of a word: a letter or a digit.
+ */
+function isWordCharacter(character: string | undefined): boolean {
+  return character !== undefined && /[\p{L}\p{N}]/u.test(character);
+}
+
+/**
  * Rewrite each Chinese mark in the Latin script, character by character.
  */
 const latinCharacters: RewriteCharacters = (characters) =>
   characters.map((character, at) => {
     const next = characters[at + 1];
+    if (OPENING_QUOTES.has(character)) {
+      return isWordCharacter(characters[at - 1]) ? ` ${character}` : character;
+    }
     if (CLOSING.has(character)) {
-      return closesSpacedMark(characters, at) && isSpacedBefore(next)
+      const isBeforeWord =
+        CLOSING_QUOTES.has(character) && isWordCharacter(next);
+      return isBeforeWord ||
+        (closesSpacedMark(characters, at) && isSpacedBefore(next))
         ? `${character} `
         : character;
     }

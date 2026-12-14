@@ -31,7 +31,7 @@ const COUNTING_NUMERALS = new Set(toCharacters("一三四五六七八九十两�
  * *very*, and 一手 and 一方 are nouns. 年, 号, 日 and 周 are the number rule's
  * (see `number-grouping.ts`).
  */
-const MEASURE_WORDS = new Set(
+export const MEASURE_WORDS = new Set(
   toCharacters(
     "个個只隻条條本张張顿頓次件位天杯碗份句步封支枝段场場遍部片套块塊间間根班双雙门門" +
       "群眼刻篇副头頭声聲代堆股对對排番层層匹束种種列阵陣盏盞卷团團滴叠疊宗局席幕台臺" +
@@ -82,88 +82,4 @@ export const COUNTED_MEASURES: GroupingRule = {
     words.flatMap((word) =>
       isCount(word) ? (splitAt(word, 1) ?? [word]) : [word],
     ),
-};
-
-/**
- * The prefix of an ordinal, in both scripts.
- */
-const ORDINAL = "第";
-
-/**
- * The characters the number after 第 is written with.
- */
-const ORDINAL_NUMBERS = new Set(
-  toCharacters("零〇一二三四五六七八九十百千万萬两兩"),
-);
-
-/**
- * Whether characters are all number characters.
- */
-function isNumber(characters: readonly string[]): boolean {
-  return (
-    characters.length > 0 &&
-    characters.every((character) => ORDINAL_NUMBERS.has(character))
-  );
-}
-
-/**
- * Write a 第 word as 第, its number with a hyphen, and a measure word after.
- *
- * 第一 becomes 第 and -一, and 第一次 becomes 第, -一 and 次. A word with
- * anything else after the number is left whole: 第三方 is *a third party* and
- * 第一线 *the front line*. So is one the decode cut through the middle of its
- * number: 第一百五十六 comes as 第一 and 百五十六, and the 一 of 第一 was read
- * as an ordinal's `yī`, which a hyphen would turn into the `yì` of 一百.
- */
-function ordinalParts(
-  word: DecodedWord,
-  next: DecodedWord | undefined,
-): readonly DecodedWord[] {
-  const characters = toCharacters(word.text);
-  const following = toCharacters(next?.text ?? "")[0] ?? "";
-  const last = characters.at(-1) ?? "";
-  const hasMeasure = characters.length > 2 && MEASURE_WORDS.has(last);
-  // A measure word closes the number, so a number after it is another one.
-  if (
-    characters[0] !== ORDINAL ||
-    (!hasMeasure && ORDINAL_NUMBERS.has(following))
-  ) {
-    return [word];
-  }
-  const number = characters.slice(1, hasMeasure ? -1 : undefined);
-  const split = isNumber(number) ? splitAt(word, 1) : undefined;
-  if (split === undefined) {
-    return [word];
-  }
-  const [prefix, rest] = split;
-  const counted = hasMeasure ? splitAt(rest, number.length) : [rest];
-  /* c8 ignore next 3 -- splitAt only refuses a word the first split took */
-  if (counted === undefined) {
-    return [word];
-  }
-  const [hyphenated, ...after] = counted;
-  return [prefix, { ...hyphenated, separator: "-" }, ...after];
-}
-
-/**
- * 第一 is `dì-yī`: 第 takes a hyphen before the number it orders.
- *
- * GB/T 16159 6.1.3. The number may come as part of the 第 word (第一, 第一次)
- * or as a word of its own after a bare 第 (第 二十三), and either way is joined
- * to it with the hyphen.
- */
-export const ORDINAL_HYPHEN: GroupingRule = {
-  name: "ordinal-hyphen",
-  apply: (words) =>
-    words.flatMap((word, at) => {
-      const before = words[at - 1];
-      if (
-        before?.text === ORDINAL &&
-        word.separator === undefined &&
-        isNumber(toCharacters(word.text))
-      ) {
-        return [{ ...word, separator: "-" }];
-      }
-      return ordinalParts(word, words[at + 1]);
-    }),
 };

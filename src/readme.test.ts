@@ -269,7 +269,7 @@ describe("the examples in README.md", () => {
       );
       assertIdentical(
         convert(dictionary, "95%的人"),
-        "bǎifēnzhījiǔshíwǔ de rén",
+        "bǎi fēn zhī jiǔshíwǔ de rén",
       );
       assertIdentical(convert(dictionary, "3D打印"), "sān D dǎyìn");
       assertIdentical(
@@ -329,8 +329,8 @@ describe("the examples in README.md", () => {
     });
 
     it("hyphenates the reduplications shown", () => {
-      assertIdentical(convert(dictionary, "干干净净"), "gāngān-jìngjìng");
-      assertIdentical(convert(dictionary, "研究研究"), "yánjiū-yánjiū");
+      assertIdentical(convert(dictionary, "干干净净"), "gāngānjìngjìng");
+      assertIdentical(convert(dictionary, "研究研究"), "yánjiū yánjiū");
       // The same shape, arriving as two words, which it is.
       assertIdentical(convert(dictionary, "爸爸妈妈"), "bàba māma");
     });
@@ -739,7 +739,7 @@ describe("the examples in README.md", () => {
       assertTrue(check(dictionary, "他看了", "tā kànle", graded).isCorrect);
       assertTrue(check(dictionary, "他看了", "tā kàn le", graded).isCorrect);
       assertTrue(
-        check(dictionary, "干干净净", "gāngān jìngjìng", graded).isCorrect,
+        check(dictionary, "风平浪静", "fēngpíng làngjìng", graded).isCorrect,
       );
       assertFalse(
         check(dictionary, "我要去北京。", "wǒyàoqùběijīng", graded).isCorrect,

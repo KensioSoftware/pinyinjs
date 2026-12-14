@@ -380,10 +380,8 @@ export {
   SUFFIXES,
 } from "./orthography/grouping.js";
 
-export {
-  AABB_REDUPLICATION,
-  ABAB_REDUPLICATION,
-} from "./orthography/reduplication.js";
+export { AABB_REDUPLICATION } from "./orthography/reduplication.js";
+export { DOUBLED_SYLLABLE } from "./orthography/doubled-syllable.js";
 
 export { IDIOM_HYPHENS } from "./orthography/idioms.js";
 

@@ -165,29 +165,27 @@ convert(dictionary, "这条路是东西走向的。"); // "Zhè tiáo lù shì d
 
 A 东 beside a 西 comes only from that rule. Elsewhere the decode reads the word 东西.
 
-## Hyphens (重叠)
+## Reduplication (重叠)
 
-GB/T 16159 uses a hyphen within these reduplication patterns:
-
-```ts
-convert(dictionary, "干干净净"); // "gāngān-jìngjìng"
-convert(dictionary, "高高兴兴"); // "gāogāo-xìngxìng"
-convert(dictionary, "研究研究"); // "yánjiū-yánjiū"
-convert(dictionary, "请你休息休息。"); // "Qǐng nǐ xiūxi-xiūxi."
-```
-
-The AABB rule uses the character pattern and works without part-of-speech tags. In 711,000 decoded words from Tatoeba and Chinese Wikipedia, all 66 matches were reduplications.
-
-Repeated two-character words, such as 研究研究 and 休息休息, can be joined with a hyphen even when the complete repetition has no dictionary entry. This rule was correct in 46 of 54 corpus matches. It can misidentify a word repeated across a clause boundary, such as 我们 in 告诉我们｜我们在哪里.
-
-The rule excludes these cases:
+GB/T 16159-2012 5.4 writes a doubled syllable and an AABB reduplication as one word. A doubled two-syllable word is two words. (The 1996 edition wrote a hyphen in both AABB and ABAB.)
 
 ```ts
-convert(dictionary, "爸爸妈妈"); // "bàba māma", two words, not AABB
-convert(dictionary, "看看"); // "kànkan", written solid, neutral second syllable
+convert(dictionary, "干干净净"); // "gāngānjìngjìng"
+convert(dictionary, "来来往往"); // "láiláiwǎngwǎng"
+convert(dictionary, "年年"); // "niánnián"
+convert(dictionary, "说说"); // "shuōshuo"
+convert(dictionary, "研究研究"); // "yánjiū yánjiū"
+convert(dictionary, "请你休息休息。"); // "Qǐng nǐ xiūxi xiūxi."
 ```
 
-AABB must arrive from the decoder as one word. This keeps 爸爸妈妈 as two words. It can also miss reduplications that the decoder splits. About 16 of 43 corpus examples arriving as two words had that problem.
+Most reduplications are dictionary words and decode whole. The AABB rule joins the ones the decode cut through a half, such as 来来往往 (来, 来 and 往往). The doubled-syllable rule joins the same character decoded twice when jieba tags it a verb, adjective, noun, numeral or measure word. A doubled verb reads its second syllable in the neutral tone.
+
+Two words of two characters each stay apart, and so do two digits:
+
+```ts
+convert(dictionary, "爸爸妈妈"); // "bàba māma", two words
+convert(dictionary, "一九九八年"); // "yī jiǔ jiǔ bā nián"
+```
 
 <a id="成语-from-a-list"></a>
 
@@ -199,14 +197,53 @@ Four-syllable idioms (成语) take a hyphen when they consist of two independent
 convert(dictionary, "风平浪静"); // "fēngpíng-làngjìng"
 convert(dictionary, "千军万马"); // "qiānjūn-wànmǎ"
 convert(dictionary, "一模一样"); // "yìmú-yíyàng"
-convert(dictionary, "層出不窮"); // "céngchū-bùqióng", either script
+convert(dictionary, "千軍萬馬"); // "qiānjūn-wànmǎ", either script
 convert(dictionary, "不亦乐乎"); // "búyìlèhū", cannot be halved
 convert(dictionary, "目不转睛"); // "mùbùzhuǎnjīng", 目 ｜ 不转睛
 ```
 
 Two dictionary matches alone cannot establish this boundary. That test also matches phrases requiring a space and misses some examples specified by the standard.
 
-The list contains 118 idioms in both scripts and covers 15.2% of the four-character `i`-tagged idioms in the measured corpus. 一模一样 is listed as well and is tagged `l`. Unlisted idioms retain the spacing produced by the general rules.
+The list contains 122 idioms in both scripts and covers 15.2% of the four-character `i`-tagged idioms in the measured corpus. 一模一样 is listed as well and is tagged `l`. Unlisted idioms retain the spacing produced by the general rules.
+
+## Long compounds
+
+GB/T 16159-2012 5.3 writes a name of four syllables or more by its words. The dictionary holds many of these as one entry:
+
+```ts
+convert(dictionary, "无缝钢管"); // "wúfèng gāngguǎn"
+convert(dictionary, "环境保护规划"); // "huánjìng bǎohù guīhuà"
+convert(dictionary, "研究生院"); // "yánjiūshēngyuàn", 研究生 is a word
+```
+
+A four-character entry tagged `n` or `nz` divides in two where both halves are dictionary words with a frequency of their own and no three characters of it make a word. A longer entry tagged `n`, `l` or untagged divides at the cut whose rarer part is commonest, and each part divides again by the same test. Entries tagged `i` are left to the [idiom list](#成语-from-a-list).
+
+## Numbers
+
+A number up to 100 is one word. Above that, each of 百, 千, 万 and 亿 closes a word (6.1.5.1). A rough number takes a hyphen between its two digits, and 第 takes one before its number:
+
+```ts
+convert(dictionary, "三百五十六"); // "sānbǎi wǔshíliù"
+convert(dictionary, "第三百五十六"); // "dì-sānbǎi wǔshíliù"
+convert(dictionary, "两三年"); // "liǎng-sān nián"
+convert(dictionary, "三分之一"); // "sān fēn zhī yī"
+```
+
+Numbers read from Arabic numerals are cut the same way (see [numerals](../numerals/)).
+
+## Function words and complements
+
+各, 每, 某, 本 and 该 are written apart from the noun or measure word after them (6.1.4.2). A verb and a one-syllable complement are one word, and 着 between two verbs attaches to the first (6.1.2):
+
+```ts
+convert(dictionary, "各国"); // "gè guó"
+convert(dictionary, "每年"); // "měi nián"
+convert(dictionary, "选为"); // "xuǎnwéi"
+convert(dictionary, "走着瞧"); // "zǒuzhe qiáo"
+convert(dictionary, "慢慢地走"); // "mànmàn de zǒu"
+```
+
+Each rule works from a short list of characters and the part-of-speech tags. None of them consults the sentence.
 
 ## Capitals
 
@@ -359,9 +396,16 @@ The other tags stay out:
 
 Across 88,866 lines from Tatoeba and Chinese Wikipedia, the rule applied 548 times to 221 distinct words. These included 304 personal names and 244 organisations.
 
+An abbreviation of two or more names takes a hyphen between them (6.2.2), and one that CC-CEDICT capitalises a character at a time is joined where the characters are no names of their own:
+
+```ts
+convert(dictionary, "京广线"); // "Jīng-Guǎng Xiàn"
+convert(dictionary, "中共中央"); // "Zhōnggòng Zhōngyāng"
+convert(dictionary, "中华人民共和国"); // "Zhōnghuá Rénmín Gònghéguó"
+```
+
 Known source-data errors include:
 
-- Abbreviations with too many capitalised parts. 中共中央 becomes `Zhōng Gòng Zhōngyāng`, while the intended grouping is `Zhōnggòng Zhōngyāng`.
 - Transliterated names marked as Chinese names. CC-CEDICT's capitalisation makes 白求恩 (Bethune) become `Bái Qiú'ēn`.
 - Missing proper-noun tags. 周恩来 is tagged `t` and never reaches this rule.
 - Untagged entries that are abbreviations. CC-CEDICT writes 苏超 (the Scottish Premiership) `Su1 Chao1`, and 苏 is a surname, so it becomes `Sū Chāo`. 马面, a guardian of the underworld, divides the same way.
@@ -486,16 +530,20 @@ Erhua flags come from CC-CEDICT's explicit `r5` token. The dictionary build chec
 
 ## Limitations
 
-PinyinJS implements part of GB/T 16159. Known gaps include:
+PinyinJS implements part of GB/T 16159-2012. `pnpm standard` converts the 387 examples the standard prints in clauses 5.1 to 6.5 and reports how many come out as printed. The full tier writes 311 of them (80.4%) the standard's way.
 
-| GB/T 16159 says                                           | What happens now          |
-| --------------------------------------------------------- | ------------------------- |
-| 4+ syllable compounds split: 无缝钢管 → `wúfèng gāngguǎn` | `wúfènggāngguǎn`, unsplit |
-| 成语 outside the curated list                             | written solid, no hyphen  |
+Known gaps include:
 
-These cases require boundaries that the available dictionary data cannot reliably supply.
+| GB/T 16159 says                                                       | What happens now                                |
+| --------------------------------------------------------------------- | ----------------------------------------------- |
+| a noun and a 方位词 apart (山上 `shān shàng`), 天上 `tiānshang` solid | each is written as the dictionary holds it      |
+| a personal name takes capitals: 王建国 `Wáng Jiànguó`                 | only where a title, a prefix or `names` says so |
+| 成语 outside the curated list                                         | written solid, no hyphen                        |
+| a 熟语 by its words: 背黑锅 `bēi hēiguō`                              | written as the dictionary entry, solid          |
+| Arabic numerals kept: 635分机 `635 fēnjī`                             | read aloud unless `numbers` is `"keep"`         |
+| 《》 written as «»                                                    | left as 《》                                    |
 
-A compound with four or more syllables may contain several dictionary words without requiring a split in standard pinyin. Some such compounds are idioms that should remain joined or hyphenated. Part-of-speech tags are also inconsistent. PinyinJS therefore leaves these compounds intact unless a specific rule or curated entry supplies the boundary.
+These cases require boundaries or readings that the available dictionary data cannot reliably supply.
 
 Rules based on part-of-speech tags cover only tagged entries. In the measured dictionary, 487,552 of 721,718 Han words had no tag. These rules cannot apply to roughly two thirds of the vocabulary.
 

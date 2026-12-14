@@ -112,6 +112,69 @@ export const SPACED_WORDS: readonly SpacedWord[] = [
     reason: "A nationality is written as one word.",
   },
 
+  // ── 5.6 并列的词、语素之间用连接号 ──────────────────────
+  {
+    word: "中小学",
+    parts: ["中", "-小学"],
+    reason:
+      "Middle and primary schools, two words sharing 学. A part that opens with a hyphen is joined to the part before it with one.",
+  },
+  {
+    word: "中小學",
+    parts: ["中", "-小學"],
+    reason: "The 繁體 form.",
+  },
+  {
+    word: "人机对话",
+    parts: ["人", "-机", "对话"],
+    reason: "Man and machine, side by side.",
+  },
+  {
+    word: "陆海空军",
+    parts: ["陆", "-海", "-空军"],
+    reason: "Army, navy and air force, sharing 军.",
+  },
+  {
+    word: "陸海空軍",
+    parts: ["陸", "-海", "-空軍"],
+    reason: "The 繁體 form.",
+  },
+  {
+    word: "辩证唯物主义",
+    parts: ["辩证", "-唯物", "主义"],
+    reason: "Dialectical and materialist, side by side.",
+  },
+  {
+    word: "长三角",
+    parts: ["长", "-三角"],
+    reason: "An abbreviation of 长江三角洲, with the hyphen 5.6 gives one.",
+  },
+  {
+    word: "珠三角",
+    parts: ["珠", "-三角"],
+    reason: "An abbreviation of 珠江三角洲.",
+  },
+
+  // ── 6.1.5.5 代表月日的数词，中间加连接号 ────────────────
+  {
+    word: "五四",
+    parts: ["五", "-四"],
+    reason: "The fourth of May 1919. The numerals of a date take a hyphen.",
+  },
+  {
+    word: "九一八",
+    parts: ["九", "-一", "-八"],
+    reason: "The eighteenth of September 1931.",
+  },
+
+  // ── 6.1.9.1 结构助词“之”分写 ────────────────────────────
+  {
+    word: "之一",
+    parts: ["之", "一"],
+    reason:
+      "The particle 之 is written apart. 之后 and 之间 are words of their own and stay whole.",
+  },
+
   // ── 6.1.1 词 ───────────────────────────────────────────
   {
     word: "在理",

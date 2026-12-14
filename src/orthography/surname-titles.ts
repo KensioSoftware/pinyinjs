@@ -86,6 +86,22 @@ export const SURNAME_TITLES: ReadonlySet<string> = new Set([
   "将军",
   "將軍",
   "同志",
+  "会计",
+  "會計",
+  "厂长",
+  "廠長",
+  "院长",
+  "院長",
+  "队长",
+  "隊長",
+  "科长",
+  "科長",
+  "处长",
+  "處長",
+  "总理",
+  "總理",
+  "工程师",
+  "工程師",
   "护士",
   "護士",
   "秘书",
@@ -106,3 +122,12 @@ export const SURNAME_TITLES: ReadonlySet<string> = new Set([
   "氏",
   ...FAMILY_TITLES,
 ]);
+
+/**
+ * The one-character titles written after a surname.
+ *
+ * 吴老 is `Wú lǎo`, 丁兄 `Dīng xiōng` and 张妈 `Zhāng mā`. Each is a word of
+ * its own in plenty of other places, so it marks a surname only where it is
+ * the word straight after one.
+ */
+export const SHORT_TITLES: ReadonlySet<string> = new Set("老兄君公总總妈媽嫂");

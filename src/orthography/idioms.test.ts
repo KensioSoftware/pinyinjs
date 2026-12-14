@@ -49,9 +49,9 @@ describe("the 成语 hyphen", () => {
   });
 
   it("cuts a 繁體 idiom the same way, as a key in its own right", () => {
-    assertArrayEquals(written([word("層出不窮", "céng chū bù qióng")]), [
-      "層出",
-      "-不窮",
+    assertArrayEquals(written([word("風平浪靜", "fēng píng làng jìng")]), [
+      "風平",
+      "-浪靜",
     ]);
   });
 
@@ -100,9 +100,9 @@ describe("the list itself", () => {
   });
 
   it("holds the number the documentation quotes", () => {
-    // README.md and docs/orthography/ both say 118. Growing the list is fine;
+    // README.md and docs/orthography/ both say 122. Growing the list is fine;
     // growing it without saying so is what this catches.
-    assertArrayLength(HYPHENATED_IDIOMS, 118);
+    assertArrayLength(HYPHENATED_IDIOMS, 122);
   });
 
   it("takes either script as the key", () => {

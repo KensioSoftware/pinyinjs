@@ -5,10 +5,19 @@ import { LONE_NAME } from "./lone-name.js";
 import { TITLED_NAME } from "./titled-name.js";
 import { LISTED_NAME } from "./listed-names.js";
 import { NUMBER_WORDS } from "./number-grouping.js";
-import { AABB_REDUPLICATION, ABAB_REDUPLICATION } from "./reduplication.js";
+import { COUNTED_NOUNS } from "./counted-nouns.js";
+import { FRACTIONS_AND_DECIMALS } from "./number-phrases.js";
+import { DOUBLED_SYLLABLE } from "./doubled-syllable.js";
+import { AABB_REDUPLICATION } from "./reduplication.js";
+import { ABBREVIATION_CHAINS } from "./abbreviation-chains.js";
 import { ASPECT_PARTICLES } from "./aspect-particles.js";
 import { COMPASS_PAIR } from "./compass.js";
-import { COUNTED_MEASURES, ORDINAL_HYPHEN } from "./measure-words.js";
+import { COMPOUND_PARTS } from "./compound-parts.js";
+import { DURATIVE_PHRASES, VERB_COMPLEMENTS } from "./complements.js";
+import { DEMONSTRATIVE_TAILS, DETERMINERS } from "./determiners.js";
+import { COUNTED_MEASURES } from "./measure-words.js";
+import { ORDINAL_HYPHEN } from "./ordinals.js";
+import { PARTICLE_PHRASES } from "./particle-phrases.js";
 import { PHRASE_TAILS } from "./phrase-tails.js";
 import type { GroupingContext, GroupingRule } from "./rule.js";
 import {
@@ -25,35 +34,29 @@ export {
   SPACED_WORD_LIST,
 } from "./word-grouping.js";
 
-/**
- * jieba's tag for a suffix, which is what 们 and 者 are.
- */
-const SUFFIX_TAG = "k";
+import { PLACE_GENERICS } from "./place-grouping.js";
+import { SUFFIXES } from "./suffixes.js";
 
-import { joinBackwards, PLACE_GENERICS } from "./place-grouping.js";
+export { SUFFIXES } from "./suffixes.js";
 
 export { PLACE_GENERICS } from "./place-grouping.js";
 export { LONE_NAME } from "./lone-name.js";
 export { TITLED_NAME } from "./titled-name.js";
 export { LISTED_NAME } from "./listed-names.js";
 export { NUMBER_WORDS } from "./number-grouping.js";
+export { COUNTED_NOUNS } from "./counted-nouns.js";
+export { FRACTIONS_AND_DECIMALS } from "./number-phrases.js";
 export { COMPASS_PAIR } from "./compass.js";
-export { COUNTED_MEASURES, ORDINAL_HYPHEN } from "./measure-words.js";
+export { COMPOUND_PARTS } from "./compound-parts.js";
+export { DURATIVE_PHRASES, VERB_COMPLEMENTS } from "./complements.js";
+export { DEMONSTRATIVE_TAILS, DETERMINERS } from "./determiners.js";
+export { COUNTED_MEASURES } from "./measure-words.js";
+export { ORDINAL_HYPHEN } from "./ordinals.js";
+export { PARTICLE_PHRASES } from "./particle-phrases.js";
 export { PHRASE_TAILS } from "./phrase-tails.js";
+export { ABBREVIATION_CHAINS } from "./abbreviation-chains.js";
 export { ASPECT_PARTICLES } from "./aspect-particles.js";
 
-/**
- * A suffix attaches to the word in front of it.
- *
- * 我们 is `wǒmen`, 作者 is `zuòzhě`. Same reasoning as the aspect particles: a
- * suffix that reached the decode as a word of its own was not in the
- * dictionary attached to anything.
- */
-export const SUFFIXES: GroupingRule = {
-  name: "suffixes",
-  apply: (words) =>
-    joinBackwards(words, (word) => word.partOfSpeech === SUFFIX_TAG),
-};
 /**
  * The rules applied by default, in order.
  *
@@ -61,15 +64,24 @@ export const SUFFIXES: GroupingRule = {
  * and a hyphen is a statement about where a boundary ended up.
  */
 export const GROUPING_RULES: readonly GroupingRule[] = [
+  PARTICLE_PHRASES,
+  DURATIVE_PHRASES,
+  VERB_COMPLEMENTS,
   ASPECT_PARTICLES,
   SUFFIXES,
-  NUMBER_WORDS,
-  PHRASE_TAILS,
+  DETERMINERS,
+  DEMONSTRATIVE_TAILS,
   COUNTED_MEASURES,
+  COUNTED_NOUNS,
+  NUMBER_WORDS,
+  FRACTIONS_AND_DECIMALS,
+  PHRASE_TAILS,
   ORDINAL_HYPHEN,
   COMPASS_PAIR,
   PLACE_GENERICS,
   NAME_PARTS,
+  COMPOUND_PARTS,
+  ABBREVIATION_CHAINS,
   SPACED_WORD_LIST,
   TITLED_NAME,
   LONE_NAME,
@@ -77,7 +89,7 @@ export const GROUPING_RULES: readonly GroupingRule[] = [
   ADDRESS_PREFIX,
   COUNTED_UNIT,
   AABB_REDUPLICATION,
-  ABAB_REDUPLICATION,
+  DOUBLED_SYLLABLE,
   IDIOM_HYPHENS,
 ];
 

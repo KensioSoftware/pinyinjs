@@ -179,8 +179,8 @@ convertToHtml(dictionary, "北京", { transcription: WADE_GILES });
 A source span can contain several syllables. For example, 95% has six bopomofo
 syllables inside one `<rt>`, with a space between each pair.
 
-Separators follow the selected system. 干干净净 is `gāngān-jìngjìng` in pinyin,
-`kan¹-kan¹-ching⁴-ching⁴` in Wade-Giles and `ㄍㄢ ㄍㄢ ㄐㄧㄥˋ ㄐㄧㄥˋ` in bopomofo.
+Separators follow the selected system. 风平浪静 is `fēngpíng-làngjìng` in pinyin,
+`fêng¹-p'ing²-lang⁴-ching⁴` in Wade-Giles and `ㄈㄥ ㄆㄧㄥˊ ㄌㄤˋ ㄐㄧㄥˋ` in bopomofo.
 
 <a id="what-the-reading-says-it-is"></a>
 
@@ -259,8 +259,8 @@ A character and a syllable do not always correspond one to one:
 | -------- | ------------------------------------- | ------------------------------------------------------------- |
 | 银行     | 银 over `yín`, 行 over `háng`         | the ordinary case                                             |
 | 玩儿     | 玩儿 over `wánr`                      | 儿化 folds two characters into one syllable                   |
-| 95%      | 95% over `bǎifēnzhījiǔshíwǔ`          | a read number reverses, so no syllable is any one character's |
-| 干干净净 | four bases, the hyphen in the reading | `gāngān-jìngjìng` is one word with a boundary inside it       |
+| 95%      | 95% over `bǎi fēn zhī jiǔshíwǔ`       | a read number reverses, so no syllable is any one character's |
+| 风平浪静 | four bases, the hyphen in the reading | `fēngpíng-làngjìng` is one word with a boundary inside it     |
 
 The renderer groups pieces by `source`. A piece with an undefined `source`
 continues the preceding source span. For example, 玩儿 gets one annotation
@@ -273,11 +273,11 @@ over both characters.
 An annotation preserves the original text in its base. Pinyin formatting applies
 only to the reading:
 
-|                                 | In the hanzi                            | In the reading                       |
-| ------------------------------- | --------------------------------------- | ------------------------------------ |
-| the space between two words     | no — Chinese is not written with spaces | yes, as separate groups              |
-| the hyphen of `gāngān-jìngjìng` | no — 干干净净 has no hyphen             | yes, beside the syllables it divides |
-| 。 rewritten as a full stop     | no — the mark the author typed          | yes, as the conversion writes it     |
+|                                   | In the hanzi                            | In the reading                       |
+| --------------------------------- | --------------------------------------- | ------------------------------------ |
+| the space between two words       | no — Chinese is not written with spaces | yes, as separate groups              |
+| the hyphen of `fēngpíng-làngjìng` | no — 风平浪静 has no hyphen             | yes, beside the syllables it divides |
+| 。 rewritten as a full stop       | no — the mark the author typed          | yes, as the conversion writes it     |
 
 For example, `convertToAnnotatedHtml(dictionary, "银行。")` preserves 。 after
 the annotated characters. `convertToHtml` writes a Latin full stop.

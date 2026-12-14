@@ -229,10 +229,10 @@ function scored(haystack: string, query: string): number {
 }
 
 /**
- * 干干净净 as HTML in some system, with its spans stripped.
+ * 风平浪静 as HTML in some system, with its spans stripped.
  */
 function writtenAsHtml(options: HtmlOptions): string {
-  return convertToHtml(dictionary, "干干净净", {
+  return convertToHtml(dictionary, "风平浪静", {
     ...options,
     lang: false,
     toneClasses: false,
@@ -1203,13 +1203,13 @@ describe("the examples in docs/", () => {
 
     it("cuts an abbreviation too finely, which the page records", () => {
       // 中共中央 is `[Zhong1 Gong4 Zhong1 yang1]`: CC-CEDICT capitalises all
-      // three elements at character granularity, so 中共 comes apart. 22 of
-      // 244 nt firings over the corpus have this shape.
+      // three elements at character granularity. 中 and 共 are no names of
+      // their own, so the two are joined again.
       assertArrayEquals(
         dictionary.lookup("中共中央")?.nameBoundaries ?? [],
         [1, 2],
       );
-      assertIdentical(convert(dictionary, "中共中央"), "Zhōng Gòng Zhōngyāng");
+      assertIdentical(convert(dictionary, "中共中央"), "Zhōnggòng Zhōngyāng");
     });
 
     it("leaves the two the page says it gets wrong", () => {
@@ -1499,32 +1499,70 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "儿子"), "érzi");
     });
 
-    it("hyphenates the reduplications the page shows", () => {
-      assertIdentical(convert(dictionary, "干干净净"), "gāngān-jìngjìng");
-      assertIdentical(convert(dictionary, "高高兴兴"), "gāogāo-xìngxìng");
-      assertIdentical(convert(dictionary, "研究研究"), "yánjiū-yánjiū");
+    it("writes the reduplications the page shows", () => {
+      assertIdentical(convert(dictionary, "干干净净"), "gāngānjìngjìng");
+      assertIdentical(convert(dictionary, "来来往往"), "láiláiwǎngwǎng");
+      assertIdentical(convert(dictionary, "年年"), "niánnián");
+      assertIdentical(convert(dictionary, "说说"), "shuōshuo");
+      assertIdentical(convert(dictionary, "研究研究"), "yánjiū yánjiū");
       assertIdentical(
         convert(dictionary, "请你休息休息。"),
-        "Qǐng nǐ xiūxi-xiūxi.",
+        "Qǐng nǐ xiūxi xiūxi.",
       );
     });
 
     it("leaves the two shapes the page says it leaves", () => {
       assertIdentical(convert(dictionary, "爸爸妈妈"), "bàba māma");
-      assertIdentical(convert(dictionary, "看看"), "kànkan");
+      assertIdentical(convert(dictionary, "一九九八年"), "yī jiǔ jiǔ bā nián");
+    });
+
+    it("divides the long compounds the page shows", () => {
+      assertIdentical(convert(dictionary, "无缝钢管"), "wúfèng gāngguǎn");
+      assertIdentical(
+        convert(dictionary, "环境保护规划"),
+        "huánjìng bǎohù guīhuà",
+      );
+      assertIdentical(convert(dictionary, "研究生院"), "yánjiūshēngyuàn");
+    });
+
+    it("cuts the numbers the page shows", () => {
+      assertIdentical(convert(dictionary, "三百五十六"), "sānbǎi wǔshíliù");
+      assertIdentical(
+        convert(dictionary, "第三百五十六"),
+        "dì-sānbǎi wǔshíliù",
+      );
+      assertIdentical(convert(dictionary, "两三年"), "liǎng-sān nián");
+      assertIdentical(convert(dictionary, "三分之一"), "sān fēn zhī yī");
+    });
+
+    it("writes the function words and complements the page shows", () => {
+      assertIdentical(convert(dictionary, "各国"), "gè guó");
+      assertIdentical(convert(dictionary, "每年"), "měi nián");
+      assertIdentical(convert(dictionary, "选为"), "xuǎnwéi");
+      assertIdentical(convert(dictionary, "走着瞧"), "zǒuzhe qiáo");
+      assertIdentical(convert(dictionary, "慢慢地走"), "mànmàn de zǒu");
+    });
+
+    it("writes the abbreviations and long names the page shows", () => {
+      assertIdentical(convert(dictionary, "京广线"), "Jīng-Guǎng Xiàn");
+      assertIdentical(
+        convert(dictionary, "中华人民共和国"),
+        "Zhōnghuá Rénmín Gònghéguó",
+      );
     });
 
     it("hyphenates a listed 成语 and leaves the rest solid", () => {
       assertIdentical(convert(dictionary, "风平浪静"), "fēngpíng-làngjìng");
-      assertIdentical(convert(dictionary, "層出不窮"), "céngchū-bùqióng");
+      assertIdentical(convert(dictionary, "千軍萬馬"), "qiānjūn-wànmǎ");
       // Not on the list, and not two disyllables either.
       assertIdentical(convert(dictionary, "不亦乐乎"), "búyìlèhū");
       assertIdentical(convert(dictionary, "目不转睛"), "mùbùzhuǎnjīng");
     });
 
     it("writes the gaps the page admits to", () => {
-      // 6.1.6 wants 无缝钢管 split, which is the gap the page measures out.
-      assertIdentical(convert(dictionary, "无缝钢管"), "wúfènggāngguǎn");
+      // 6.1.1 writes 山上 apart and 天上 solid, and the dictionary holds both.
+      assertIdentical(convert(dictionary, "山上"), "shānshàng");
+      assertIdentical(convert(dictionary, "背黑锅"), "bēihēiguō");
       // jieba tags 美梦 nz and 美 starts names, and CC-CEDICT only holds 新店
       // as a district.
       assertIdentical(convert(dictionary, "美梦"), "Měimèng");
@@ -1679,9 +1717,9 @@ describe("the examples in docs/", () => {
         ["他看了", "tā kàn le"],
         ["南京市", "Nánjīng Shì"],
         ["南京市", "Nánjīngshì"],
-        ["干干净净", "gāngān-jìngjìng"],
-        ["干干净净", "gāngān jìngjìng"],
-        ["干干净净", "gāngānjìngjìng"],
+        ["风平浪静", "fēngpíng-làngjìng"],
+        ["风平浪静", "fēngpíng làngjìng"],
+        ["风平浪静", "fēngpínglàngjìng"],
       ] as const) {
         assertTrue(check(dictionary, text, typed, graded).isCorrect, typed);
       }
@@ -1721,11 +1759,11 @@ describe("the examples in docs/", () => {
       assertStringIncludes(number, '<ruby lang="zh">95%<rp>(</rp>');
       assertArrayLength(number.match(/<ruby/gu) ?? [], 1);
 
-      // 干干净净 is gāngān-jìngjìng: four bases, and the hyphen is a boundary
+      // 风平浪静 is fēngpíng-làngjìng: four bases, and the hyphen is a boundary
       // inside the word, so it sits in the reading and not in the hanzi.
-      const doubled = convertToAnnotatedHtml(dictionary, "干干净净");
+      const doubled = convertToAnnotatedHtml(dictionary, "风平浪静");
       assertArrayLength(doubled.match(/<ruby/gu) ?? [], 4);
-      assertStringIncludes(doubled, ">gān</span>-</rt>");
+      assertStringIncludes(doubled, ">píng</span>-</rt>");
       assertStringNotIncludes(doubled, "</ruby>-<ruby");
     });
 
@@ -1782,14 +1820,14 @@ describe("the examples in docs/", () => {
     });
 
     it("drops a mark pinyin writes that the system has no use for", () => {
-      assertIdentical(writtenAsHtml({}), "gāngān-jìngjìng");
+      assertIdentical(writtenAsHtml({}), "fēngpíng-làngjìng");
       assertIdentical(
         writtenAsHtml({ transcription: WADE_GILES }),
-        "kan¹-kan¹-ching⁴-ching⁴",
+        "fêng¹-p'ing²-lang⁴-ching⁴",
       );
       assertIdentical(
         writtenAsHtml({ transcription: BOPOMOFO }),
-        "ㄍㄢ ㄍㄢ ㄐㄧㄥˋ ㄐㄧㄥˋ",
+        "ㄈㄥ ㄆㄧㄥˊ ㄌㄤˋ ㄐㄧㄥˋ",
       );
     });
 
@@ -2646,7 +2684,7 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "1月1日"), "yīyuè yī rì");
       assertIdentical(convert(dictionary, "一个月"), "yí gè yuè");
       assertIdentical(convert(dictionary, "一日三餐"), "yírìsāncān");
-      assertIdentical(convert(dictionary, "第120节"), "dì yìbǎi'èrshí jié");
+      assertIdentical(convert(dictionary, "第120节"), "dì yìbǎi èrshí jié");
     });
 
     it("flattens 不 before a fourth tone only", () => {
@@ -2917,7 +2955,7 @@ describe("the examples in docs/", () => {
       );
       assertIdentical(
         convert(dictionary, "95%的人"),
-        "bǎifēnzhījiǔshíwǔ de rén",
+        "bǎi fēn zhī jiǔshíwǔ de rén",
       );
       assertIdentical(convert(dictionary, "3D打印"), "sān D dǎyìn");
       assertIdentical(

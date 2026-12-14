@@ -98,11 +98,11 @@ describe("numerals, measure words and ordinals", () => {
     assertIdentical(convert(standard, "第三方"), "dìsānfāng");
   });
 
-  it("leaves an ordinal the decode cut through its number", () => {
+  it("recuts an ordinal the decode cut through its number", () => {
     // Given 第一百五十六, which decodes as 第一 and 百五十六
     // When converted
-    // Then 一 keeps the ordinal tone it was read with
-    assertIdentical(convert(standard, "第一百五十六"), "dìyī bǎiwǔshíliù");
+    // Then 第 takes its hyphen and the number is cut at its hundreds
+    assertIdentical(convert(standard, "第一百五十六"), "dì-yìbǎi wǔshíliù");
   });
 });
 

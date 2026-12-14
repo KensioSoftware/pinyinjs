@@ -247,11 +247,10 @@ describe("word grouping", () => {
     assertIdentical(lattice("北京市", { grouping: false }), "Běijīngshì");
   });
 
-  it("writes a reduplication with the hyphen inside it", () => {
-    // GB/T 16159 6.1.3: one orthographic word, with the boundary between its
-    // halves marked rather than spaced.
-    assertIdentical(convert_(reduplicating, "干干净净"), "gāngān-jìngjìng");
-    assertIdentical(convert_(reduplicating, "研究研究"), "yánjiū-yánjiū");
+  it("writes a reduplication the way GB/T 16159-2012 5.4 does", () => {
+    // AABB is one word, and a doubled disyllable is two.
+    assertIdentical(convert_(reduplicating, "干干净净"), "gāngānjìngjìng");
+    assertIdentical(convert_(reduplicating, "研究研究"), "yánjiū yánjiū");
   });
 
   it("writes a space instead when the grouping is off", () => {
@@ -319,7 +318,7 @@ describe("numbers in text", () => {
     // `qīshíwǔ gè`, and 75.5个 says the same 75. Only what follows the 点 is
     // read a digit at a time.
     assertIdentical(written("75.5个"), "qīshíwǔ diǎn wǔ gè");
-    assertIdentical(written("12.5%的人"), "bǎifēnzhīshí'èr diǎn wǔ de rén");
+    assertIdentical(written("12.5%的人"), "bǎi fēn zhī shí'èr diǎn wǔ de rén");
     // Sandhi still stops at the point, and still applies before it.
     assertIdentical(written("3.14个"), "sān diǎn yī sì gè");
     assertIdentical(written("100.5个"), "yìbǎi diǎn wǔ gè");
@@ -339,7 +338,7 @@ describe("numbers in text", () => {
   });
 
   it("reverses a percentage", () => {
-    assertIdentical(written("95%的人"), "bǎifēnzhījiǔshíwǔ de rén");
+    assertIdentical(written("95%的人"), "bǎi fēn zhī jiǔshíwǔ de rén");
   });
 
   it("assimilates a 一 to the word after the number", () => {

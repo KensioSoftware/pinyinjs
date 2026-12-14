@@ -67,6 +67,11 @@ export function isNamingNumber(
   if (after === undefined) {
     return false;
   }
+  // 之一 is *one of*, and the 一 of 三分之一 a numerator. Neither counts what
+  // follows.
+  if (before === "之") {
+    return true;
+  }
   if (NAMED_BY_ONE.has(after)) {
     return before !== "大" && before !== "小";
   }

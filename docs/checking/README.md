@@ -171,12 +171,12 @@ check(dictionary, "南京市", "Nánjīngshì", graded).isCorrect; // true
 ```
 
 A hyphenated word can be written with a space or joined without the hyphen.
-For example, 干干净净 is normally `gāngān-jìngjìng`:
+For example, 风平浪静 is normally `fēngpíng-làngjìng`:
 
 ```ts
-check(dictionary, "干干净净", "gāngān-jìngjìng", graded).isCorrect; // true
-check(dictionary, "干干净净", "gāngān jìngjìng", graded).isCorrect; // true
-check(dictionary, "干干净净", "gāngānjìngjìng", graded).isCorrect; // true
+check(dictionary, "风平浪静", "fēngpíng-làngjìng", graded).isCorrect; // true
+check(dictionary, "风平浪静", "fēngpíng làngjìng", graded).isCorrect; // true
+check(dictionary, "风平浪静", "fēngpínglàngjìng", graded).isCorrect; // true
 ```
 
 Other missing or extra boundaries are reported as spacing mistakes:

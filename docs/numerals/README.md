@@ -126,7 +126,7 @@ The command runs without a dictionary. See [the command line](../cli/) for its o
 ```ts
 convert(dictionary, "我有3个苹果。"); // "Wǒ yǒu sān gè píngguǒ."
 convert(dictionary, "1988年之后"); // "yī jiǔ bā bā nián zhīhòu"
-convert(dictionary, "95%的人"); // "bǎifēnzhījiǔshíwǔ de rén"
+convert(dictionary, "95%的人"); // "bǎi fēn zhī jiǔshíwǔ de rén"
 convert(dictionary, "3D打印"); // "sān D dǎyìn"
 convert(dictionary, "我有3个", { numbers: "keep" }); // "wǒ yǒu3gè"
 ```

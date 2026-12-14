@@ -113,7 +113,8 @@ describe("readings a caller asserts", () => {
 
 describe("readings a caller asserts at a position", () => {
   it("reads the character named and no other", () => {
-    assertIdentical(read("长长"), "zhǎng zhǎng");
+    // The same reading twice is a doubled syllable, written as one word.
+    assertIdentical(read("长长"), "zhǎngzhǎng");
     assertIdentical(read("长长", [{ at: 0, reading: "cháng" }]), "cháng zhǎng");
     assertIdentical(read("长长", [{ at: 1, reading: "cháng" }]), "zhǎng cháng");
   });
