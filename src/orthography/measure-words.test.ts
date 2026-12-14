@@ -8,7 +8,8 @@ import { describe, it } from "vitest";
 
 import type { DecodedWord } from "../decode/word.js";
 import { COMPASS_PAIR } from "./compass.js";
-import { COUNTED_MEASURES, ORDINAL_HYPHEN } from "./measure-words.js";
+import { COUNTED_MEASURES } from "./measure-words.js";
+import { ORDINAL_HYPHEN } from "./ordinals.js";
 import type { GroupingRule } from "./rule.js";
 
 function word(text: string, pinyin: string, partOfSpeech = "m"): DecodedWord {
@@ -103,13 +104,14 @@ describe("the ordinal hyphen", () => {
     );
   });
 
-  it("leaves 第 alone where a number word follows it", () => {
+  it("cuts an ordinal the decode cut through its number", () => {
+    // 第一百五十六 is `dì-yībǎi wǔshíliù` (6.1.5.3 and 6.1.5.1).
     assertArrayEquals(
       written(ORDINAL_HYPHEN, [
         word("第一", "dì yī"),
         word("百五十六", "bǎi wǔ shí liù"),
       ]),
-      ["第一", "百五十六"],
+      ["第", "-一百", "五十六"],
     );
   });
 });

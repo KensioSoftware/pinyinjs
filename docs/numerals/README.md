@@ -126,7 +126,7 @@ The command runs without a dictionary. See [the command line](../cli/) for its o
 ```ts
 convert(dictionary, "我有3个苹果。"); // "Wǒ yǒu sān gè píngguǒ."
 convert(dictionary, "1988年之后"); // "yī jiǔ bā bā nián zhīhòu"
-convert(dictionary, "95%的人"); // "bǎifēnzhījiǔshíwǔ de rén"
+convert(dictionary, "95%的人"); // "bǎi fēn zhī jiǔshíwǔ de rén"
 convert(dictionary, "3D打印"); // "sān D dǎyìn"
 convert(dictionary, "我有3个", { numbers: "keep" }); // "wǒ yǒu3gè"
 ```
@@ -157,7 +157,7 @@ convert(dictionary, "第2次"); // "dì èr cì", an ordinal names a position
 convert(dictionary, "12个"); // "shí'èr gè", a 2 inside a larger number
 ```
 
-A cardinal number is written as one pinyin word. For example, 25个 is `èrshíwǔ gè`. Digit sequences remain separated, as in 1998年 (`yī jiǔ jiǔ bā nián`). Sandhi crosses the word boundary, so 1个 becomes `yí gè`.
+A cardinal number below a hundred is written as one pinyin word. For example, 25个 is `èrshíwǔ gè`. A larger number takes a space after each 百, 千, 万 and 亿, so 356 is `sānbǎi wǔshíliù`. Digit sequences remain separated, as in 1998年 (`yī jiǔ jiǔ bā nián`). Sandhi crosses the word boundary, so 1个 becomes `yí gè`.
 
 A decimal joins the cardinal integer part into one word, then writes 点 and the fractional digits separately:
 

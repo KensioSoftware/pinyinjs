@@ -14,6 +14,7 @@ import { ADDRESS_PREFIXES } from "./address-grouping.js";
 import type { GroupingRule } from "./rule.js";
 import {
   FAMILY_TITLES,
+  SHORT_TITLES,
   STORY_ANIMALS,
   SURNAME_TITLES,
 } from "./surname-titles.js";
@@ -138,8 +139,36 @@ function isTitledAt(words: readonly DecodedWord[], at: number): boolean {
   if (title !== undefined) {
     return !(FAMILY_TITLES.has(title) && STORY_ANIMALS.has(surname.text));
   }
-  return isTitledGivenName(words.slice(at + 1, at + 3));
+  return (
+    isShortTitle(after, words[at + 2]) ||
+    isTitledGivenName(words.slice(at + 1, at + 3))
+  );
 }
+
+/**
+ * Whether the word after a surname is a one-character title that ends the
+ * name.
+ *
+ * 吴老 and 张妈. The word after the title must not be a lone noun or verb
+ * that the title could be describing instead, since 王老人 is no Mr Wang.
+ */
+function isShortTitle(
+  title: DecodedWord,
+  following: DecodedWord | undefined,
+): boolean {
+  return (
+    SHORT_TITLES.has(title.text) &&
+    (following === undefined ||
+      characterCount(following.text) > 1 ||
+      FUNCTION_TAG.test(following.partOfSpeech))
+  );
+}
+
+/**
+ * jieba's tags for the particles, adverbs and the like that can follow a
+ * finished name.
+ */
+const FUNCTION_TAG = /^[cpdury]/u;
 
 /**
  * jieba's tags for a name, and for a character it only knows inside one.

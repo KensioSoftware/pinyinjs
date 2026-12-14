@@ -9,6 +9,11 @@ import {
   UNIT_VALUES,
 } from "../numerals/characters.js";
 import { toCharacters } from "../script/characters.js";
+import {
+  countedParts,
+  isRoughPair,
+  type NumberPart,
+} from "../numerals/number-parts.js";
 
 /**
  * The 汉字 a number is written with here: the quantities, and 几 asking for one.
@@ -24,18 +29,6 @@ const PLACE_CHARACTERS = new Set([...UNIT_VALUES.keys(), "萬", "億"]);
  * The words a number is written apart from: 三号, 二十五日, 三周, 一千年.
  */
 const APART_UNITS = new Set(["号", "號", "日", "周", "週", "年"]);
-
-/**
- * The units that stay apart even when the decode wrote them into a single
- * word with their number. 千年 on its own is a millennium and keeps its word.
- */
-export const ALWAYS_APART = new Set(["号", "號", "日", "周", "週"]);
-
-/**
- * Words ending in a unit that mean something else. 四周 is all around, as in
- * 看了看四周, far more often than it is four weeks.
- */
-export const KEPT_WHOLE = new Set(["四周", "四週"]);
 
 /**
  * Words written in number characters that are not numbers. 万一 is "in case",
@@ -57,7 +50,7 @@ const ZEROS = new Set(["零", "〇"]);
  * The digits in order of value, with 〇 written for zero as well as 零. 两 is
  * absent, since 一两年 and 两三年 are rough counts rather than years.
  */
-const DIGITS = [...toCharacters(DIGIT_CHARACTERS), "〇"];
+const DIGITS = new Set([...toCharacters(DIGIT_CHARACTERS), "〇"]);
 
 /**
  * The 汉字 a number's 几 is written with, which never names a month: 几月 asks
@@ -112,46 +105,42 @@ export function isUnitWord(word: DecodedWord): boolean {
 }
 
 /**
- * Where a number's characters divide into words, as the length of each.
+ * Where a number's characters divide into words.
  *
- * A counted number is one word. A number with no place in it is a string of
- * digits when it is a year (二零二六年) or holds a zero, and each digit is then
- * a word of its own. Anything else with no place is left as the decode had it,
- * since 三四 and 一两 are approximations rather than digits. A lone character
- * is one word either way.
+ * A number with a place in it is cut by {@link countedParts}. A number with no
+ * place in it is a string of digits when it is a year (二零二六年) or holds a
+ * zero, and each digit is then a word of its own. Two neighbouring digits are
+ * a rough number and take a hyphen (三四 `sān-sì`). Anything else with no
+ * place is left as the decode had it. A lone character is one word either
+ * way.
  */
 function numberCut(
   numerals: readonly string[],
   unit: string | undefined,
-): readonly number[] | undefined {
-  if (
-    numerals.length === 1 ||
-    numerals.some((character) => PLACE_CHARACTERS.has(character))
-  ) {
-    return [numerals.length];
+): readonly NumberPart[] | undefined {
+  if (numerals.length === 1) {
+    return [WHOLE];
   }
-  if (!numerals.every((character) => DIGITS.includes(character))) {
+  if (numerals.some((character) => PLACE_CHARACTERS.has(character))) {
+    return countedParts(numerals);
+  }
+  const [first = "", second = "", ...rest] = numerals;
+  if (rest.length === 0 && isRoughPair(first, second)) {
+    return [WHOLE, { length: 1, isHyphenated: true }];
+  }
+  if (!numerals.every((character) => DIGITS.has(character))) {
     return undefined;
   }
-  const isYear = unit === "年" && !isApproximate(numerals);
-  if (isYear || numerals.some((character) => ZEROS.has(character))) {
-    return numerals.map(() => 1);
+  if (unit === "年" || numerals.some((character) => ZEROS.has(character))) {
+    return numerals.map(() => WHOLE);
   }
   return undefined;
 }
 
 /**
- * Whether two digits give a rough number rather than spell one out.
- *
- * 三四年 is three or four years and 七八年 seven or eight, each a pair of
- * neighbours. 九八年 is the year 98.
+ * A one-character word with no hyphen before it.
  */
-function isApproximate(numerals: readonly string[]): boolean {
-  const [first = "", second = "", ...rest] = numerals;
-  return (
-    rest.length === 0 && DIGITS.indexOf(second) === DIGITS.indexOf(first) + 1
-  );
-}
+const WHOLE: NumberPart = { length: 1, isHyphenated: false };
 
 /**
  * The words a number and its unit are written as, by length, and which of them
@@ -164,21 +153,23 @@ export function wordLengths(
   characters: readonly string[],
   unit: string | undefined,
 ):
-  | { readonly lengths: readonly number[]; readonly unitAt: number }
+  | { readonly parts: readonly NumberPart[]; readonly unitAt: number }
   | undefined {
   const numerals = unit === undefined ? characters : characters.slice(0, -1);
   const cut = numberCut(numerals, unit);
   if (cut === undefined) {
     return undefined;
   }
+  const last = cut.at(-1);
   if (
     unit === MONTH &&
+    last !== undefined &&
     cut.length === 1 &&
     !numerals.some((character) => ASKING.has(character))
   ) {
-    return { lengths: [characters.length], unitAt: -1 };
+    return { parts: [{ ...last, length: last.length + 1 }], unitAt: -1 };
   }
   return unit === undefined
-    ? { lengths: cut, unitAt: -1 }
-    : { lengths: [...cut, 1], unitAt: cut.length };
+    ? { parts: cut, unitAt: -1 }
+    : { parts: [...cut, WHOLE], unitAt: cut.length };
 }

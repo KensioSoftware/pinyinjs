@@ -264,17 +264,17 @@ convert(dictionary, "中国人"); // "Zhōngguórén"
 The list falls short of a complete 正词法 implementation, so a word it misses is
 written differently. 不但 is `búdàn`, 大米 is `dàmǐ`, and 青海 is `Qīnghǎi`.
 
-**Reduplication** takes a hyphen where a space would go, since it is one word
-with a boundary inside it.
+**Reduplication** follows the 2012 edition of the standard. AABB is one word,
+and a doubled two-syllable word is two.
 
 ```ts
-convert(dictionary, "干干净净"); // "gāngān-jìngjìng"
-convert(dictionary, "研究研究"); // "yánjiū-yánjiū"
+convert(dictionary, "干干净净"); // "gāngānjìngjìng"
+convert(dictionary, "研究研究"); // "yánjiū yánjiū"
 convert(dictionary, "爸爸妈妈"); // "bàba māma", that shape, but two words
 ```
 
-**A 成语 that can be read as two disyllables** takes the same hyphen, from a
-curated list of 118. The rest are written solid, as the standard writes them.
+**A 成语 that can be read as two disyllables** takes a hyphen, from a
+curated list of 122. The rest are written solid, as the standard writes them.
 
 ```ts
 convert(dictionary, "风平浪静"); // "fēngpíng-làngjìng"
@@ -287,7 +287,7 @@ written:
 ```ts
 convert(dictionary, "我有3个苹果。"); // "Wǒ yǒu sān gè píngguǒ."
 convert(dictionary, "1988年之后"); // "yī jiǔ bā bā nián zhīhòu"
-convert(dictionary, "95%的人"); // "bǎifēnzhījiǔshíwǔ de rén"
+convert(dictionary, "95%的人"); // "bǎi fēn zhī jiǔshíwǔ de rén"
 convert(dictionary, "3D打印"); // "sān D dǎyìn"
 convert(dictionary, "6:30起床"); // "liù diǎn sānshí fēn qǐchuáng"
 convert(dictionary, "16:9的"); // "16:9de", a ratio is not a quantity
@@ -392,7 +392,7 @@ reverses on the way, so both are annotated whole:
 
 ```ts
 convertToAnnotatedHtml(dictionary, "玩儿"); // one <ruby>, 玩儿 over wánr
-convertToAnnotatedHtml(dictionary, "95%"); // one <ruby>, 95% over bǎifēnzhījiǔshíwǔ
+convertToAnnotatedHtml(dictionary, "95%"); // one <ruby>, 95% over bǎi fēn zhī jiǔshíwǔ
 ```
 
 Ruby needs no styling to work, but the reading is small by default:
@@ -605,7 +605,7 @@ been taught either:
 const graded = { spacing: "required" } as const;
 check(dictionary, "他看了", "tā kànle", graded).isCorrect; // true, 分词连写
 check(dictionary, "他看了", "tā kàn le", graded).isCorrect; // true, the words
-check(dictionary, "干干净净", "gāngān jìngjìng", graded).isCorrect; // true, a hyphen is a boundary
+check(dictionary, "风平浪静", "fēngpíng làngjìng", graded).isCorrect; // true, a hyphen is a boundary
 check(dictionary, "我要去北京。", "wǒyàoqùběijīng", graded).isCorrect; // false
 ```
 

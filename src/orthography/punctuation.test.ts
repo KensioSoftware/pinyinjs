@@ -53,7 +53,15 @@ describe("rewriting punctuation in the Latin script", () => {
     // with a bracket, and the quotation styles do not correspond one to one.
     assertIdentical(toLatinPunctuation("《Běijīng》"), "《Běijīng》");
     assertIdentical(toLatinPunctuation("“hǎo”"), "“hǎo”");
-    assertIdentical(toLatinPunctuation("”hǎo"), "”hǎo");
+  });
+
+  it("sets a quotation or title mark off from the word outside it", () => {
+    assertIdentical(toLatinPunctuation("”hǎo"), "” hǎo");
+    assertIdentical(toLatinPunctuation("shuō“hǎo”ma"), "shuō “hǎo” ma");
+    assertIdentical(
+      toLatinPunctuation("kàn《Běijīng》le"),
+      "kàn 《Běijīng》 le",
+    );
   });
 
   it("leaves text with nothing to rewrite exactly as it was", () => {
@@ -91,5 +99,16 @@ describe("rewriting punctuation across separate parts", () => {
 
   it("does not give the last mark a space, whichever part it is in", () => {
     assertArrayEquals(toLatinPunctuationParts(["hǎo", "。"]), ["hǎo", "."]);
+  });
+
+  it("spaces an opening quotation mark after a decomposed syllable", () => {
+    // Given shuō spelled with a combining macron, and its composed form
+    const decomposed = "shuo\u0304“hǎo”";
+    const composed = "shuō“hǎo”";
+
+    // When each is rewritten
+    // Then both take a space before the opening mark
+    assertIdentical(toLatinPunctuation(decomposed), "shuo\u0304 “hǎo”");
+    assertIdentical(toLatinPunctuation(composed), "shuō “hǎo”");
   });
 });

@@ -63,9 +63,43 @@ function isDurative(word: DecodedWord): boolean {
  */
 function attachesTo(word: DecodedWord, head: DecodedWord): boolean {
   if (isDurative(word)) {
-    return isAspectHost(head) || head.partOfSpeech === CATCH_ALL_TAG;
+    return (
+      isAspectHost(head) ||
+      head.partOfSpeech === CATCH_ALL_TAG ||
+      EXPERIENCING.has(head.text)
+    );
   }
-  return ASPECT_TAGS.has(word.partOfSpeech) && isAspectHost(head);
+  return (
+    ASPECT_TAGS.has(word.partOfSpeech) &&
+    (isAspectHost(head) || isVerbalPreposition(word, head))
+  );
+}
+
+/**
+ * 过 in both scripts, which jieba tags as the aspect particle. Before 着 it
+ * is the verb: 过着幸福的生活 is `guòzhe xìngfú de shēnghuó`.
+ */
+const EXPERIENCING: ReadonlySet<string> = new Set(["过", "過"]);
+
+/**
+ * jieba's tag for a preposition, and the tag of 了.
+ */
+const PREPOSITION_TAG = "p";
+const PERFECTIVE_TAG = "ul";
+
+/**
+ * Whether a 了 follows a two-character word jieba tags a preposition.
+ *
+ * 通过 and 经过 are tagged `p` and are verbs as well. No 了 follows a
+ * preposition, so the word before one is the verb: 讨论并通过了 is `tǎolùn
+ * bìng tōngguòle`.
+ */
+function isVerbalPreposition(word: DecodedWord, head: DecodedWord): boolean {
+  return (
+    word.partOfSpeech === PERFECTIVE_TAG &&
+    head.partOfSpeech === PREPOSITION_TAG &&
+    head.reading.length === 2
+  );
 }
 
 /**

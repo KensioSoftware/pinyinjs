@@ -155,3 +155,17 @@ export function splitAt(
     part(at, characters.length),
   ];
 }
+
+/**
+ * Join a word and every word after it into one.
+ */
+export function joinAll(
+  head: DecodedWord,
+  rest: readonly DecodedWord[],
+): DecodedWord {
+  let joined = head;
+  for (const word of rest) {
+    joined = join(joined, word);
+  }
+  return joined;
+}

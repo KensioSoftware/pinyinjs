@@ -3,6 +3,7 @@
  *
  * 老王 is one word and 老 王 is two, and only the prefix says which.
  */
+import type { DecodedWord } from "../decode/word.js";
 import { QUANTITY_CHARACTERS } from "../numerals/characters.js";
 import { characterCount, toCharacters } from "../script/characters.js";
 import type { GroupingRule } from "./rule.js";
@@ -37,19 +38,49 @@ export const ADDRESS_PREFIX: GroupingRule = {
   name: "address-prefix",
   apply: (words) =>
     words.map((word, at) => {
-      const next = words[at + 1];
-      if (
-        !ADDRESS_PREFIXES.has(word.text) ||
-        next === undefined ||
-        !next.isProperNoun ||
-        characterCount(next.text) !== 1 ||
-        next.separator !== undefined
-      ) {
-        return word;
+      if (isAddressAt(words, at)) {
+        return { ...word, isProperNoun: true };
       }
-      return { ...word, isProperNoun: true };
+      const before = words[at - 1];
+      // The surname after the prefix, where the dictionary left it unflagged.
+      return before !== undefined &&
+        !word.isProperNoun &&
+        isAddressAt(words, at - 1)
+        ? { ...word, isProperNoun: true }
+        : word;
     }),
 };
+
+/**
+ * The common surnames the dictionary leaves unflagged that 老 and 小 address.
+ *
+ * 老张 and 小刘. Left out are the ones that are a thing as often as a person
+ * after 老 or 小: 小马 is a pony, 老汤 an old stock and 小石 a pebble.
+ */
+const ADDRESSED_SURNAMES: ReadonlySet<string> = new Set(
+  "张刘周孙罗许韩董苏谭范陶程張劉孫羅許韓蘇譚",
+);
+
+/**
+ * Whether the word at a position is a prefix addressing the name after it.
+ */
+function isAddressAt(words: readonly DecodedWord[], at: number): boolean {
+  const word = words[at];
+  const next = words[at + 1];
+  if (
+    word === undefined ||
+    next === undefined ||
+    characterCount(next.text) !== 1 ||
+    next.separator !== undefined ||
+    word.separator !== undefined
+  ) {
+    return false;
+  }
+  return (
+    ADDRESS_PREFIXES.has(word.text) &&
+    (next.isProperNoun || ADDRESSED_SURNAMES.has(next.text))
+  );
+}
 
 /**
  * jieba's tags for the two kinds of proper noun 5.1 divides.

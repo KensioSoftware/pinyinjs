@@ -5,14 +5,15 @@ import {
 } from "#test/fixtures/decoder-dictionary.js";
 import {
   assertArrayEquals,
-  assertArrayLength,
+  assertIdentical,
   assertNonNullable,
-  assertUndefined,
 } from "@kensio/smartass";
 import { describe, it } from "vitest";
 
 import type { DecodedWord } from "../decode/word.js";
-import { AABB_REDUPLICATION, ABAB_REDUPLICATION } from "./reduplication.js";
+import { NEUTRAL_TONE } from "../tone/tone.js";
+import { DOUBLED_SYLLABLE } from "./doubled-syllable.js";
+import { AABB_REDUPLICATION } from "./reduplication.js";
 
 /**
  * A decoded word, with the fields the rules read.
@@ -20,14 +21,18 @@ import { AABB_REDUPLICATION, ABAB_REDUPLICATION } from "./reduplication.js";
 function word(
   text: string,
   pinyin: string,
-  flags: { readonly isProperNoun?: boolean; readonly isKnown?: boolean } = {},
+  flags: {
+    readonly isProperNoun?: boolean;
+    readonly isKnown?: boolean;
+    readonly partOfSpeech?: string;
+  } = {},
 ): DecodedWord {
-  const { isProperNoun = false, isKnown = true } = flags;
+  const { isProperNoun = false, isKnown = true, partOfSpeech = "" } = flags;
   return {
     text,
     reading: reading(pinyin),
     isProperNoun,
-    partOfSpeech: "",
+    partOfSpeech,
     isKnown,
   };
 }
@@ -46,48 +51,75 @@ function written(
     .map((result) => `${result.separator ?? ""}${result.text}`);
 }
 
-describe("reduplication hyphens", () => {
+describe("reduplication", () => {
   describe("AABB", () => {
-    it("splits a four-character AABB word into hyphenated halves", () => {
+    it("leaves a four-character AABB word solid", () => {
+      // GB/T 16159-2012 5.4 dropped the hyphen the 1996 edition wrote.
       assertArrayEquals(
         written(AABB_REDUPLICATION, [word("干干净净", "gān gān jìng jìng")]),
-        ["干干", "-净净"],
+        ["干干净净"],
       );
     });
 
-    it("gives each half the reading of its own characters", () => {
-      const [head, tail] = AABB_REDUPLICATION.apply(
-        [word("高高兴兴", "gāo gāo xìng xìng")],
-        dictionary,
-      );
-      assertNonNullable(head);
-      assertNonNullable(tail);
-      assertArrayLength(head.reading, 2);
-      assertArrayLength(tail.reading, 2);
-      assertUndefined(head.separator);
-    });
-
-    it("leaves a word whose halves are the same character alone", () => {
-      // 一一得一 is not two doubled halves, and 丁丁 doubled has no halves to
-      // separate.
-      assertArrayEquals(
-        written(AABB_REDUPLICATION, [word("丁丁丁丁", "dīng dīng dīng dīng")]),
-        ["丁丁丁丁"],
-      );
-    });
-
-    it("leaves a proper noun alone", () => {
-      // 斯斯文文 and 老老少少 carry jieba name tags CC-CEDICT did not veto, and
-      // a name shaped this way is not a reduplication of anything.
+    it("joins an AABB the decode cut through its first half", () => {
       assertArrayEquals(
         written(AABB_REDUPLICATION, [
-          word("斯斯文文", "sī sī wén wén", { isProperNoun: true }),
+          word("来", "lái"),
+          word("来", "lái"),
+          word("往往", "wǎng wǎng"),
         ]),
-        ["斯斯文文"],
+        ["来来往往"],
       );
     });
 
-    it("leaves two decoded words alone, since they are two words", () => {
+    it("joins an AABB the decode cut through both halves", () => {
+      assertArrayEquals(
+        written(AABB_REDUPLICATION, [
+          word("清", "qīng"),
+          word("清楚", "qīng chu"),
+          word("楚", "chǔ"),
+        ]),
+        ["清清楚楚"],
+      );
+    });
+
+    it("keeps the words either side of a joined AABB", () => {
+      assertArrayEquals(
+        written(AABB_REDUPLICATION, [
+          word("他", "tā"),
+          word("说", "shuō"),
+          word("说", "shuō"),
+          word("笑笑", "xiào xiào"),
+          word("的", "de"),
+        ]),
+        ["他", "说说笑笑", "的"],
+      );
+    });
+
+    it("leaves four of the same character alone", () => {
+      // A and B have to differ for there to be two halves.
+      assertArrayEquals(
+        written(AABB_REDUPLICATION, [
+          word("丁", "dīng"),
+          word("丁", "dīng"),
+          word("丁丁", "dīng dīng"),
+        ]),
+        ["丁", "丁", "丁丁"],
+      );
+    });
+
+    it("leaves a run with a proper noun in it alone", () => {
+      assertArrayEquals(
+        written(AABB_REDUPLICATION, [
+          word("斯", "sī", { isProperNoun: true }),
+          word("斯", "sī"),
+          word("文文", "wén wén"),
+        ]),
+        ["斯", "斯", "文文"],
+      );
+    });
+
+    it("leaves two words of two characters alone, since they are two words", () => {
       // 爸爸妈妈 is `bàba māma`, not a reduplication of 爸妈.
       assertArrayEquals(
         written(AABB_REDUPLICATION, [
@@ -98,83 +130,177 @@ describe("reduplication hyphens", () => {
       );
     });
 
-    it("cannot split a reading that is not one syllable per character", () => {
+    it("leaves a reading that is not one syllable per character alone", () => {
       const erhua: DecodedWord = {
-        text: "花花点点",
-        reading: reading("huā huā diǎn"),
+        text: "点点",
+        reading: reading("diǎnr"),
         isProperNoun: false,
         partOfSpeech: "",
         isKnown: true,
       };
-      assertArrayEquals(written(AABB_REDUPLICATION, [erhua]), ["花花点点"]);
+      assertArrayEquals(
+        written(AABB_REDUPLICATION, [
+          word("花", "huā"),
+          word("花", "huā"),
+          erhua,
+        ]),
+        ["花", "花", "点点"],
+      );
     });
 
-    it("leaves a word that is not four characters alone", () => {
+    it("leaves words a hyphen already separates alone", () => {
+      const hyphenated: DecodedWord = {
+        ...word("往往", "wǎng wǎng"),
+        separator: "-",
+      };
       assertArrayEquals(
-        written(AABB_REDUPLICATION, [word("看看", "kàn kan")]),
-        ["看看"],
+        written(AABB_REDUPLICATION, [
+          word("来", "lái"),
+          word("来", "lái"),
+          hyphenated,
+        ]),
+        ["来", "来", "-往往"],
       );
     });
   });
 
-  describe("ABAB", () => {
-    it("hyphenates a repeated two-character word", () => {
-      // 研究研究 is not a dictionary entry, so it arrives as two words.
+  describe("a doubled syllable", () => {
+    it("joins a doubled verb and reads the repeat in the neutral tone", () => {
+      const [doubled] = DOUBLED_SYLLABLE.apply(
+        [
+          word("说", "shuō", { partOfSpeech: "v" }),
+          word("说", "shuō", { partOfSpeech: "v" }),
+        ],
+        dictionary,
+      );
+      assertNonNullable(doubled);
+      assertIdentical(doubled.text, "说说");
       assertArrayEquals(
-        written(ABAB_REDUPLICATION, [
-          word("研究", "yán jiū"),
-          word("研究", "yán jiū"),
-        ]),
-        ["研究", "-研究"],
+        doubled.reading.map((syllable) => syllable.tone),
+        [1, 5],
       );
     });
 
-    it("leaves a repeated single character alone", () => {
-      // 看看 is `kànkan`, written solid with a neutral second syllable.
+    it("joins a doubled measure word and keeps both tones", () => {
+      const [doubled] = DOUBLED_SYLLABLE.apply(
+        [
+          word("条", "tiáo", { partOfSpeech: "q" }),
+          word("条", "tiáo", { partOfSpeech: "q" }),
+        ],
+        dictionary,
+      );
+      assertNonNullable(doubled);
+      assertIdentical(doubled.text, "条条");
       assertArrayEquals(
-        written(ABAB_REDUPLICATION, [word("看", "kàn"), word("看", "kan")]),
-        ["看", "看"],
+        doubled.reading.map((syllable) => syllable.tone),
+        [2, 2],
       );
     });
 
-    it("leaves a repeated proper noun alone", () => {
+    it("leaves a doubled particle or pronoun alone", () => {
       assertArrayEquals(
-        written(ABAB_REDUPLICATION, [
-          word("北京", "běi jīng", { isProperNoun: true }),
-          word("北京", "běi jīng", { isProperNoun: true }),
+        written(DOUBLED_SYLLABLE, [
+          word("的", "de", { partOfSpeech: "uj" }),
+          word("的", "de", { partOfSpeech: "uj" }),
         ]),
-        ["北京", "北京"],
+        ["的", "的"],
       );
     });
 
-    it("leaves a repeat the dictionary never knew alone", () => {
+    it("leaves a doubled verb that takes another verb alone", () => {
       assertArrayEquals(
-        written(ABAB_REDUPLICATION, [
-          word("蹦跶", "bèng da", { isKnown: false }),
-          word("蹦跶", "bèng da", { isKnown: false }),
+        written(DOUBLED_SYLLABLE, [
+          word("是", "shì", { partOfSpeech: "v" }),
+          word("是", "shì", { partOfSpeech: "v" }),
         ]),
-        ["蹦跶", "蹦跶"],
+        ["是", "是"],
       );
     });
 
-    it("leaves two different words alone", () => {
+    it("leaves two digits alone", () => {
+      // 九九 in 一九九八年 is two digits of a year.
       assertArrayEquals(
-        written(ABAB_REDUPLICATION, [
-          word("研究", "yán jiū"),
-          word("问题", "wèn tí"),
+        written(DOUBLED_SYLLABLE, [
+          word("九", "jiǔ", { partOfSpeech: "m" }),
+          word("九", "jiǔ", { partOfSpeech: "m" }),
         ]),
-        ["研究", "问题"],
+        ["九", "九"],
       );
     });
 
-    it("hyphenates each repeat of a word said three times", () => {
+    it("leaves a repeated two-character word as two words", () => {
+      // 研究研究 is `yánjiū yánjiū` (5.4).
       assertArrayEquals(
-        written(ABAB_REDUPLICATION, [
-          word("好久", "hǎo jiǔ"),
-          word("好久", "hǎo jiǔ"),
-          word("好久", "hǎo jiǔ"),
+        written(DOUBLED_SYLLABLE, [
+          word("研究", "yán jiū", { partOfSpeech: "v" }),
+          word("研究", "yán jiū", { partOfSpeech: "v" }),
         ]),
-        ["好久", "-好久", "-好久"],
+        ["研究", "研究"],
+      );
+    });
+
+    it("leaves a doubled proper noun or unknown character alone", () => {
+      assertArrayEquals(
+        written(DOUBLED_SYLLABLE, [
+          word("丁", "dīng", { partOfSpeech: "n", isProperNoun: true }),
+          word("丁", "dīng", { partOfSpeech: "n", isProperNoun: true }),
+          word("㐀", "qiū", { partOfSpeech: "n", isKnown: false }),
+          word("㐀", "qiū", { partOfSpeech: "n", isKnown: false }),
+        ]),
+        ["丁", "丁", "㐀", "㐀"],
+      );
+    });
+
+    it("joins only the first pair of a character said three times", () => {
+      assertArrayEquals(
+        written(DOUBLED_SYLLABLE, [
+          word("好", "hǎo", { partOfSpeech: "a" }),
+          word("好", "hǎo", { partOfSpeech: "a" }),
+          word("好", "hǎo", { partOfSpeech: "a" }),
+        ]),
+        ["好好", "好"],
+      );
+    });
+
+    it("leaves a verb apart from the name part before it", () => {
+      // Given the given name 笑 and then the verb 笑
+      const words = [
+        word("笑", "xiào", { partOfSpeech: "nr", isProperNoun: true }),
+        word("笑", "xiào", { partOfSpeech: "v" }),
+      ];
+
+      // When the rule is applied
+      // Then the two stay separate words
+      assertArrayEquals(written(DOUBLED_SYLLABLE, words), ["笑", "笑"]);
+    });
+
+    it("keeps the tone a caller asserted for the second syllable", () => {
+      // Given 说说 with the second 说 hinted, after one other character
+      const words = [
+        word("我", "wǒ", { partOfSpeech: "r" }),
+        word("说", "shuō", { partOfSpeech: "v" }),
+        word("说", "shuō", { partOfSpeech: "v" }),
+      ];
+      const context = { before: [], after: [], hinted: new Set([2]) };
+
+      // When the rule is applied with and without the hint
+      const hinted = DOUBLED_SYLLABLE.apply(words, dictionary, context);
+      const unhinted = DOUBLED_SYLLABLE.apply(words, dictionary);
+
+      // Then only the unhinted pair reads its second syllable neutral
+      assertArrayEquals(
+        [hinted, unhinted].map((result) => result[1]?.reading[1]?.tone),
+        [1, NEUTRAL_TONE],
+      );
+    });
+
+    it("leaves a different word after a syllable alone", () => {
+      assertArrayEquals(
+        written(DOUBLED_SYLLABLE, [
+          word("看", "kàn", { partOfSpeech: "v" }),
+          word("书", "shū", { partOfSpeech: "n" }),
+        ]),
+        ["看", "书"],
       );
     });
   });

@@ -4,7 +4,7 @@
  * A segment at a time: what the digits say, in what style, and whether the
  * run before it changes either. `text.ts` walks the text and calls these.
  */
-import { toCharacters } from "../script/characters.js";
+import { readNumberWords } from "./read-number-words.js";
 import type { Syllable } from "../syllable/syllable.js";
 import {
   numeralHanzi,
@@ -98,23 +98,6 @@ export function isInFrontOfCount(
 }
 
 /**
- * Where a decimal breaks into words, or undefined where it is not one.
- *
- * The counted part keeps its grouping — 75.5 is `qīshíwǔ diǎn wǔ`, one word for
- * the quantity, which is the same word 75 on its own is — and everything from
- * the 点 onwards is read digit by digit, so the point and each digit after it
- * stand alone: 3.14 is `sān diǎn yī sì`.
- */
-export function decimalWords(hanzi: string): readonly number[] | undefined {
-  const characters = toCharacters(hanzi);
-  const point = characters.indexOf("点");
-  if (point === -1) {
-    return undefined;
-  }
-  return [point, ...characters.slice(point).map(() => 1)];
-}
-
-/**
  * Read one number, with the sign that may follow it.
  */
 export function readNumber(
@@ -138,7 +121,7 @@ export function readNumber(
   }
   // Digits read out one at a time are not a word at all, so there is nothing
   // for a point in them to break up.
-  const words = style === "digits" ? undefined : decimalWords(hanzi);
+  const words = style === "digits" ? undefined : readNumberWords(hanzi);
   return {
     text: digits,
     reading,

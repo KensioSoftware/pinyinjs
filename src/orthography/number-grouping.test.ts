@@ -32,7 +32,9 @@ function regrouped(cut: readonly string[]): string[] {
       isKnown: true,
     };
   });
-  return NUMBER_WORDS.apply(words, dictionary).map((word) => word.text);
+  return NUMBER_WORDS.apply(words, dictionary).map(
+    (word) => `${word.separator ?? ""}${word.text}`,
+  );
 }
 
 describe("numbers in 汉字", () => {
@@ -120,15 +122,16 @@ describe("numbers in 汉字", () => {
     ]);
   });
 
-  it("leaves a rough count as the decode cut it", () => {
+  it("writes a rough count with a hyphen between its numbers", () => {
     // Given two neighbouring numbers, which give a range rather than a year
-    const texts = ["两三年就想掌握法语是很困难的。", "等一两年"];
+    const texts = ["两三年就想掌握法语是很困难的。", "三四天", "五六十个"];
 
     // When each is converted
-    // Then nothing is split into digits
+    // Then the pair takes the hyphen of 6.1.5.4 and is not read as digits
     assertArrayEquals(converted(texts), [
-      "Liǎngsān nián jiù xiǎng zhǎngwò Fǎyǔ shì hěn kùnnan de.",
-      "děng yìliǎng nián",
+      "Liǎng-sān nián jiù xiǎng zhǎngwò Fǎyǔ shì hěn kùnnan de.",
+      "sān-sì tiān",
+      "wǔ-liùshí gè",
     ]);
   });
 
@@ -142,7 +145,11 @@ describe("numbers in 汉字", () => {
       "万一",
       "三月",
     ]);
-    assertArrayEquals(regrouped(["三四:sān sì", "年:nián"]), ["三四", "年"]);
+    assertArrayEquals(regrouped(["三四:sān sì", "年:nián"]), [
+      "三",
+      "-四",
+      "年",
+    ]);
     assertArrayEquals(regrouped(["二:èr", "零:líng", "六年:liù nián"]), [
       "二",
       "零",

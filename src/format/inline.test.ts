@@ -131,7 +131,7 @@ describe("writing readings inline", () => {
   it("leaves a closing quote outside once its opener is closed", () => {
     assertIdentical(
       inline("“银行”北京” is"),
-      "“银行”北京 (“yínháng”Běijīng)” is",
+      "“银行”北京 (“yínháng” Běijīng)” is",
     );
   });
 

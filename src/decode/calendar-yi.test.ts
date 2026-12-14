@@ -63,7 +63,7 @@ describe("一 that names rather than counts", () => {
     assertArrayEquals(converted(texts), [
       "èr líng líng yī nián",
       "yī jiǔ bā liù nián",
-      "jiǔ yī bā",
+      "jiǔ-yī-bā",
     ]);
   });
 
@@ -166,7 +166,7 @@ describe("一 that names rather than counts", () => {
     assertArrayEquals(converted(texts), [
       "yí gè",
       "yì nián",
-      "dì yìbǎi'èrshí jié",
+      "dì yìbǎi èrshí jié",
     ]);
   });
 });

@@ -142,7 +142,6 @@ const HANS: readonly string[] = [
   "水落石出",
   "倾盆大雨",
   "完美无瑕",
-  "层出不穷",
 
   // ── A disyllable with a reduplicated tail: ABCC ────────────
   "小心翼翼",
@@ -160,6 +159,13 @@ const HANS: readonly string[] = [
   "源源不断",
   "息息相关",
   "面面相觑",
+
+  // ── The standard's own examples of 6.1.12.1 and 6.3.3 ──────
+  "水到渠成",
+  "洋洋大观",
+  "平分秋色",
+  "颠三倒四",
+  "朝秦暮楚",
 ];
 
 /**
@@ -276,7 +282,6 @@ const HANT: readonly string[] = [
   "水落石出",
   "傾盆大雨",
   "完美無瑕",
-  "層出不窮",
   "小心翼翼",
   "威風凜凜",
   "忠心耿耿",
@@ -290,6 +295,12 @@ const HANT: readonly string[] = [
   "源源不斷",
   "息息相關",
   "面面相覷",
+
+  "水到渠成",
+  "洋洋大觀",
+  "平分秋色",
+  "顛三倒四",
+  "朝秦暮楚",
 ];
 
 /**

@@ -420,8 +420,8 @@ describe("the parts of a proper name written apart", () => {
     assertArrayEquals(split("上海交通大学"), ["上海", "交通", "大学"]);
   });
 
-  it("leaves a place alone, since the place rule has its own condition", () => {
-    assertArrayEquals(split("丁青县"), ["丁青县"]);
+  it("divides a place of three characters or more from its generic", () => {
+    assertArrayEquals(split("丁青县"), ["丁青", "县"]);
   });
 
   it("needs the word to be a proper noun at all", () => {

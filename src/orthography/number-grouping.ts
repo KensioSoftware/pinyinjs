@@ -6,12 +6,11 @@
  * number as one word (6.1.5) and a month as one word with its 月. A day of the
  * month, a count of weeks and a year are a number and a word after it.
  */
+import { hasHyphen, isKeptWhole } from "./number-units.js";
 import type { DecodedWord } from "../decode/word.js";
 import {
-  ALWAYS_APART,
   asNumber,
   isUnitWord,
-  KEPT_WHOLE,
   type NumberWord,
   wordLengths,
 } from "./number-cut.js";
@@ -76,31 +75,36 @@ function recut(
     return undefined;
   }
   const unit = group.at(-1)?.unit;
-  if (
-    group.length === 1 &&
-    (unit === undefined ||
-      !ALWAYS_APART.has(unit) ||
-      KEPT_WHOLE.has(first.word.text))
-  ) {
-    return undefined;
-  }
   const characters = group.flatMap((number) => [...number.characters]);
   const reading = group.flatMap((number) => [...number.word.reading]);
   const cut = wordLengths(characters, unit);
   if (cut === undefined) {
     return undefined;
   }
+  // A word the dictionary gave whole is kept, unless it ends in a unit that
+  // is always written apart or holds a rough number: 千年 and 十月 stay, and
+  // 十七八 is `shíqī-bā`.
+  if (
+    group.length === 1 &&
+    isKeptWhole(first.word.text, unit) &&
+    !hasHyphen(cut.parts)
+  ) {
+    return undefined;
+  }
   const unitTag = group.at(-1)?.word.partOfSpeech ?? "";
   let at = 0;
-  const words = cut.lengths.map((length, index) => {
+  const words = cut.parts.map((numberPart, index) => {
     const from = at;
-    at += length;
-    return part(
+    at += numberPart.length;
+    const written = part(
       group,
       characters.slice(from, at),
       reading.slice(from, at),
       index === cut.unitAt ? unitTag : "m",
     );
+    return numberPart.isHyphenated
+      ? { ...written, separator: "-" as const }
+      : written;
   });
   const [head, ...rest] = words;
   /* c8 ignore next 3 -- lengths always holds the number */
