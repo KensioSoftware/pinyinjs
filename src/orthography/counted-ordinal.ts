@@ -12,7 +12,7 @@ export const ORDINAL = "第";
  * The characters the number after 第 is written with.
  */
 export const ORDINAL_NUMBERS = new Set(
-  toCharacters("零〇一二三四五六七八九十百千万萬两兩"),
+  toCharacters("零〇一二三四五六七八九十百千万萬亿億两兩"),
 );
 
 /**

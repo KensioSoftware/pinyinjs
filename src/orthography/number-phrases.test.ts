@@ -102,3 +102,29 @@ describe("a noun the dictionary joined to its measure word", () => {
     assertArrayEquals(converted(texts), ["sān gè rén", "shíjǐ gè rén"]);
   });
 });
+
+describe("一 after 之", () => {
+  it("counts the number word it opens after 分之", () => {
+    // Given a hundred per cent, and fractions that end in 一
+    const texts = ["百分之一百", "三分之一", "百分之一"];
+
+    // When each is converted
+    // Then the 一 of 一百 changes its tone and a numerator keeps its own
+    assertArrayEquals(converted(texts), [
+      "bǎi fēn zhī yìbǎi",
+      "sān fēn zhī yī",
+      "bǎi fēn zhī yī",
+    ]);
+  });
+});
+
+describe("an ordinal in the hundreds of millions", () => {
+  it("hyphenates 第 with a number that ends in 亿", () => {
+    // Given the hundred-millionth, in both scripts
+    const texts = ["第一亿个", "第一億個"];
+
+    // When each is converted
+    // Then 亿 is part of the ordinal's number
+    assertArrayEquals(converted(texts), ["dì-yīyì gè", "dì-yīyì gè"]);
+  });
+});

@@ -11,6 +11,7 @@ import {
 import { describe, it } from "vitest";
 
 import type { DecodedWord } from "../decode/word.js";
+import { NEUTRAL_TONE } from "../tone/tone.js";
 import { DOUBLED_SYLLABLE } from "./doubled-syllable.js";
 import { AABB_REDUPLICATION } from "./reduplication.js";
 
@@ -258,6 +259,38 @@ describe("reduplication", () => {
           word("好", "hǎo", { partOfSpeech: "a" }),
         ]),
         ["好好", "好"],
+      );
+    });
+
+    it("leaves a verb apart from the name part before it", () => {
+      // Given the given name 笑 and then the verb 笑
+      const words = [
+        word("笑", "xiào", { partOfSpeech: "nr", isProperNoun: true }),
+        word("笑", "xiào", { partOfSpeech: "v" }),
+      ];
+
+      // When the rule is applied
+      // Then the two stay separate words
+      assertArrayEquals(written(DOUBLED_SYLLABLE, words), ["笑", "笑"]);
+    });
+
+    it("keeps the tone a caller asserted for the second syllable", () => {
+      // Given 说说 with the second 说 hinted, after one other character
+      const words = [
+        word("我", "wǒ", { partOfSpeech: "r" }),
+        word("说", "shuō", { partOfSpeech: "v" }),
+        word("说", "shuō", { partOfSpeech: "v" }),
+      ];
+      const context = { before: [], after: [], hinted: new Set([2]) };
+
+      // When the rule is applied with and without the hint
+      const hinted = DOUBLED_SYLLABLE.apply(words, dictionary, context);
+      const unhinted = DOUBLED_SYLLABLE.apply(words, dictionary);
+
+      // Then only the unhinted pair reads its second syllable neutral
+      assertArrayEquals(
+        [hinted, unhinted].map((result) => result[1]?.reading[1]?.tone),
+        [1, NEUTRAL_TONE],
       );
     });
 

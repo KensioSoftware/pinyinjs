@@ -68,9 +68,9 @@ export function isNamingNumber(
     return false;
   }
   // 之一 is *one of*, and the 一 of 三分之一 a numerator. Neither counts what
-  // follows.
+  // follows. The 一 of 百分之一百 opens the number 一百 and counts its 百.
   if (before === "之") {
-    return true;
+    return !(characters[at - 2] === "分" && PLACE_CHARACTERS.has(after));
   }
   if (NAMED_BY_ONE.has(after)) {
     return before !== "大" && before !== "小";

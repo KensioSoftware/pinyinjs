@@ -7,8 +7,8 @@
  * pairs (打死, 看见, 听懂), and the rest decode as two words.
  */
 import type { DecodedWord } from "../decode/word.js";
-import { toCharacters } from "../script/characters.js";
-import { type GroupingRule, join, splitAt } from "./rule.js";
+import { characterCount, toCharacters } from "../script/characters.js";
+import { type GroupingRule, join } from "./rule.js";
 import { NEUTRAL_TONE, type Tone } from "../tone/tone.js";
 
 /**
@@ -102,10 +102,11 @@ function isComplementOf(word: DecodedWord, verb: DecodedWord): boolean {
 }
 
 /**
- * The complement as it is read: 为 after a verb is `wéi`.
+ * The complement as it is read: 为 after a verb is `wéi`. A reading the
+ * caller asserted is kept.
  */
-function asComplement(word: DecodedWord): DecodedWord {
-  return BECOMING.has(word.text)
+function asComplement(word: DecodedWord, isHinted: boolean): DecodedWord {
+  return BECOMING.has(word.text) && !isHinted
     ? {
         ...word,
         reading: word.reading.map((syllable) => ({
@@ -126,13 +127,20 @@ const RISING_TONE: Tone = 2;
  */
 export const VERB_COMPLEMENTS: GroupingRule = {
   name: "verb-complements",
-  apply: (words) => {
+  apply: (words, _dictionary, context) => {
+    const hinted = context?.hinted ?? new Set<number>();
     const grouped: DecodedWord[] = [];
     let isJoined = false;
+    let offset = 0;
     for (const word of words) {
       const head = grouped.at(-1);
+      const start = offset;
+      offset += characterCount(word.text);
       if (head !== undefined && !isJoined && isComplementOf(word, head)) {
-        grouped[grouped.length - 1] = join(head, asComplement(word));
+        grouped[grouped.length - 1] = join(
+          head,
+          asComplement(word, hinted.has(start)),
+        );
         isJoined = true;
         continue;
       }
@@ -141,36 +149,4 @@ export const VERB_COMPLEMENTS: GroupingRule = {
     }
     return grouped;
   },
-};
-
-/**
- * The durative particle in both scripts.
- */
-const DURATIVE: ReadonlySet<string> = new Set(["着", "著"]);
-
-/**
- * 走着瞧 is `zǒuzhe qiáo` and 看着办 `kànzhe bàn`.
- *
- * The dictionary holds a few phrases of a verb, 着 and a second verb. 6.1.2.1
- * joins 着 to the verb before it, and the verb after is a word of its own. A
- * 着 read `zháo` or `zhuó` is a complement or part of a word (用不着,
- * 不着边际), and is left alone.
- */
-export const DURATIVE_PHRASES: GroupingRule = {
-  name: "durative-phrases",
-  apply: (words) =>
-    words.flatMap((word) => {
-      const characters = toCharacters(word.text);
-      const particle = word.reading[1];
-      if (
-        characters.length !== 3 ||
-        word.reading.length !== 3 ||
-        !DURATIVE.has(characters[1] ?? "") ||
-        particle?.tone !== NEUTRAL_TONE ||
-        particle.final !== "e"
-      ) {
-        return [word];
-      }
-      return splitAt(word, 2) ?? [word];
-    }),
 };

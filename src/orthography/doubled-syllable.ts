@@ -1,6 +1,6 @@
 import type { DecodedWord } from "../decode/word.js";
 import { QUANTITY_CHARACTERS } from "../numerals/characters.js";
-import { toCharacters } from "../script/characters.js";
+import { characterCount, toCharacters } from "../script/characters.js";
 import { NEUTRAL_TONE } from "../tone/tone.js";
 import { type GroupingRule, join } from "./rule.js";
 
@@ -41,6 +41,9 @@ function isSameReading(word: DecodedWord, previous: DecodedWord): boolean {
 
 /**
  * Whether a word is a single syllable that doubles the one before it.
+ *
+ * A name part is left out on either side. The 笑 after the name 王笑 is a verb
+ * of its own.
  */
 function isDoubled(word: DecodedWord, previous: DecodedWord): boolean {
   return (
@@ -51,6 +54,7 @@ function isDoubled(word: DecodedWord, previous: DecodedWord): boolean {
     previous.reading.length === 1 &&
     word.isKnown &&
     !word.isProperNoun &&
+    !previous.isProperNoun &&
     word.separator === undefined &&
     DOUBLING_TAG.test(word.partOfSpeech) &&
     !NEVER_DOUBLED.has(word.text)
@@ -64,15 +68,20 @@ function isDoubled(word: DecodedWord, previous: DecodedWord): boolean {
  * already (人人, 看看, 个个). The rest decode as the same character twice. A
  * doubled verb reads its second syllable in the neutral tone, as 看看
  * `kànkan` does, and the other classes keep both tones (`dàdà`, `tiáotiáo`).
+ * A second syllable whose reading the caller asserted keeps its tone.
  *
  * A doubled two-syllable word is two words (`yánjiū yánjiū`), which is how
  * the decode leaves it.
  */
 export const DOUBLED_SYLLABLE: GroupingRule = {
   name: "doubled-syllable",
-  apply: (words) => {
+  apply: (words, _dictionary, context) => {
+    const hinted = context?.hinted ?? new Set<number>();
     const grouped: DecodedWord[] = [];
+    let offset = 0;
     for (const word of words) {
+      const start = offset;
+      offset += characterCount(word.text);
       const head = grouped.at(-1);
       const before = grouped.at(-2);
       if (
@@ -83,8 +92,8 @@ export const DOUBLED_SYLLABLE: GroupingRule = {
         grouped.push(word);
         continue;
       }
-      const isVerb = word.partOfSpeech.startsWith("v");
-      const repeated: DecodedWord = isVerb
+      const isNeutral = word.partOfSpeech.startsWith("v") && !hinted.has(start);
+      const repeated: DecodedWord = isNeutral
         ? {
             ...word,
             reading: word.reading.map((syllable) => ({

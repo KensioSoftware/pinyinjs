@@ -9,7 +9,7 @@
  */
 import type { DecodedWord } from "../decode/word.js";
 import type { Dictionary } from "../dictionary/dictionary.js";
-import { toCharacters } from "../script/characters.js";
+import { characterCount, toCharacters } from "../script/characters.js";
 import { readSyllable, type Syllable } from "../syllable/syllable.js";
 import {
   NAME_READINGS,
@@ -52,13 +52,15 @@ function chainLengthAt(words: readonly DecodedWord[], from: number): number {
 }
 
 /**
- * The syllable an abbreviated name is read with.
+ * The syllable an abbreviated name is read with. A reading the caller
+ * asserted is kept.
  */
 function nameReading(
   character: string,
   decoded: Syllable | undefined,
+  isHinted: boolean,
 ): readonly Syllable[] {
-  const listed = NAME_READINGS.get(character);
+  const listed = isHinted ? undefined : NAME_READINGS.get(character);
   const syllable = listed === undefined ? decoded : readSyllable(listed);
   return syllable === undefined ? [] : [syllable];
 }
@@ -66,14 +68,17 @@ function nameReading(
 /**
  * The names of a chain, one word each with a hyphen between them.
  */
-function chainOf(covered: readonly DecodedWord[]): readonly DecodedWord[] {
+function chainOf(
+  covered: readonly DecodedWord[],
+  isHinted: (position: number) => boolean,
+): readonly DecodedWord[] {
   const characters = covered.flatMap((word) => toCharacters(word.text));
   const reading = covered.flatMap((word) => [...word.reading]);
   const separator = covered[0]?.separator;
   return characters.map((character, at) => {
     const name: DecodedWord = {
       text: character,
-      reading: nameReading(character, reading[at]),
+      reading: nameReading(character, reading[at], isHinted(at)),
       isProperNoun: true,
       partOfSpeech: "ns",
       isKnown: true,
@@ -91,16 +96,18 @@ function chainOf(covered: readonly DecodedWord[]): readonly DecodedWord[] {
  * Two to four abbreviated names in a row, then a route or a region. Each name
  * takes a capital and a hyphen, and so does each word of the generic: it is
  * part of the name of the road.
+ *
+ * A name whose reading the caller asserted keeps that reading and still takes
+ * its capital and hyphen, as a hinted word of
+ * {@link import("./listed-names.js").LISTED_NAME} does.
  */
 export const ABBREVIATION_CHAINS: GroupingRule = {
   name: "abbreviation-chains",
   apply: (words, _dictionary: Dictionary, context) => {
     const hinted = context?.hinted ?? new Set<number>();
-    if (hinted.size > 0) {
-      return words;
-    }
     const grouped: DecodedWord[] = [];
     let at = 0;
+    let offset = 0;
     while (at < words.length) {
       const length = chainLengthAt(words, at);
       if (length === 0) {
@@ -108,11 +115,17 @@ export const ABBREVIATION_CHAINS: GroupingRule = {
         /* c8 ignore next 3 -- at is inside words */
         if (word !== undefined) {
           grouped.push(word);
+          offset += characterCount(word.text);
         }
         at += 1;
         continue;
       }
-      grouped.push(...chainOf(words.slice(at, at + length)));
+      const start = offset;
+      const chain = chainOf(words.slice(at, at + length), (position) =>
+        hinted.has(start + position),
+      );
+      grouped.push(...chain);
+      offset += chain.length;
       at += length;
       while (ROUTE_GENERICS.has(words[at]?.text ?? "")) {
         const generic = words[at];
@@ -121,6 +134,7 @@ export const ABBREVIATION_CHAINS: GroupingRule = {
           break;
         }
         grouped.push({ ...generic, isProperNoun: true });
+        offset += characterCount(generic.text);
         at += 1;
       }
     }

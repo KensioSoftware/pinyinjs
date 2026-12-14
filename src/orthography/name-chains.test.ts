@@ -64,6 +64,28 @@ describe("a chain of abbreviated names", () => {
     ]);
   });
 
+  it("keeps the chain when another word of the run is hinted", () => {
+    // Given a railway followed by a pronoun whose reading is asserted
+    const hints = [{ at: 3, reading: "tā" }];
+
+    // When the text is converted
+    const pinyin = convert(dictionary, "京藏线他", { readings: hints });
+
+    // Then the railway still takes its hyphen and capitals
+    assertArrayEquals([pinyin], ["Jīng-Zàng Xiàn tā"]);
+  });
+
+  it("keeps a reading asserted for a name of the chain", () => {
+    // Given a hint that reads the 藏 of a railway as cáng
+    const hints = [{ at: 1, reading: "cáng" }];
+
+    // When the text is converted
+    const pinyin = convert(dictionary, "京藏线", { readings: hints });
+
+    // Then the chain is formatted around the asserted reading
+    assertArrayEquals([pinyin], ["Jīng-Cáng Xiàn"]);
+  });
+
   it("hyphenates the abbreviations inside a dictionary name", () => {
     // Given a plateau named by two provinces
     const texts = ["青藏高原"];

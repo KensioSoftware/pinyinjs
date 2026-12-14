@@ -75,6 +75,27 @@ describe("的 and 地 after a phrase", () => {
   });
 });
 
+describe("a complement whose reading is asserted", () => {
+  it("keeps the reading a caller gave 为", () => {
+    // Given 选为 with and without a hint for 为
+    const text = "选为代表";
+
+    // When each is converted
+    const pinyin = [
+      convert(dictionary, text),
+      convert(dictionary, text, { readings: { 为: "wèi" } }),
+      convert(dictionary, text, { readings: [{ at: 1, reading: "wèi" }] }),
+    ];
+
+    // Then only the unhinted 为 is rewritten as wéi
+    assertArrayEquals(pinyin, [
+      "xuǎnwéi dàibiǎo",
+      "xuǎnwèi dàibiǎo",
+      "xuǎnwèi dàibiǎo",
+    ]);
+  });
+});
+
 describe("aspect particles after another particle", () => {
   it("attaches 了 to a two-syllable word tagged as a preposition", () => {
     // Given 通过, which jieba tags a preposition
