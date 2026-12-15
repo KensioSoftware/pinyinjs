@@ -1,7 +1,6 @@
 export { isFrequencyRanked } from "./unihan-readings.js";
 import { rankReadings, readFieldValue } from "./unihan-readings.js";
 /**
-import { fieldOrder, isFrequencyRanked, rankReadings, readFieldValue } from "./unihan-readings.js";
  * What the Unihan database knows about one character's readings.
  */
 export interface UnihanReadings {

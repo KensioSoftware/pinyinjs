@@ -12,8 +12,6 @@ import {
 
 const READING_WITH_COUNT = /^(.+)\((\d+)\)$/u;
 /**
-
-/**
  * Pull the readings out of one field's value.
  *
  * The fields do not share a syntax: `kHanyuPinlu` writes `de(5096) dé(1496)`,
