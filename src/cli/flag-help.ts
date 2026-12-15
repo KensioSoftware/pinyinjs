@@ -20,6 +20,7 @@ export const FLAG_HELP = new Map<string, string>([
   ["third-tone", "write third-tone sandhi: nǐ hǎo becomes ní hǎo"],
   ["sandhi", "write 一 and 不 sandhi: bù shì becomes bú shì"],
   ["toneless-bu", "words (default), phrases, all or never"],
+  ["toned-localisers", "keep the tone of 里 and 面: hé li becomes hé lǐ"],
   [
     "no-sandhi",
     "leave 一 and 不 sandhi unwritten, the default (see --toneless-bu)",

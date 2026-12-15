@@ -287,7 +287,7 @@ describe("a surname the words around it mark as a name", () => {
       "Wǒmen wǎng dōng zǒu.",
       "Dàyàn wǎng nán fēiqù.",
       "Zhè tiáo jiāng hěn cháng.",
-      "Yú zài chí lǐ yóu.",
+      "Yú zài chí li yóu.",
     ]);
   });
 });

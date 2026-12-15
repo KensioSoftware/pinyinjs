@@ -674,7 +674,7 @@ describe("the examples in docs/", () => {
       );
       assertIdentical(
         convert(dictionary, "汤里放点葱会更香"),
-        "tāng lǐ fàng diǎn cōng huì gèng xiāng",
+        "tāng li fàng diǎn cōng huì gèng xiāng",
       );
       assertIdentical(
         convert(dictionary, "我到家给你打电话"),
@@ -870,7 +870,7 @@ describe("the examples in docs/", () => {
         "Wǒ de gēgemen zài shù xià.",
       );
       // The character in front of the 的 belongs to the word ending there.
-      assertIdentical(convert(dictionary, "上面的解释"), "shàngmiàn de jiěshì");
+      assertIdentical(convert(dictionary, "上面的解释"), "shàngmian de jiěshì");
     });
 
     it("keeps a counted 量词 out of the word behind it", () => {
@@ -1107,7 +1107,7 @@ describe("the examples in docs/", () => {
     });
 
     it("keeps 儿 off its own where the 儿化 is attested", () => {
-      assertIdentical(convert(dictionary, "那边儿"), "nà biānr");
+      assertIdentical(convert(dictionary, "那边儿"), "nàbiānr");
       assertIdentical(convert(dictionary, "女儿"), "nǚ'ér");
     });
 
@@ -1541,6 +1541,69 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "选为"), "xuǎnwéi");
       assertIdentical(convert(dictionary, "走着瞧"), "zǒuzhe qiáo");
       assertIdentical(convert(dictionary, "慢慢地走"), "mànmàn de zǒu");
+      assertIdentical(convert(dictionary, "改写为"), "gǎixiě wéi");
+      assertIdentical(convert(dictionary, "快点儿"), "kuài diǎnr");
+      assertIdentical(convert(dictionary, "理过三次发"), "lǐguo sān cì fà");
+    });
+
+    it("writes the rough numbers and the doubled word the page shows", () => {
+      assertIdentical(convert(dictionary, "一百多个"), "yībǎi duō gè");
+      assertIdentical(convert(dictionary, "三十多年"), "sānshí duō nián");
+      assertIdentical(convert(dictionary, "十多个人"), "shí duō gè rén");
+      assertIdentical(convert(dictionary, "几个人"), "jǐ gè rén");
+      assertIdentical(convert(dictionary, "多年以来"), "duōnián yǐlái");
+      assertIdentical(convert(dictionary, "漂漂亮亮"), "piàopiàoliàngliàng");
+      assertIdentical(convert(dictionary, "一二·九"), "yī-èr-jiǔ");
+    });
+
+    it("writes the set phrases, prefixes and suffixes the page shows", () => {
+      assertIdentical(convert(dictionary, "为人民服务"), "wèi rénmín fúwù");
+      assertIdentical(
+        convert(dictionary, "团结就是力量"),
+        "tuánjié jiùshì lìliang",
+      );
+      assertIdentical(convert(dictionary, "一个接一个"), "yī gè jiē yī gè");
+      assertIdentical(convert(dictionary, "布尔什维克"), "bù'ěrshíwéikè");
+      assertIdentical(convert(dictionary, "乐观主义者"), "lèguānzhǔyìzhě");
+      assertIdentical(
+        convert(dictionary, "大规模杀伤性武器"),
+        "dàguīmó shāshāng xìng wǔqì",
+      );
+      assertIdentical(convert(dictionary, "副总工程师"), "fùzǒnggōngchéngshī");
+      assertIdentical(convert(dictionary, "非业务人员"), "fēiyèwù rényuán");
+      assertIdentical(convert(dictionary, "反弹道导弹"), "fǎndàndào dǎodàn");
+      assertIdentical(convert(dictionary, "鱼腥草素"), "yúxīngcǎosù");
+      assertIdentical(convert(dictionary, "脚印儿"), "jiǎoyìnr");
+      assertIdentical(convert(dictionary, "一副手套"), "yī fù shǒutào");
+      assertIdentical(convert(dictionary, "拖拉机手"), "tuōlājī shǒu");
+    });
+
+    it("reads the interjections the page shows", () => {
+      assertIdentical(convert(dictionary, "啊"), "ā");
+      assertIdentical(convert(dictionary, "啊！真美！"), "À! Zhēn měi!");
+      assertIdentical(convert(dictionary, "啊？你说什么"), "Á? Nǐ shuō shénme");
+      assertIdentical(
+        convert(dictionary, "嗯，你说什么？"),
+        "Ńg, nǐ shuō shénme?",
+      );
+      assertIdentical(
+        convert(dictionary, "哼，走着瞧吧！"),
+        "Hng, zǒuzhe qiáo ba!",
+      );
+      assertIdentical(convert(dictionary, "好啊！"), "Hǎo a!");
+    });
+
+    it("writes the 方位词 the page shows without a tone", () => {
+      assertIdentical(convert(dictionary, "河里"), "hé li");
+      assertIdentical(convert(dictionary, "火车上面"), "huǒchē shàngmian");
+      assertIdentical(convert(dictionary, "河里面"), "hé lǐmian");
+      assertIdentical(
+        convert(dictionary, "河里面", { tonelessLocalisers: false }),
+        "hé lǐmiàn",
+      );
+      assertIdentical(convert(dictionary, "三里路"), "sān lǐ lù");
+      assertIdentical(convert(dictionary, "这里"), "zhèlǐ");
+      assertIdentical(convert(dictionary, "山上"), "shānshàng");
     });
 
     it("writes the abbreviations and long names the page shows", () => {

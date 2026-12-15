@@ -6,6 +6,7 @@ import {
   startsBySentenceEnding,
 } from "../orthography/capitals.js";
 import type { GroupingContext } from "../orthography/rule.js";
+import { toCharacters } from "../script/characters.js";
 import { glossContext } from "./glosses.js";
 import type { ResolvedHints } from "./hints.js";
 import { hintedIn, wordsOf } from "./run-words.js";
@@ -32,6 +33,8 @@ function groupingContext(
     endsClause:
       endsSentenceAfter(runs, at) ||
       startsByClauseEnding(runs[at + 1]?.text ?? ""),
+    markBefore: toCharacters((runs[at - 1]?.text ?? "").trimEnd()).at(-1) ?? "",
+    markAfter: toCharacters((runs[at + 1]?.text ?? "").trimStart())[0] ?? "",
   };
 }
 

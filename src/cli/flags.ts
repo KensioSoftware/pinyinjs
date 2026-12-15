@@ -29,6 +29,7 @@ export const FLAGS = {
   "third-tone": { type: "boolean" },
   sandhi: { type: "boolean" },
   "toneless-bu": { type: "string" },
+  "toned-localisers": { type: "boolean" },
   "no-sandhi": { type: "boolean" },
   tones: { type: "string" },
   "require-tones": { type: "boolean" },
@@ -98,6 +99,7 @@ export const CONVERT_FLAGS: readonly FlagName[] = [
   "sandhi",
   "no-sandhi",
   "toneless-bu",
+  "toned-localisers",
 ];
 
 /**

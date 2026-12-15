@@ -13,6 +13,7 @@ import {
   wordEndingAt,
   wordsEndingAt,
 } from "./rules.js";
+import { headsSeparatedCompound } from "./split-infix.js";
 
 /**
  * The two characters the experiential marker is written with.
@@ -174,13 +175,19 @@ function carriesGuo(context: EdgeContext, edge: EdgeContext["edge"]): boolean {
  * one cause accounts for most of them. jieba's tags are keyed on 简体, so 聽
  * and 讀 carry no tag at all and 說, 來, 問 and 學 come back `zg`. That gap is
  * not this rule's to close.
+ *
+ * A 过 inside a 离合词 is the marker whatever the head is tagged. 理过三次发
+ * parts 理发 around it, and jieba tags 理 a noun (see
+ * {@link headsSeparatedCompound}).
  */
 export const EXPERIENTIAL_GUO: EdgeRule = {
   name: "experiential-guo",
   verdictFor: (context: EdgeContext) => {
     const { edge } = context;
     if (MARKER.has(edge.text)) {
-      return isGuo(edge.reading[0]) && isVerbEndingAt(context, edge.from)
+      return isGuo(edge.reading[0]) &&
+        (isVerbEndingAt(context, edge.from) ||
+          headsSeparatedCompound(context, edge.from - 1))
         ? "force"
         : "keep";
     }

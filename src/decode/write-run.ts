@@ -8,11 +8,13 @@
 import type { Dictionary } from "../dictionary/dictionary.js";
 import type { Locale } from "../script/script.js";
 import { charactersPerSyllable, groupingOf } from "./sandhi-input.js";
-import { neutraliseBu, type TonelessBu } from "./neutral-bu.js";
-import { applySandhi, type SandhiOptions, writtenSandhi } from "./sandhi.js";
+import { neutraliseBu } from "./neutral-bu.js";
+import { neutraliseLocalisers } from "./neutral-localisers.js";
+import { applySandhi, writtenSandhi } from "./sandhi.js";
 import type { ScoredWord } from "./word.js";
 import {
   type ConvertedPiece,
+  type ConvertOptions,
   plainPiece,
   readingFor,
   writeWord,
@@ -27,9 +29,12 @@ export function writeRun(
   words: readonly ScoredWord[],
   locale: Locale,
   written: Written,
-  sandhi: SandhiOptions | undefined,
-  tonelessBu: TonelessBu = "words",
+  options: Pick<
+    ConvertOptions,
+    "sandhi" | "tonelessBu" | "tonelessLocalisers"
+  > = {},
 ): readonly ConvertedPiece[] {
+  const { sandhi, tonelessBu = "words", tonelessLocalisers = true } = options;
   // Sandhi runs across the whole run rather than within a word, since 不 in one
   // word assimilates to the tone starting the next, and what it needs beyond
   // the syllables is in `sandhi-input.ts`.
@@ -38,12 +43,12 @@ export function writeRun(
   );
   // 不 loses its tone in a potential complement, which only the words around
   // it can say, so it is settled before sandhi would read it as `bù`.
-  const readings = neutraliseBu(
-    dictionary,
-    words.map((scored) => scored.word),
-    read,
+  const decoded = words.map((scored) => scored.word);
+  const readings = neutraliseLocalisers(
+    decoded,
+    neutraliseBu(dictionary, decoded, read, locale, tonelessBu),
     locale,
-    tonelessBu,
+    tonelessLocalisers,
   );
   const flattened = applySandhi(
     readings.flat(),

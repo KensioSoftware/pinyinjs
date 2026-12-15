@@ -64,6 +64,7 @@ export function convertOptions(flags: Flags): ConvertOptions {
 
   return {
     ...(tonelessBu !== undefined && { tonelessBu }),
+    ...(flags["toned-localisers"] === true && { tonelessLocalisers: false }),
     ...(flags["keep-numbers"] === true && { numbers: "keep" as const }),
     ...(notation !== undefined && { notation }),
     ...(locale !== undefined && { locale }),

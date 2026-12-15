@@ -9,7 +9,13 @@
 import type { DecodedWord } from "../decode/word.js";
 import { characterCount, toCharacters } from "../script/characters.js";
 import { type GroupingRule, join } from "./rule.js";
-import { NEUTRAL_TONE, type Tone } from "../tone/tone.js";
+import { NEUTRAL_TONE } from "../tone/tone.js";
+import {
+  asComplement,
+  BECOMING,
+  BECOMING_VERBS,
+  completesLongVerb,
+} from "./wei-complement.js";
 
 /**
  * jieba's verb tag and the catch-all tag it gives many verbs (选, 穿).
@@ -55,16 +61,6 @@ const MOVING_VERBS: ReadonlySet<string> = new Set(
   ),
 );
 
-/**
- * The verbs 为 follows as a complement, read `wéi`: 选为 *elect as*, 化为
- * *turn into*.
- */
-const BECOMING_VERBS: ReadonlySet<string> = new Set(
-  toCharacters(
-    "选選化评評定改升译譯封转轉誉譽贬貶列视視称稱变變分立判命尊拜推聘降并併合划劃折写寫读讀",
-  ),
-);
-
 const DIRECTIONS: ReadonlySet<string> = new Set(toCharacters("来來去"));
 
 /**
@@ -76,7 +72,6 @@ const DIRECTIONS: ReadonlySet<string> = new Set(toCharacters("来來去"));
  */
 const PERFECTED_DIRECTIONS: ReadonlySet<string> = new Set(toCharacters("上下"));
 const PERFECTIVE = "了";
-const BECOMING: ReadonlySet<string> = new Set(toCharacters("为為"));
 
 /**
  * Whether a word is a single character read as a single syllable.
@@ -123,28 +118,11 @@ function isComplementOf(
 }
 
 /**
- * The complement as it is read: 为 after a verb is `wéi`. A reading the
- * caller asserted is kept.
- */
-function asComplement(word: DecodedWord, isHinted: boolean): DecodedWord {
-  return BECOMING.has(word.text) && !isHinted
-    ? {
-        ...word,
-        reading: word.reading.map((syllable) => ({
-          ...syllable,
-          tone: RISING_TONE,
-        })),
-      }
-    : word;
-}
-
-const RISING_TONE: Tone = 2;
-
-/**
  * 搞坏 is `gǎohuài`, 走来 `zǒulái` and 选为 `xuǎnwéi`.
  *
  * Only two single syllables are joined, and only once: the verb has to stand
- * as a word of its own, so 吃完 takes no third syllable.
+ * as a word of its own, so 吃完 takes no third syllable. A 为 after a longer
+ * verb is read `wéi` and left apart (see {@link completesLongVerb}).
  */
 export const VERB_COMPLEMENTS: GroupingRule = {
   name: "verb-complements",
@@ -169,7 +147,11 @@ export const VERB_COMPLEMENTS: GroupingRule = {
         isJoined = true;
         continue;
       }
-      grouped.push(word);
+      grouped.push(
+        head !== undefined && completesLongVerb(word, head)
+          ? asComplement(word, hinted.has(start))
+          : word,
+      );
       isJoined = false;
     }
     return grouped;

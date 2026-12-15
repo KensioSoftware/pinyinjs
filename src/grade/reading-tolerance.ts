@@ -14,11 +14,11 @@ import {
 } from "../decode/convert.js";
 import type { Dictionary } from "../dictionary/dictionary.js";
 import { READING_CHARGE } from "../decode/lattice.js";
-import type { TonelessBu } from "../decode/neutral-bu.js";
 import type { SandhiOptions } from "../decode/sandhi.js";
 import { toCharacters } from "../script/characters.js";
 import { type Syllable, writeSyllableSpelling } from "../syllable/syllable.js";
 import type { Tone } from "../tone/tone.js";
+import { oppositeToneless } from "./opposite-toneless.js";
 import {
   type ReadingPiece,
   type ReadingSyllable,
@@ -97,27 +97,14 @@ export function acceptedReadings(
 }
 
 /**
- * The setting that leaves toneless every 不 another gives a tone, and gives a
- * tone to every 不 the other leaves toneless.
- *
- * 对不起 is right as `duìbuqǐ` and as `duìbùqǐ`, and 睡不着 as `shuì bu zháo`
- * and as `shuì bù zháo`, whichever a conversion writes.
- */
-const OPPOSITE_BU: Readonly<Record<TonelessBu, TonelessBu>> = {
-  words: "phrases",
-  phrases: "words",
-  all: "never",
-  never: "all",
-};
-
-/**
  * The same text converted four ways, one for each source of tolerance.
  *
  * The first is the answer itself, with the confidence report beside it. The
  * second is the other corner of the sandhi square, which is where the second
  * form of every tone comes from. The third keeps the caller's sandhi and
  * swaps which 不 are toneless, which is where `bù` comes from for a 不 the
- * first writes `bu` and the second `bú` (忍不住). The fourth is the same text written under the
+ * first writes `bu` and the second `bú` (忍不住). The second and third also swap
+ * whether a 方位词 is toneless, so 河里 is right as `hé li` and as `hé lǐ`. The fourth is the same text written under the
  * other spacing convention, which is where a boundary's tolerance comes from:
  * 分词连写 is what puts 了 on its verb and separates 市 from 南京, and a learner
  * who wrote the words the dictionary knows instead — `tā kàn le`, `Nánjīngshì`
@@ -144,13 +131,13 @@ export function readingsEachWay(
       convertPiecesUnscored(dictionary, text, {
         ...options,
         sandhi: oppositeSandhi(options.sandhi),
-        tonelessBu: OPPOSITE_BU[options.tonelessBu ?? "words"],
+        ...oppositeToneless(options),
       }),
     ),
     toned: readingSyllables(
       convertPiecesUnscored(dictionary, text, {
         ...options,
-        tonelessBu: OPPOSITE_BU[options.tonelessBu ?? "words"],
+        ...oppositeToneless(options),
       }),
     ),
     spaced: readingSyllables(

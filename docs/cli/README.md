@@ -297,6 +297,7 @@ These conversion flags apply to `convert`, `html`, `annotate`, `inline`,
 | `--third-tone`          | `sandhi: { thirdTone: true }` |
 | `--sandhi`              | `sandhi: { yiBu: true }`      |
 | `--toneless-bu <which>` | `tonelessBu`                  |
+| `--toned-localisers`    | `tonelessLocalisers: false`   |
 | `--no-sandhi`           | `sandhi: { yiBu: false }`     |
 
 Additional flags depend on the command:

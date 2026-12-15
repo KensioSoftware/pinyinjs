@@ -6,17 +6,18 @@ Pass a `ConvertOptions` object as the third argument to `convert`, `convertPiece
 convert(dictionary, text, { notation: "numbers", capitals: "none" });
 ```
 
-| Option        | Default                             | Values                                            |
-| ------------- | ----------------------------------- | ------------------------------------------------- |
-| `locale`      | `"zh-CN"`                           | `"zh-CN"`, `"zh-TW"`                              |
-| `notation`    | `"marks"`                           | `"marks"`, `"numbers"`, `"superscript"`, `"none"` |
-| `apostrophe`  | `"always"`                          | `"always"`, `"standard"`, `"never"`               |
-| `capitals`    | `"auto"`                            | `"auto"`, `"proper"`, `"none"`                    |
-| `punctuation` | `"latin"`                           | `"latin"`, `"keep"`                               |
-| `grouping`    | `true`                              | `false` turns off GB/T 16159 word spacing         |
-| `numbers`     | `"read"`                            | `"keep"` leaves every digit as it was written     |
-| `sandhi`      | `{ yiBu: false, thirdTone: false }` | `{ yiBu?: boolean; thirdTone?: boolean }`         |
-| `tonelessBu`  | `"words"`                           | `"words"`, `"phrases"`, `"all"`, `"never"`        |
+| Option               | Default                             | Values                                            |
+| -------------------- | ----------------------------------- | ------------------------------------------------- |
+| `locale`             | `"zh-CN"`                           | `"zh-CN"`, `"zh-TW"`                              |
+| `notation`           | `"marks"`                           | `"marks"`, `"numbers"`, `"superscript"`, `"none"` |
+| `apostrophe`         | `"always"`                          | `"always"`, `"standard"`, `"never"`               |
+| `capitals`           | `"auto"`                            | `"auto"`, `"proper"`, `"none"`                    |
+| `punctuation`        | `"latin"`                           | `"latin"`, `"keep"`                               |
+| `grouping`           | `true`                              | `false` turns off GB/T 16159 word spacing         |
+| `numbers`            | `"read"`                            | `"keep"` leaves every digit as it was written     |
+| `sandhi`             | `{ yiBu: false, thirdTone: false }` | `{ yiBu?: boolean; thirdTone?: boolean }`         |
+| `tonelessBu`         | `"words"`                           | `"words"`, `"phrases"`, `"all"`, `"never"`        |
+| `tonelessLocalisers` | `true`                              | `false` keeps the tone of 里 and 面               |
 
 `convertToHtml` also accepts HTML-specific options. See [HTML output](../html/#options).
 
@@ -151,6 +152,8 @@ Third-tone sandhi is off by default. Written pinyin normally retains the underly
 Settings are merged with the defaults. For example, `{ thirdTone: true }` leaves `yiBu` disabled.
 
 `tonelessBu` chooses which 不 are written without a tone. The default, `"words"`, follows GB/T 16159-2012: 对不起 is `duìbuqǐ` and 睡不着 is `shuì bù zháo`. `"all"` writes `shuì bu zháo` as well, `"phrases"` only that one, and `"never"` keeps `bù` in both. See [不 without a tone](../sandhi/#toneless-bu).
+
+`tonelessLocalisers` writes 里 after a noun and the 面 of a 方位词 without a tone, as GB/T 16159-2012 prints 河里 `hé li` and 上面 `shàngmian`. `false` keeps the dictionary's tones (`hé lǐ`, `shàngmiàn`). See [toneless 方位词](../orthography/#toneless-方位词).
 
 <!-- card
 ```ts

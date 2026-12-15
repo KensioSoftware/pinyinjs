@@ -180,7 +180,7 @@ typed rules over the lattice and never a tweak to the output:
 ```ts
 convert(dictionary, "我得走了"); // "wǒ děi zǒule", modal 得
 convert(dictionary, "他跑得很快"); // "tā pǎo de hěn kuài", the particle
-convert(dictionary, "那边儿"); // "nà biānr", 儿 does not stand on its own
+convert(dictionary, "那边儿"); // "nàbiānr", 儿 does not stand on its own
 ```
 
 See [converting](docs/converting/#rules-where-the-cost-model-cannot-reach).
@@ -191,17 +191,18 @@ See [converting](docs/converting/#rules-where-the-cost-model-cannot-reach).
 convert(dictionary, text, { notation: "numbers", capitals: "none" });
 ```
 
-| Option        | Default                             | Values                                            |
-| ------------- | ----------------------------------- | ------------------------------------------------- |
-| `locale`      | `"zh-CN"`                           | `"zh-CN"`, `"zh-TW"`                              |
-| `notation`    | `"marks"`                           | `"marks"`, `"numbers"`, `"superscript"`, `"none"` |
-| `apostrophe`  | `"always"`                          | `"always"`, `"standard"`, `"never"`               |
-| `capitals`    | `"auto"`                            | `"auto"`, `"proper"`, `"none"`                    |
-| `punctuation` | `"latin"`                           | `"latin"`, `"keep"`                               |
-| `grouping`    | `true`                              | `false` turns off GB/T 16159 word spacing         |
-| `numbers`     | `"read"`                            | `"keep"` leaves every digit as it was written     |
-| `sandhi`      | `{ yiBu: false, thirdTone: false }` | `{ yiBu?: boolean; thirdTone?: boolean }`         |
-| `tonelessBu`  | `"words"`                           | `"words"`, `"phrases"`, `"all"`, `"never"`        |
+| Option               | Default                             | Values                                            |
+| -------------------- | ----------------------------------- | ------------------------------------------------- |
+| `locale`             | `"zh-CN"`                           | `"zh-CN"`, `"zh-TW"`                              |
+| `notation`           | `"marks"`                           | `"marks"`, `"numbers"`, `"superscript"`, `"none"` |
+| `apostrophe`         | `"always"`                          | `"always"`, `"standard"`, `"never"`               |
+| `capitals`           | `"auto"`                            | `"auto"`, `"proper"`, `"none"`                    |
+| `punctuation`        | `"latin"`                           | `"latin"`, `"keep"`                               |
+| `grouping`           | `true`                              | `false` turns off GB/T 16159 word spacing         |
+| `numbers`            | `"read"`                            | `"keep"` leaves every digit as it was written     |
+| `sandhi`             | `{ yiBu: false, thirdTone: false }` | `{ yiBu?: boolean; thirdTone?: boolean }`         |
+| `tonelessBu`         | `"words"`                           | `"words"`, `"phrases"`, `"all"`, `"never"`        |
+| `tonelessLocalisers` | `true`                              | `false` keeps the tone of 里 and 面               |
 
 ```ts
 convert(dictionary, "垃圾"); // "lājī"
