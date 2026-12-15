@@ -21,6 +21,11 @@ plugins:
   # So the ladder is: patch automatically, minor by checkbox, major by hand
   # with scripts/sh/publish.sh and never from this workflow at all.
   #
+  # The workflow has a second checkbox that releases a breaking change as a
+  # minor. It rewrites the `release: major` line below to `release: minor`
+  # before this file is read, and it looks for that line exactly as it is
+  # indented here. See the step in .github/workflows/release.yml.
+  #
   # The breaking rule has to come first and has to be here. Without it the
   # feat rule below matches "feat!: …" too, and a breaking change would go out
   # as a patch — worse than any of this, because it would be silent. With it,
@@ -111,9 +116,10 @@ plugins:
   # verifyReleaseCmd refuses a major, after the version is worked out and
   # before anything is published, because a breaking change is a decision about
   # what consumers have to rewrite, made by a person publishing by hand rather
-  # than by a marker in a subject line. Mapping them down to a minor was
-  # rejected, since it would put a false version number against a genuinely
-  # breaking change.
+  # than by a marker in a subject line. Mapping them down to a minor as a
+  # rule was rejected, since it would put a false version number against a
+  # genuinely breaking change. The workflow's breaking-as-minor checkbox does
+  # it for one run, on a person's say-so.
   #
   # It used to refuse a second thing — a release with nothing written under
   # `## Unreleased` — which no longer has anything to refuse: every commit that

@@ -43,6 +43,13 @@ on:
           what everything releasable defaults to.
         type: boolean
         default: false
+      breaking-as-minor:
+        description: >-
+          Release breaking changes as a minor version. Leave unticked and
+          a breaking change fails the run, to be published by hand as a
+          major.
+        type: boolean
+        default: false
 
 defaults:
   run:
@@ -203,6 +210,28 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+
+      # A "feat!: …" subject or a BREAKING CHANGE: footer makes the release a
+      # major, and .releaserc.yaml refuses to publish a major from here. This
+      # is the override, for a batch whose breaking changes a person has read
+      # and judged to be a minor: output that changed under the same API, say.
+      # It rewrites the one rule that maps a breaking change to a major, in
+      # this checkout only. The notes still list the change under BREAKING
+      # CHANGES, whatever the version number says.
+      #
+      # Fails if the rule is not found exactly once, since a silent no-op here
+      # would look like the guard in .releaserc.yaml misfiring.
+      - name: Count breaking changes as a minor
+        if: inputs.breaking-as-minor
+        run: |
+          set -euo pipefail
+
+          rule='^          release: major$'
+          if [[ "$(grep --count "$rule" .releaserc.yaml)" != 1 ]]; then
+            echo "::error::Expected one 'release: major' rule in .releaserc.yaml."
+            exit 1
+          fi
+          sed --in-place "s/$rule/          release: minor/" .releaserc.yaml
 
       # Decides the version, builds the release notes out of the commit
       # subjects since the last tag, publishes to npm, tags, and writes the
