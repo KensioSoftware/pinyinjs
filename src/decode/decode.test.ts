@@ -279,7 +279,7 @@ describe("the scored decode", () => {
   it("reports a settled word as locked throughout", () => {
     const scored = decodeRunScored(dictionary, "北京");
     assertNonNullable(scored[0]);
-    assertTrue(scored[0].confidence.every((spot) => spot.isLocked));
+    assertTrue(scored[0].confidence.every((spot) => spot?.isLocked === true));
   });
 
   it("reports the reading a polyphone was chosen over", () => {

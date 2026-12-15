@@ -33,6 +33,14 @@ export interface ConvertOptions {
    * of the second alone, and `never` keeps `bù` everywhere.
    */
   readonly tonelessBu?: TonelessBu;
+  /**
+   * Whether 里 after a noun and the 面 of a 方位词 are written without a
+   * tone. Defaults to `true`.
+   *
+   * GB/T 16159-2012 prints 河里 `hé li` and 上面 `shàngmian`. `false` keeps
+   * the tones the dictionary gives them (`hé lǐ`, `shàngmiàn`).
+   */
+  readonly tonelessLocalisers?: boolean;
   /** When the 隔音符号 is written. Defaults to `always`. */
   readonly apostrophe?: ApostropheStyle;
   /** Which capitals are written. Defaults to `auto`. */

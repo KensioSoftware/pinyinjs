@@ -32,8 +32,9 @@ const INFIX_NUMERALS = `[${[...QUANTITY_CHARACTERS, "几", "幾", "半"].join(""
  * 睡了十个小时觉, 放三天假, 睡一会儿觉, 睡了个好觉). Spelled out rather than
  * left to the tags, because the tags are what the 个 rule found too loose. 下
  * and 年 count only behind a numeral (睡一下觉), which keeps out the
- * directional 下 the `CLASSIFIER` note in `split-rule.ts` describes. 天 and 会儿 count
- * bare, since 请了天假 and 睡会儿觉 are how both are said.
+ * directional 下 the `CLASSIFIER` note in `split-rule.ts` describes. The verbal
+ * measures 次, 回, 遍 and 趟 count behind a numeral as well (理过三次发). 天 and
+ * 会儿 count bare, since 请了天假 and 睡会儿觉 are how both are said.
  *
  * The count is the object's and the complement the verb's, so 好 comes in
  * twice. 睡好觉 completes the sleeping, and 睡了个好觉 describes the sleep.
@@ -46,7 +47,7 @@ const INFIX = new RegExp(
     "(?:" +
     `${INFIX_NUMERALS}*[个個]好?` +
     `|${INFIX_NUMERALS}*[个個]?(?:小时|小時|钟头|鐘頭|天|夜|晚上|会儿|會兒)` +
-    `|${INFIX_NUMERALS}+(?:下|年|周|週|星期|个月|個月)` +
+    `|${INFIX_NUMERALS}+(?:下|次|回|遍|趟|年|周|週|星期|个月|個月)` +
     `|一?[点點][儿兒]?` +
     ")?$",
   "u",
@@ -150,4 +151,40 @@ export function widelySeparatedSyllableAt(
     return modifiesWhatFollows(context, at) ? undefined : entry.reading[1];
   }
   return undefined;
+}
+
+/**
+ * Whether the character at a position is the head of a 离合词 whose tail
+ * stands further on.
+ *
+ * 理过三次发 has 理发 parted around 过三次. jieba tags 理 a noun, so a rule
+ * that asks for a verb in front of the 过 finds none, and the compound is the
+ * evidence that 理 is one here.
+ */
+export function headsSeparatedCompound(
+  context: EdgeContext,
+  head: number,
+): boolean {
+  const { characters } = context;
+  if (head < 0) {
+    return false;
+  }
+  for (
+    let tail = head + 2;
+    tail < characters.length && tail <= head + 1 + WIDEST_INFIX;
+    tail++
+  ) {
+    /* c8 ignore next -- both positions are inside the run just measured */
+    const word = `${characters[head] ?? ""}${characters[tail] ?? ""}`;
+    const entry = context.dictionary.lookup(word);
+    if (
+      entry?.reading.length === 2 &&
+      entry.partOfSpeech.startsWith(VERB_TAG) &&
+      INFIX.test(characters.slice(head + 1, tail).join("")) &&
+      isObject(context, tail)
+    ) {
+      return true;
+    }
+  }
+  return false;
 }

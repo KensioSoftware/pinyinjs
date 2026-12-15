@@ -19,6 +19,7 @@ import { toCharacters } from "../script/characters.js";
 import { hintsWithin } from "./hints.js";
 import { resolveCallerHints } from "./names.js";
 import { splitRuns, surroundingCharacters } from "./runs.js";
+import { hyphenateDates } from "./date-dot.js";
 import type { ConvertedPiece, ConvertOptions, Written } from "./pieces.js";
 import { surrounding, writeNumbers } from "./numbers.js";
 import { contextAround } from "./run-context.js";
@@ -44,12 +45,11 @@ export function convertWith(
     grouping = true,
     numbers = "read",
     sandhi,
-    tonelessBu = "words",
   } = options;
   const written: Written = { notation, apostrophe, capitals };
   const converted: ConvertedPiece[] = [];
 
-  const runs = [...splitRuns(text)];
+  const runs = hyphenateDates(splitRuns(text), grouping);
   // Parsed once for the whole text rather than per run, so that a malformed
   // hint is reported whether or not a run happens to reach it.
   const hints = resolveCallerHints(options);
@@ -95,9 +95,7 @@ export function convertWith(
   for (const [at, run] of runs.entries()) {
     const words = decoded[at] ?? [];
     if (run.isHan) {
-      converted.push(
-        ...writeRun(dictionary, words, locale, written, sandhi, tonelessBu),
-      );
+      converted.push(...writeRun(dictionary, words, locale, written, options));
       continue;
     }
     converted.push(

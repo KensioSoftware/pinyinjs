@@ -46,6 +46,9 @@ export interface ScoredWord {
    * Per syllable rather than per character, because a reading need not have one
    * syllable per character: 玩儿 is two characters and one syllable, and the
    * choice the decode made there was about both of them at once.
+   *
+   * An entry is undefined for a syllable a grouping rule read again, since
+   * the decode's choice was about the reading it replaced.
    */
-  readonly confidence: readonly ReadingConfidence[];
+  readonly confidence: readonly (ReadingConfidence | undefined)[];
 }

@@ -325,7 +325,7 @@ describe("the examples in README.md", () => {
     it("settles the readings the rules are shown settling", () => {
       assertIdentical(convert(dictionary, "我得走了"), "wǒ děi zǒule");
       assertIdentical(convert(dictionary, "他跑得很快"), "tā pǎo de hěn kuài");
-      assertIdentical(convert(dictionary, "那边儿"), "nà biānr");
+      assertIdentical(convert(dictionary, "那边儿"), "nàbiānr");
     });
 
     it("hyphenates the reduplications shown", () => {

@@ -1,4 +1,6 @@
 import type { DecodedWord } from "../decode/word.js";
+import type { Dictionary } from "../dictionary/dictionary.js";
+import { toCharacters } from "../script/characters.js";
 import { joinBackwards } from "./place-grouping.js";
 import type { GroupingRule } from "./rule.js";
 
@@ -16,12 +18,14 @@ const SUFFIX_TAG = "k";
  */
 export const SUFFIXES: GroupingRule = {
   name: "suffixes",
-  apply: (words) =>
+  apply: (words, dictionary) =>
     joinBackwards(
       words,
       (word, head) =>
         word.partOfSpeech === SUFFIX_TAG ||
         isQualitySuffix(word, head) ||
+        isErhuaOf(word, head, dictionary) ||
+        isSubstanceSuffix(word, head) ||
         isSpeechOf(word, head),
     ),
 };
@@ -39,6 +43,53 @@ function isQualitySuffix(word: DecodedWord, head: DecodedWord): boolean {
     !head.isProperNoun &&
     head.reading.length >= 2 &&
     /^[nva]/u.test(head.partOfSpeech)
+  );
+}
+
+/**
+ * The 儿 of 儿化, in both scripts.
+ */
+const ERHUA = new Set(["儿", "兒"]);
+const A_LITTLE = new Set(["点", "點"]);
+
+/**
+ * Whether a word is the 儿化 end of a word the dictionary holds without 儿.
+ *
+ * 脚印儿 is `jiǎoyìnr` (6.1.9). The dictionary holds 脚印 and 印儿 and no
+ * 脚印儿, so the decode reads 脚 and 印儿. The two are one word where the
+ * characters without the 儿 make a tagged word. 点儿 is left out: it is *a
+ * little* after any verb, and 要点儿 is no 要点.
+ */
+function isErhuaOf(
+  word: DecodedWord,
+  head: DecodedWord,
+  dictionary: Dictionary,
+): boolean {
+  const characters = toCharacters(word.text);
+  const stem = characters.slice(0, -1);
+  return (
+    stem.length > 0 &&
+    ERHUA.has(characters.at(-1) ?? "") &&
+    !A_LITTLE.has(stem.join("")) &&
+    word.reading.length === stem.length &&
+    word.separator === undefined &&
+    !head.isProperNoun &&
+    (dictionary.lookup(head.text + stem.join(""))?.partOfSpeech ?? "") !== ""
+  );
+}
+
+/**
+ * Whether a word is 素 naming the substance of the noun before it.
+ *
+ * 鱼腥草素 is `yúxīngcǎosù` (5.3). After a verb 素 is plain food (吃素), so
+ * the word before has to be a noun of two characters or more.
+ */
+function isSubstanceSuffix(word: DecodedWord, head: DecodedWord): boolean {
+  return (
+    word.text === "素" &&
+    !head.isProperNoun &&
+    head.reading.length >= 2 &&
+    head.partOfSpeech === "n"
   );
 }
 

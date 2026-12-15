@@ -155,6 +155,18 @@ The dictionary holds many of these pairs as words (一顿, 一只, 第一), and 
 
 A 第 word is cut when the rest of it is a number, or a number and a listed measure word. A bare 第 before a number word takes the hyphen too. 第一百五十六 comes from the decode as 第一 and 百五十六, and is left as it was (`dìyī bǎiwǔshíliù`), since a hyphen there would change the 一 to the `yī` of 一百.
 
+多 after a number makes it a rough one, and the measure word after it is written apart as well (6.1.5.6). The measure word 个 takes its fourth tone after any number, where the dictionary reads 几个 and 多个 with a toneless 个:
+
+```ts
+convert(dictionary, "一百多个"); // "yībǎi duō gè"
+convert(dictionary, "三十多年"); // "sānshí duō nián"
+convert(dictionary, "十多个人"); // "shí duō gè rén"
+convert(dictionary, "几个人"); // "jǐ gè rén"
+convert(dictionary, "多年以来"); // "duōnián yǐlái", no number in front
+```
+
+Over 29,537 Tatoeba sentences this changes 71. Most are 几个, which was `jǐ ge`.
+
 Over the 88,866 corpus lines the numeral rule changes 4,632 words in the standard tier and 4,569 in the full tier, and the ordinal rule 763 and 748. A sample of 60 numeral splits held no errors. The errors found by searching are adverbs: 一头撞到车窗上 (_headlong_) is written `yī tóu`.
 
 ### Set phrases
@@ -194,6 +206,12 @@ convert(dictionary, "请你休息休息。"); // "Qǐng nǐ xiūxi xiūxi."
 
 Most reduplications are dictionary words and decode whole. The AABB rule joins the ones the decode cut through a half, such as 来来往往 (来, 来 and 往往). The doubled-syllable rule joins the same character decoded twice when jieba tags it a verb, adjective, noun, numeral or measure word. A doubled verb reads its second syllable in the neutral tone.
 
+An AABB the decode cut apart reads each half as the word it doubles does. 漂漂亮亮 doubles 漂亮 `piàoliang`, and the decode reads its first 漂 as the verb `piāo`. A syllable the word says without a tone takes its tone back, as 6.5 prints it:
+
+```ts
+convert(dictionary, "漂漂亮亮"); // "piàopiàoliàngliàng"
+```
+
 Two words of two characters each stay apart, and so do two digits:
 
 ```ts
@@ -232,6 +250,39 @@ convert(dictionary, "研究生院"); // "yánjiūshēngyuàn", 研究生 is a wo
 
 A four-character entry tagged `n` or `nz` divides in two where both halves are dictionary words with a frequency of their own and no three characters of it make a word. A longer entry tagged `n`, `l` or untagged divides at the cut whose rarer part is commonest, and each part divides again by the same test. Entries tagged `i` are left to the [idiom list](#成语-from-a-list).
 
+### Set phrases
+
+6.1.12 writes a four-syllable 成语 as one word and every other 熟语 by its words. The dictionary holds thousands of sayings and phrases as single entries. An entry of five characters or more that is tagged a set phrase, tagged an idiom or has no tag is decoded again without the entry itself, and divided where that decode puts its word boundaries:
+
+```ts
+convert(dictionary, "为人民服务"); // "wèi rénmín fúwù"
+convert(dictionary, "团结就是力量"); // "tuánjié jiùshì lìliang"
+convert(dictionary, "一个接一个"); // "yī gè jiē yī gè"
+convert(dictionary, "布尔什维克"); // "bù'ěrshíwéikè", a transliteration
+convert(dictionary, "乐观主义者"); // "lèguānzhǔyìzhě", a noun and its suffix
+```
+
+The readings stay the entry's own. Three conditions keep an entry whole. Words of two characters or more have to be at least as many as the single characters, which keeps a transliteration together. The last part has to be longer than one character, since a lone character at the end is usually a suffix. No part may be five characters or longer, because such a part is another entry for the same saying (毛出在羊身上 inside 羊毛出在羊身上). Nouns are left to the compound rule above.
+
+Over 29,537 Tatoeba sentences the rule changes 40. The largest group is 打高尔夫球 (`dǎ gāo'ěrfūqiú`, 11 sentences), and the rest are sayings such as 山中无老虎 and 天下没有不散的宴席. One phrase comes out worse than a reader would write it: 大规模杀伤性武器 is `dàguīmó shāshāng xìng wǔqì`, with 性 apart.
+
+### Prefixes and suffixes
+
+5.5 writes a one-syllable prefix or suffix solid with its word. The dictionary holds the common ones (副部长, 非金属, 科学性), and these rules join the rest:
+
+```ts
+convert(dictionary, "副总工程师"); // "fùzǒnggōngchéngshī"
+convert(dictionary, "非业务人员"); // "fēiyèwù rényuán"
+convert(dictionary, "反弹道导弹"); // "fǎndàndào dǎodàn"
+convert(dictionary, "鱼腥草素"); // "yúxīngcǎosù"
+convert(dictionary, "脚印儿"); // "jiǎoyìnr"
+convert(dictionary, "一副手套"); // "yī fù shǒutào", a measure word
+```
+
+副, 非 and 反 join a common noun of two characters or more. 副 after a numeral or a demonstrative is a measure word, and 非 in the frame 非…不可 is left alone. 素 joins a noun in front of it. An 儿化 ending joins the word in front where the characters without the 儿 make a tagged word, as 脚印 does. 点儿 is the exception, since 要点儿 is 要 and 点儿.
+
+The standard lists 总, 超, 老, 无 and 半 as prefixes too. Each is also a word of its own before a noun (always, to exceed, old, to lack, half), and they are joined only where the dictionary holds the word. 手 in 拖拉机手 stays apart for the same reason (`tuōlājī shǒu`).
+
 ## Numbers
 
 A number up to 100 is one word. Above that, each of 百, 千, 万 and 亿 closes a word (6.1.5.1). A rough number takes a hyphen between its two digits, and 第 takes one before its number:
@@ -241,6 +292,12 @@ convert(dictionary, "三百五十六"); // "sānbǎi wǔshíliù"
 convert(dictionary, "第三百五十六"); // "dì-sānbǎi wǔshíliù"
 convert(dictionary, "两三年"); // "liǎng-sān nián"
 convert(dictionary, "三分之一"); // "sān fēn zhī yī"
+```
+
+The dot between the month and the day of a date becomes a hyphen, as 6.1.5 writes 一二·九. The characters either side of it have to be Han numerals:
+
+```ts
+convert(dictionary, "一二·九"); // "yī-èr-jiǔ"
 ```
 
 Numbers read from Arabic numerals are cut the same way (see [numerals](../numerals/)).
@@ -255,9 +312,53 @@ convert(dictionary, "每年"); // "měi nián"
 convert(dictionary, "选为"); // "xuǎnwéi"
 convert(dictionary, "走着瞧"); // "zǒuzhe qiáo"
 convert(dictionary, "慢慢地走"); // "mànmàn de zǒu"
+convert(dictionary, "改写为"); // "gǎixiě wéi"
+convert(dictionary, "快点儿"); // "kuài diǎnr"
+```
+
+A verb of two syllables and its complement are two words. 为 after such a verb still reads `wéi` where the verb ends in a character from the list of verbs 为 completes (写, 选, 变, 化 and others). 点儿 is written apart from a one-syllable adjective (6.1.3), which divides the adverbs 快点儿 and 早点儿 that jieba holds. 有点儿 and 差点儿 stay whole.
+
+A 离合词 keeps its readings across a count in 次, 回, 遍 or 趟, and a 过 inside one is the toneless aspect marker:
+
+```ts
+convert(dictionary, "理过三次发"); // "lǐguo sān cì fà"
 ```
 
 Each rule works from a short list of characters and the part-of-speech tags. None of them consults the sentence.
+
+## Interjections (叹词)
+
+啊, 嗯 and 哼 standing alone between punctuation marks are interjections. Inside a longer run 啊 is the toneless particle and 哼 the verb `hēng`:
+
+```ts
+convert(dictionary, "啊"); // "ā"
+convert(dictionary, "啊！真美！"); // "À! Zhēn měi!"
+convert(dictionary, "啊？你说什么"); // "Á? Nǐ shuō shénme"
+convert(dictionary, "嗯，你说什么？"); // "Ńg, nǐ shuō shénme?"
+convert(dictionary, "哼，走着瞧吧！"); // "Hng, zǒuzhe qiáo ba!"
+convert(dictionary, "好啊！"); // "Hǎo a!"
+```
+
+5.1 and 6.1.10 print these spellings. 啊 takes `à` before an exclamation mark, `á` before a question mark and `ā` otherwise, following the uses the 现代汉语词典 gives each tone. Every reading comes from the alternates the dictionary lists for the character. Over 29,537 Tatoeba sentences the rule changes 28.
+
+## Toneless 方位词
+
+里 after a noun is written without a tone, and so is the 面 of a two-syllable 方位词 (上面, 下面, 前面, 后面, 里面, 外面):
+
+```ts
+convert(dictionary, "河里"); // "hé li"
+convert(dictionary, "火车上面"); // "huǒchē shàngmian"
+convert(dictionary, "河里面"); // "hé lǐmian"
+convert(dictionary, "河里面", { tonelessLocalisers: false }); // "hé lǐmiàn"
+convert(dictionary, "三里路"); // "sān lǐ lù", a measure
+convert(dictionary, "这里"); // "zhèlǐ", a word
+```
+
+The standard prints 河里 `hé li`, 商店里 `shāngdiàn li`, 上面 `shàngmian`, 外面 `wàimian` and 里面 `lǐmian`. It is inconsistent with itself here. It prints 前面 `qiánmiàn` once, and the one word 心里 as `xīnlǐ`. The default follows the larger group, and a word the dictionary holds (心里, 家里) keeps the dictionary's reading. The dictionary's own sources disagreed about 面 from word to word (后面 was `hòumian` and 上面 `shàngmiàn`).
+
+上 after a noun keeps its tone. The standard prints 山上 `shān shàng` and 永定河上 `Yǒngdìng Hé shàng`, against one 大街上 `dàjiē shang`.
+
+`tonelessLocalisers: false` keeps the dictionary's tones. `locale: "zh-TW"` keeps them as well. `check` accepts either spelling. Over 29,537 Tatoeba sentences the default changes 632, all of them a 里 after a noun or one of the six words in 面.
 
 ## Capitals
 
@@ -546,20 +647,23 @@ Erhua flags come from CC-CEDICT's explicit `r5` token. The dictionary build chec
 
 ## Limitations
 
-PinyinJS implements part of GB/T 16159-2012. `pnpm standard` converts the 387 examples the standard prints in clauses 5.1 to 6.5 and reports how many come out as printed. The full tier writes 313 of them (80.9%) the standard's way.
+PinyinJS implements part of GB/T 16159-2012. `pnpm standard` converts the 387 examples the standard prints in clauses 5.1 to 6.5 and reports how many come out as printed. The full tier writes 334 of them (86.3%) the standard's way.
 
 Known gaps include:
 
 | GB/T 16159 says                                                       | What happens now                                |
 | --------------------------------------------------------------------- | ----------------------------------------------- |
 | a noun and a 方位词 apart (山上 `shān shàng`), 天上 `tiānshang` solid | each is written as the dictionary holds it      |
+| 红彤彤 `hóngtōngtōng`, 黄澄澄 `huángdēngdēng`                         | the sources' `tóngtóng` and `dèngdèng`          |
+| 谁 `shuí`, 回来 `huílái`, 还是 `háishì`, 刚刚 `gānggāng`              | `shéi`, `huílai`, `háishi`, `gānggang`          |
 | a personal name takes capitals: 王建国 `Wáng Jiànguó`                 | only where a title, a prefix or `names` says so |
 | 成语 outside the curated list                                         | written solid, no hyphen                        |
-| a 熟语 by its words: 背黑锅 `bēi hēiguō`                              | written as the dictionary entry, solid          |
+| a three-syllable 熟语 by its words: 背黑锅 `bēi hēiguō`               | written as the dictionary entry, solid          |
+| a phrase tagged a 成语 by its words: 据我所知 `jù wǒ suǒ zhī`         | written solid, as a four-character 成语 is      |
 | Arabic numerals kept: 635分机 `635 fēnjī`                             | read aloud unless `numbers` is `"keep"`         |
 | 《》 written as «»                                                    | left as 《》                                    |
 
-These cases require boundaries or readings that the available dictionary data cannot reliably supply.
+These cases require boundaries or readings that the available dictionary data cannot reliably supply. About 25 of the 53 misses are names the standard capitalises with no sign of a name in the text (王建国, 国际书店, 酒仙桥).
 
 Rules based on part-of-speech tags cover only tagged entries. In the measured dictionary, 487,552 of 721,718 Han words had no tag. These rules cannot apply to roughly two thirds of the vocabulary.
 

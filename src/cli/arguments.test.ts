@@ -114,6 +114,7 @@ describe("turning flags into conversion options", () => {
         capitals: "none",
         punctuation: "keep",
         "no-grouping": true,
+        "toned-localisers": true,
       }),
       {
         notation: "superscript",
@@ -122,6 +123,7 @@ describe("turning flags into conversion options", () => {
         capitals: "none",
         punctuation: "keep",
         grouping: false,
+        tonelessLocalisers: false,
       },
     );
   });

@@ -1,6 +1,7 @@
 import type { Dictionary } from "../dictionary/dictionary.js";
 import type { DecodedWord } from "../decode/word.js";
 import { IDIOM_HYPHENS } from "./idioms.js";
+import { INTERJECTIONS } from "./interjections.js";
 import { LONE_NAME } from "./lone-name.js";
 import { TITLED_NAME } from "./titled-name.js";
 import { LISTED_NAME } from "./listed-names.js";
@@ -13,6 +14,8 @@ import { ABBREVIATION_CHAINS } from "./abbreviation-chains.js";
 import { ASPECT_PARTICLES } from "./aspect-particles.js";
 import { COMPASS_PAIR } from "./compass.js";
 import { COMPOUND_PARTS } from "./compound-parts.js";
+import { SAYING_PARTS } from "./saying-parts.js";
+import { PREFIXES_JOINED } from "./prefixes.js";
 import { VERB_COMPLEMENTS } from "./complements.js";
 import { DURATIVE_PHRASES } from "./durative-phrases.js";
 import { DEMONSTRATIVE_TAILS, DETERMINERS } from "./determiners.js";
@@ -41,6 +44,7 @@ import { SUFFIXES } from "./suffixes.js";
 export { SUFFIXES } from "./suffixes.js";
 
 export { PLACE_GENERICS } from "./place-grouping.js";
+export { INTERJECTIONS } from "./interjections.js";
 export { LONE_NAME } from "./lone-name.js";
 export { TITLED_NAME } from "./titled-name.js";
 export { LISTED_NAME } from "./listed-names.js";
@@ -49,6 +53,8 @@ export { COUNTED_NOUNS } from "./counted-nouns.js";
 export { FRACTIONS_AND_DECIMALS } from "./number-phrases.js";
 export { COMPASS_PAIR } from "./compass.js";
 export { COMPOUND_PARTS } from "./compound-parts.js";
+export { SAYING_PARTS } from "./saying-parts.js";
+export { PREFIXES_JOINED } from "./prefixes.js";
 export { VERB_COMPLEMENTS } from "./complements.js";
 export { DURATIVE_PHRASES } from "./durative-phrases.js";
 export { DEMONSTRATIVE_TAILS, DETERMINERS } from "./determiners.js";
@@ -66,6 +72,7 @@ export { ASPECT_PARTICLES } from "./aspect-particles.js";
  * and a hyphen is a statement about where a boundary ended up.
  */
 export const GROUPING_RULES: readonly GroupingRule[] = [
+  SAYING_PARTS,
   PARTICLE_PHRASES,
   DURATIVE_PHRASES,
   VERB_COMPLEMENTS,
@@ -83,6 +90,7 @@ export const GROUPING_RULES: readonly GroupingRule[] = [
   PLACE_GENERICS,
   NAME_PARTS,
   COMPOUND_PARTS,
+  PREFIXES_JOINED,
   ABBREVIATION_CHAINS,
   SPACED_WORD_LIST,
   TITLED_NAME,
@@ -93,6 +101,7 @@ export const GROUPING_RULES: readonly GroupingRule[] = [
   AABB_REDUPLICATION,
   DOUBLED_SYLLABLE,
   IDIOM_HYPHENS,
+  INTERJECTIONS,
 ];
 
 /**

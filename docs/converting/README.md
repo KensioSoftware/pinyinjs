@@ -300,7 +300,7 @@ These three changes moved 3 more readings in the full tier, 2 in the standard ti
 The rule joins 儿 to the preceding syllable when their dictionary entry specifies an r-suffix:
 
 ```ts
-convert(dictionary, "那边儿"); // "nà biānr", not "nàbian ér"
+convert(dictionary, "那边儿"); // "nàbiānr", not "nàbian ér"
 convert(dictionary, "女儿"); // "nǚ'ér", a syllable of its own, and stays one
 ```
 
@@ -759,7 +759,7 @@ The rule keeps a common function word at its usual reading when a pair that no c
 ```ts
 convert(dictionary, "气球胀得太大，会破的"); // "qìqiú zhàng de tài dà, huì pò de"
 convert(dictionary, "书架上都是书"); // "shūjià shàng dōu shì shū"
-convert(dictionary, "汤里放点葱会更香"); // "tāng lǐ fàng diǎn cōng huì gèng xiāng"
+convert(dictionary, "汤里放点葱会更香"); // "tāng li fàng diǎn cōng huì gèng xiāng"
 convert(dictionary, "我到家给你打电话"); // "wǒ dào jiā gěi nǐ dǎdiànhuà"
 ```
 

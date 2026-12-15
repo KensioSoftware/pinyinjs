@@ -45,6 +45,16 @@ export interface GroupingContext {
    * sentence, or a comma, semicolon or colon.
    */
   readonly endsClause?: boolean;
+  /**
+   * The character written before the run, spaces aside, or the empty string
+   * where the run opens the text.
+   */
+  readonly markBefore?: string;
+  /**
+   * The character written after the run, spaces aside, or the empty string
+   * where the run closes the text.
+   */
+  readonly markAfter?: string;
 }
 
 /**

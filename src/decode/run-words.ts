@@ -6,6 +6,7 @@
  * simply cut in different places.
  */
 import type { Dictionary } from "../dictionary/dictionary.js";
+import { isSameSyllable } from "../dictionary/entry.js";
 import { applyGrouping, GROUPING_RULES } from "../orthography/grouping.js";
 import type { GroupingContext } from "../orthography/rule.js";
 import { toCharacters } from "../script/characters.js";
@@ -45,19 +46,27 @@ export function wordsOf(
 /**
  * Redistribute the decode's per-syllable confidence over regrouped words.
  *
- * 分词连写 moves word boundaries — 看 and 了 become 看了 — without touching a
- * reading, so the run's syllables are the same syllables in the same order and
- * are simply cut in different places.
+ * 分词连写 moves word boundaries — 看 and 了 become 看了 — and the run's
+ * syllables are cut in different places. A few rules also replace a reading:
+ * 漂漂亮亮 takes the tones of 漂亮. The confidence describes the reading the
+ * decode chose, and a replaced syllable reports none.
  */
 function regroup(
   decoded: readonly ScoredWord[],
   grouped: readonly DecodedWord[],
 ): readonly ScoredWord[] {
   const confidence = decoded.flatMap((scored) => [...scored.confidence]);
+  const chosen = decoded.flatMap((scored) => [...scored.word.reading]);
   let at = 0;
   return grouped.map((word) => {
-    const held = confidence.slice(at, at + word.reading.length);
+    const from = at;
     at += word.reading.length;
+    const held = word.reading.map((syllable, within) => {
+      const decodedAs = chosen[from + within];
+      return decodedAs !== undefined && isSameSyllable(syllable, decodedAs)
+        ? confidence[from + within]
+        : undefined;
+    });
     return { word, confidence: held };
   });
 }

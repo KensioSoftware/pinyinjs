@@ -9,6 +9,7 @@
  */
 import type { Dictionary } from "../dictionary/dictionary.js";
 import { toCharacters } from "../script/characters.js";
+import { HYPHENATED_IDIOM_FORMS } from "./idiom-list.js";
 import { divideAt, type GroupingRule } from "./rule.js";
 
 /**
@@ -118,7 +119,7 @@ function cutOf(
 /**
  * The character offsets a word divides at, in order.
  */
-function cutsOf(
+export function compoundCutsOf(
   dictionary: Dictionary,
   characters: readonly string[],
   tag: string,
@@ -137,7 +138,7 @@ function cutsOf(
     return [];
   }
   const inner = (part: readonly string[]): readonly number[] =>
-    cutsOf(
+    compoundCutsOf(
       dictionary,
       part,
       dictionary.lookup(part.join(""))?.partOfSpeech ?? "",
@@ -162,10 +163,16 @@ export const COMPOUND_PARTS: GroupingRule = {
   name: "compound-parts",
   apply: (words, dictionary) =>
     words.flatMap((word) => {
-      if (word.isProperNoun || !word.isKnown) {
+      if (
+        word.isProperNoun ||
+        !word.isKnown ||
+        // 洋洋大观 is tagged a noun and both halves are words. The idiom
+        // list writes its hyphen, and a space here would pre-empt it.
+        HYPHENATED_IDIOM_FORMS.has(word.text)
+      ) {
         return [word];
       }
-      const cuts = cutsOf(
+      const cuts = compoundCutsOf(
         dictionary,
         toCharacters(word.text),
         word.partOfSpeech,
