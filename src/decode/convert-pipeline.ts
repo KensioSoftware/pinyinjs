@@ -25,6 +25,7 @@ import { surrounding, writeNumbers } from "./numbers.js";
 import { contextAround } from "./run-context.js";
 import type { Decode } from "./decoders.js";
 import { groupRuns } from "./grouping-context.js";
+import { hintedIn } from "./run-words.js";
 import { writeRun, rewrite } from "./write-run.js";
 
 /**
@@ -95,7 +96,10 @@ export function convertWith(
   for (const [at, run] of runs.entries()) {
     const words = decoded[at] ?? [];
     if (run.isHan) {
-      converted.push(...writeRun(dictionary, words, locale, written, options));
+      const hinted = hintedIn(withinRuns[at], run);
+      converted.push(
+        ...writeRun(dictionary, words, locale, written, options, hinted),
+      );
       continue;
     }
     converted.push(

@@ -8,8 +8,7 @@
 import type { Dictionary } from "../dictionary/dictionary.js";
 import type { Locale } from "../script/script.js";
 import { charactersPerSyllable, groupingOf } from "./sandhi-input.js";
-import { neutraliseBu } from "./neutral-bu.js";
-import { neutraliseLocalisers } from "./neutral-localisers.js";
+import { tonelessReadings } from "./hinted-readings.js";
 import { applySandhi, writtenSandhi } from "./sandhi.js";
 import type { ScoredWord } from "./word.js";
 import {
@@ -23,6 +22,8 @@ import {
 
 /**
  * Write one Han run's worth of decoded words.
+ *
+ * `hinted` holds the positions in the run whose reading a caller asserted.
  */
 export function writeRun(
   dictionary: Dictionary,
@@ -33,8 +34,9 @@ export function writeRun(
     ConvertOptions,
     "sandhi" | "tonelessBu" | "tonelessLocalisers"
   > = {},
+  hinted: ReadonlySet<number> = new Set(),
 ): readonly ConvertedPiece[] {
-  const { sandhi, tonelessBu = "words", tonelessLocalisers = true } = options;
+  const { sandhi } = options;
   // Sandhi runs across the whole run rather than within a word, since 不 in one
   // word assimilates to the tone starting the next, and what it needs beyond
   // the syllables is in `sandhi-input.ts`.
@@ -42,13 +44,16 @@ export function writeRun(
     readingFor(dictionary, scored.word, locale),
   );
   // 不 loses its tone in a potential complement, which only the words around
-  // it can say, so it is settled before sandhi would read it as `bù`.
+  // it can say, so it is settled before sandhi would read it as `bù`. A
+  // syllable at a position in `hinted` keeps the tone the caller gave it.
   const decoded = words.map((scored) => scored.word);
-  const readings = neutraliseLocalisers(
+  const readings = tonelessReadings(
+    dictionary,
     decoded,
-    neutraliseBu(dictionary, decoded, read, locale, tonelessBu),
+    read,
     locale,
-    tonelessLocalisers,
+    options,
+    hinted,
   );
   const flattened = applySandhi(
     readings.flat(),

@@ -64,6 +64,32 @@ describe("a one-syllable prefix", () => {
     assertIdentical(written, "Shānmǔ fēi zhèngmíng zhèdiǎn bùkě.");
   });
 
+  it("leaves the 非 that means is not in a saying", () => {
+    // Given sayings where 非 stands between a subject and a noun that ends
+    // the clause
+    const texts = ["客气非朋友，朋友不客气", "有恩不报非丈夫", "来者非善类"];
+
+    // When each is converted
+    // Then 非 is a word of its own
+    assertArrayEquals(converted(texts), [
+      "kèqi fēi péngyou, péngyou bù kèqi",
+      "yǒu ēn bù bào fēi zhàngfu",
+      "láizhě fēi shànlèi",
+    ]);
+  });
+
+  it("joins 非 to a noun that ends the clause after a verb or a particle", () => {
+    // Given 非 and its noun as an object and after 的
+    const texts = ["招收非会员", "公司的非会员"];
+
+    // When each is converted
+    // Then 非 is the prefix
+    assertArrayEquals(converted(texts), [
+      "zhāoshōu fēihuìyuán",
+      "gōngsī de fēihuìyuán",
+    ]);
+  });
+
   it("joins 素 and an erhua ending to the noun before them", () => {
     // Given 鱼腥草素 (5.3) and 脚印儿 (6.1.9)
     const texts = ["鱼腥草素", "他一步一个脚印儿地工作着。"];

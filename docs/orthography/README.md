@@ -155,6 +155,15 @@ The dictionary holds many of these pairs as words (一顿, 一只, 第一), and 
 
 A 第 word is cut when the rest of it is a number, or a number and a listed measure word. A bare 第 before a number word takes the hyphen too. 第一百五十六 comes from the decode as 第一 and 百五十六, and is left as it was (`dìyī bǎiwǔshíliù`), since a hyphen there would change the 一 to the `yī` of 一百.
 
+A longer number splits from its measure word in the same way. The dictionary holds 十二个 and 十二层 as words, and the decode cuts 十二级 as 十 and 二级. After a number that ends in a place (十, 百, 千, 万, 亿), a digit belongs to the number, and the measure word after it stands apart. 级 counts as a measure word there, and so do the ones left off the list above:
+
+```ts
+convert(dictionary, "十二个人"); // "shí'èr gè rén"
+convert(dictionary, "十二级台风"); // "shí'èr jí táifēng"
+convert(dictionary, "十一口人"); // "shíyī kǒu rén"
+convert(dictionary, "二级"); // "èrjí", no number in front
+```
+
 多 after a number makes it a rough one, and the measure word after it is written apart as well (6.1.5.6). The measure word 个 takes its fourth tone after any number, where the dictionary reads 几个 and 多个 with a toneless 个:
 
 ```ts
@@ -279,7 +288,7 @@ convert(dictionary, "脚印儿"); // "jiǎoyìnr"
 convert(dictionary, "一副手套"); // "yī fù shǒutào", a measure word
 ```
 
-副, 非 and 反 join a common noun of two characters or more. 副 after a numeral or a demonstrative is a measure word, and 非 in the frame 非…不可 is left alone. 素 joins a noun in front of it. An 儿化 ending joins the word in front where the characters without the 儿 make a tagged word, as 脚印 does. 点儿 is the exception, since 要点儿 is 要 and 点儿.
+副, 非 and 反 join a common noun of two characters or more. 副 after a numeral or a demonstrative is a measure word, and 非 in the frame 非…不可 is left alone. So is the 非 that means _is not_ in a saying, between a noun or an adjective and a noun that ends the clause (客气非朋友 `kèqi fēi péngyou`). 素 joins a noun in front of it. An 儿化 ending joins the word in front where the characters without the 儿 make a tagged word, as 脚印 does. 点儿 is the exception, since 要点儿 is 要 and 点儿.
 
 The standard lists 总, 超, 老, 无 and 半 as prefixes too. Each is also a word of its own before a noun (always, to exceed, old, to lack, half), and they are joined only where the dictionary holds the word. 手 in 拖拉机手 stays apart for the same reason (`tuōlājī shǒu`).
 

@@ -82,6 +82,39 @@ describe("toneless 方位词", () => {
     assertIdentical(written, "hé lǐmiàn");
   });
 
+  it("keeps the tone a caller asserts for 里 or 面", () => {
+    // Given 河里 and 门外面, which lose a tone without a hint
+    // When each is converted with a reading asserted for the localiser, by
+    // position and by word
+    const written = [
+      convert(dictionary, "河里", { readings: [{ at: 1, reading: "lǐ" }] }),
+      convert(dictionary, "河里", { readings: { 里: "lǐ" } }),
+      convert(dictionary, "门外面", { readings: [{ at: 2, reading: "miàn" }] }),
+      convert(dictionary, "门外面", { readings: { 外面: "wài miàn" } }),
+    ];
+
+    // Then the asserted tone is written
+    assertArrayEquals(written, [
+      "hé lǐ",
+      "hé lǐ",
+      "mén wàimiàn",
+      "mén wàimiàn",
+    ]);
+  });
+
+  it("counts a hinted position from the start of the text", () => {
+    // Given two clauses that each end in 里, and a hint for the second
+    const text = "河里，山里";
+
+    // When it is converted
+    const written = convert(dictionary, text, {
+      readings: [{ at: 4, reading: "lǐ" }],
+    });
+
+    // Then only the hinted 里 keeps its tone
+    assertIdentical(written, "hé li, shān lǐ");
+  });
+
   it("accepts either tone when checking a learner's pinyin", () => {
     // Given 河里 typed with and without the tone
     const typed = ["hé li", "hé lǐ"];
