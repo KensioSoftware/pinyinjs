@@ -154,7 +154,7 @@ export function sourcesOf(
  */
 export function writeWord(
   reading: readonly Syllable[],
-  confidence: readonly ReadingConfidence[],
+  confidence: readonly (ReadingConfidence | undefined)[],
   word: DecodedWord,
   written: Written,
 ): readonly ConvertedPiece[] {

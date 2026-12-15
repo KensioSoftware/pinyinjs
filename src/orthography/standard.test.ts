@@ -99,18 +99,18 @@ describe("reduplication read from the word it doubles", () => {
     ]);
   });
 
-  it("reports no confidence for a word a grouping rule read again", () => {
+  it("reports no confidence for a syllable a grouping rule read again", () => {
     // Given 漂漂亮亮, decoded with 漂 as piāo and read again from 漂亮
     const text = "漂漂亮亮，北京";
 
     // When its pieces are written
     const pieces = convertPieces(dictionary, text);
 
-    // Then the reread word has no confidence and the untouched one keeps its
+    // Then the two replaced syllables have none and the rest keep theirs
     const syllables = pieces.filter((piece) => piece.syllable !== undefined);
     assertArrayEquals(
       syllables.map((piece) => piece.confidence !== undefined),
-      [false, false, false, false, true, true],
+      [false, true, false, true, true, true],
     );
   });
 
