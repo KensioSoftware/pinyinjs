@@ -36,6 +36,7 @@ export {
  */
 export function slugOptions(flags: Flags): SlugOptions {
   const sandhi = {
+    ...(flags.sandhi === true && { yiBu: true }),
     ...(flags["no-sandhi"] === true && { yiBu: false }),
     ...(flags["third-tone"] === true && { thirdTone: true }),
   };

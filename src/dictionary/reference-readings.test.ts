@@ -134,7 +134,7 @@ describe("readings a reference dictionary gives", () => {
     );
     assertIdentical(
       convert(dictionary, "湖水很澄清。把水澄一澄。"),
-      "Hú shuǐ hěn chéngqīng. Bǎ shuǐ chéng yì chéng.",
+      "Hú shuǐ hěn chéngqīng. Bǎ shuǐ chéng yī chéng.",
     );
     assertIdentical(
       convert(dictionary, "他的声音高亢激昂。亢姓的人不多。"),
@@ -146,7 +146,7 @@ describe("readings a reference dictionary gives", () => {
     );
     assertIdentical(
       convert(dictionary, "一丘之貉。貉子的皮很暖。金玟来了。"),
-      "Yìqiūzhīhé. Háozi de pí hěn nuǎn. Jīn wén lái le.",
+      "Yīqiūzhīhé. Háozi de pí hěn nuǎn. Jīn wén lái le.",
     );
     assertIdentical(
       convert(dictionary, "牛蒡很好吃。他扑过来了。"),
@@ -287,7 +287,7 @@ describe("readings a reference dictionary gives", () => {
     // Then the place name reads tàn and 延宕 keeps dàng
     assertIdentical(
       convert(dictionary, "他去过宕昌。事情一再延宕。"),
-      "Tā qùguo tànchāng. Shìqing yízài yándàng.",
+      "Tā qùguo tànchāng. Shìqing yīzài yándàng.",
     );
   });
 });
@@ -380,7 +380,7 @@ describe("readings a 成语 dictionary gives", () => {
     );
     assertIdentical(
       convert(dictionary, "他知不诈愚，知小谋大。"),
-      "Tā zhìbúzhàyú, zhìxiǎomóudà.",
+      "Tā zhìbùzhàyú, zhìxiǎomóudà.",
     );
     assertIdentical(
       convert(dictionary, "献可替不，臣之职也。"),
@@ -396,7 +396,7 @@ describe("readings a 成语 dictionary gives", () => {
     );
     assertIdentical(
       convert(dictionary, "人生半间不界。此人谏争如流。"),
-      "Rénshēng bàngānbúgà. Cǐrén jiànzhèngrúliú.",
+      "Rénshēng bàngānbùgà. Cǐrén jiànzhèngrúliú.",
     );
     assertIdentical(
       convert(dictionary, "他朴讷诚笃。相濡以沫，相呴相濡。"),

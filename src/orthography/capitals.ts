@@ -96,6 +96,24 @@ export function startsBySentenceEnding(text: string, isLast: boolean): boolean {
 }
 
 /**
+ * Marks that end a clause inside a sentence, in either script.
+ */
+const CLAUSE_ENDINGS = new Set([",", ";", ":", "，", "；", "："]);
+
+/**
+ * Whether the text after a Han run starts with a comma, semicolon or colon.
+ *
+ * Spaces and closing quotation marks before the mark are skipped, as
+ * {@link startsBySentenceEnding} skips them.
+ */
+export function startsByClauseEnding(text: string): boolean {
+  const rest = toCharacters(
+    text.trimStart().replace(CLOSING_QUOTES, "").trimStart(),
+  );
+  return CLAUSE_ENDINGS.has(rest[0] ?? "");
+}
+
+/**
  * Whether text is punctuated as a sentence rather than quoted as a word.
  */
 export function isSentence(text: string): boolean {

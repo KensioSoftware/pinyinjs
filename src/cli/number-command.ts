@@ -1,7 +1,11 @@
 /**
  * Reading numbers aloud, as quantities or digit by digit.
  */
-import { applySandhi, type SandhiOptions } from "../decode/sandhi.js";
+import {
+  applySandhi,
+  type SandhiOptions,
+  writtenSandhi,
+} from "../decode/sandhi.js";
 import { toCharacters } from "../script/characters.js";
 import {
   numeralHanzi,
@@ -34,7 +38,7 @@ function counted(
   const point = toCharacters(hanzi).indexOf("点");
   const quantity = point === -1 ? reading.length : point;
   return [
-    ...applySandhi(reading.slice(0, quantity), sandhi),
+    ...applySandhi(reading.slice(0, quantity), writtenSandhi(sandhi)),
     ...reading.slice(quantity),
   ];
 }
@@ -59,6 +63,7 @@ export const NUMBER: Command = {
     "no-liang",
     "percent",
     "third-tone",
+    "sandhi",
     "no-sandhi",
   ],
   needsDictionary: false,

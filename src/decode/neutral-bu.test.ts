@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { assertArrayEquals } from "@kensio/smartass";
 import { describe, it } from "vitest";
 
+import { check } from "../grade/check.js";
 import { fileSource } from "../dictionary/node-source.js";
 import { loadDictionary } from "../dictionary/source.js";
 import { writeGwoyeu } from "../transcription/gwoyeu-spelling.js";
@@ -13,11 +14,14 @@ const core = await loadDictionary(fileSource(dataDirectory), "core");
 const standard = await loadDictionary(fileSource(dataDirectory), "standard");
 const full = await loadDictionary(fileSource(dataDirectory), "full");
 
+/** 一 and 不 sandhi, which a conversion leaves off unless asked. */
+const MARKED = { sandhi: { yiBu: true }, tonelessBu: "all" } as const;
+
 /** Each text converted in the standard and the full tier, side by side. */
 function inBothTiers(texts: readonly string[]): string[] {
   return texts.flatMap((text) => [
-    convert(standard, text),
-    convert(full, text),
+    convert(standard, text, MARKED),
+    convert(full, text, MARKED),
   ]);
 }
 
@@ -117,7 +121,7 @@ describe("toneless 不", () => {
     // When each is converted
     // Then only the 不 before a 着 read zháo loses its tone
     assertArrayEquals(
-      texts.map((text) => convert(core, text)),
+      texts.map((text) => convert(core, text, MARKED)),
       [
         "Wǒ shuì bu zháo.",
         "Xíng xīng wéizhe gù dìng bú dòng de héng xīng zhuàn.",
@@ -125,16 +129,16 @@ describe("toneless 不", () => {
     );
   });
 
-  it("keeps the tone in 國語 and where 一 and 不 sandhi is off", () => {
+  it("keeps the tone in 國語 and where the caller asks for it", () => {
     // Given the 臺灣 standard, which writes 對不起 duìbùqǐ, and a caller that
     // turned 一 and 不 sandhi off
     // When each is converted
     // Then 不 is bù
     assertArrayEquals(
       [
-        convert(full, "對不起", { locale: "zh-TW" }),
-        convert(full, "睡不著", { locale: "zh-TW" }),
-        convert(full, "对不起", { sandhi: { yiBu: false } }),
+        convert(full, "對不起", { locale: "zh-TW", ...MARKED }),
+        convert(full, "睡不著", { locale: "zh-TW", ...MARKED }),
+        convert(full, "对不起", { tonelessBu: "never" }),
       ],
       ["duìbùqǐ", "shuì bù zháo", "duìbùqǐ"],
     );
@@ -143,11 +147,51 @@ describe("toneless 不", () => {
   it("keeps the tone a toneless 不 had, for Gwoyeu Romatzyh to spell", () => {
     // Given a 不 that loses its fourth tone in 对不起
     // When it is converted and written in Gwoyeu Romatzyh
-    const written = convertPieces(full, "对不起").flatMap((piece) =>
+    const written = convertPieces(full, "对不起", MARKED).flatMap((piece) =>
       piece.syllable === undefined ? [] : [writeGwoyeu(piece.syllable)],
     );
 
     // Then the dot comes before the fourth-tone spelling `buh`
     assertArrayEquals(written, ["duey", ".buh", "chii"]);
+  });
+});
+
+describe("which 不 the caller wants toneless", () => {
+  it("drops the tone inside a word alone by default", () => {
+    // Given a 不 inside a word and one between a verb and its result
+    const texts = ["对不起", "我睡不着。"];
+
+    // When each is converted with no option
+    // Then the first is toneless and the second keeps its tone, as GB/T
+    // 16159 prints duìbuqǐ and dǎ bù zháo
+    assertArrayEquals(
+      texts.map((text) => convert(full, text)),
+      ["duìbuqǐ", "Wǒ shuì bù zháo."],
+    );
+  });
+
+  it("drops the tone between words alone where asked for phrases", () => {
+    // Given the same two texts
+    const texts = ["对不起", "我睡不着。"];
+
+    // When each is converted with tonelessBu set to phrases
+    // Then only the 不 between words is toneless
+    assertArrayEquals(
+      texts.map((text) => convert(full, text, { tonelessBu: "phrases" })),
+      ["duìbùqǐ", "Wǒ shuì bu zháo."],
+    );
+  });
+});
+
+describe("checking a 不 inside a word", () => {
+  it("takes the toneless form, the citation tone and the sandhi tone", () => {
+    // Given 忍不住, whose 不 a default conversion writes toneless
+    const typed = ["rěnbuzhù", "rěnbùzhù", "rěnbúzhù"];
+
+    // When each spelling is checked with no option
+    const verdicts = typed.map((one) => check(full, "忍不住", one).isCorrect);
+
+    // Then all three pass
+    assertArrayEquals(verdicts, [true, true, true]);
   });
 });

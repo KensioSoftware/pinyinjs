@@ -27,6 +27,9 @@ const dictionary = sampleDictionary();
 /**
  * Convert with the shared test dictionary.
  */
+/** 一 and 不 sandhi, which a conversion leaves off unless asked. */
+const MARKED = { sandhi: { yiBu: true } } as const;
+
 function convert(text: string, options?: ConvertOptions): string {
   return convertGreedily(dictionary, text, options);
 }
@@ -59,13 +62,13 @@ describe("converting with the greedy baseline", () => {
   });
 
   it("applies 一 sandhi across the words it matched", () => {
-    assertIdentical(convert("一个"), "yí gè");
-    assertIdentical(convert("一天"), "yì tiān");
+    assertIdentical(convert("一个", MARKED), "yí gè");
+    assertIdentical(convert("一天", MARKED), "yì tiān");
   });
 
   it("applies 不 sandhi across a word boundary", () => {
-    assertIdentical(convert("不是"), "bú shì");
-    assertIdentical(convert("不好"), "bù hǎo");
+    assertIdentical(convert("不是", MARKED), "bú shì");
+    assertIdentical(convert("不好", MARKED), "bù hǎo");
   });
 
   it("does not write third-tone sandhi by default", () => {
@@ -85,6 +88,17 @@ describe("converting with the greedy baseline", () => {
 
   it("writes no tones when asked", () => {
     assertIdentical(convert("银行", { notation: "none" }), "yinhang");
+  });
+
+  it("keeps the citation tones where yiBu is passed as undefined", () => {
+    // Given a JavaScript caller that passes yiBu with no value
+    const options = {
+      sandhi: { yiBu: undefined },
+    } as unknown as ConvertOptions;
+
+    // When converted
+    // Then the default still applies
+    assertIdentical(lattice("不是", options), "bù shì");
   });
 
   it("takes the zh-TW reading where one differs", () => {
@@ -155,8 +169,16 @@ describe("converting with the lattice", () => {
   });
 
   it("applies sandhi across the words it decoded", () => {
-    assertIdentical(lattice("一天"), "yì tiān");
-    assertIdentical(lattice("不是"), "bú shì");
+    assertIdentical(lattice("一天", MARKED), "yì tiān");
+    assertIdentical(lattice("不是", MARKED), "bú shì");
+  });
+
+  it("writes 一 and 不 with their citation tones unless asked", () => {
+    // Given a 一 and a 不 that sandhi would change
+    // When converted with no sandhi option
+    // Then each keeps its citation tone, as GB/T 16159 6.5.2 writes it
+    assertIdentical(lattice("一天"), "yī tiān");
+    assertIdentical(lattice("不是"), "bù shì");
   });
 
   it("takes the zh-TW reading where one differs", () => {
@@ -321,7 +343,7 @@ describe("numbers in text", () => {
     assertIdentical(written("12.5%的人"), "bǎi fēn zhī shí'èr diǎn wǔ de rén");
     // Sandhi still stops at the point, and still applies before it.
     assertIdentical(written("3.14个"), "sān diǎn yī sì gè");
-    assertIdentical(written("100.5个"), "yìbǎi diǎn wǔ gè");
+    assertIdentical(written("100.5个", MARKED), "yìbǎi diǎn wǔ gè");
     // And the counted part takes the 隔音符号 rules a whole number takes: a
     // tone digit already ends its syllable, so it needs no apostrophe.
     assertIdentical(
@@ -342,7 +364,7 @@ describe("numbers in text", () => {
   });
 
   it("assimilates a 一 to the word after the number", () => {
-    assertIdentical(written("1个"), "yí gè");
+    assertIdentical(written("1个", MARKED), "yí gè");
   });
 
   it("keeps the letters beside a number, spaced", () => {

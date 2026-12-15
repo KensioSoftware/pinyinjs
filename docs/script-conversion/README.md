@@ -31,7 +31,7 @@ For example, 发 can become 發 or 髮. The readings of 头发 (`tóufà`) and �
 | 干燥   | `gānzào`    | 乾燥   |
 | 干部   | `gànbù`     | 幹部   |
 | 干扰   | `gānrǎo`    | 干擾   |
-| 一只猫 | `yìzhīmāo`  | 一隻貓 |
+| 一只猫 | `yīzhīmāo`  | 一隻貓 |
 | 三只猫 | `sānzhīmāo` | 三隻貓 |
 | 只有   | `zhǐyǒu`    | 只有   |
 | 系领带 | `jìlǐngdài` | 繫領帶 |

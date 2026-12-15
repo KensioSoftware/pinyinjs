@@ -1,7 +1,10 @@
 /**
  * What a Han run's grouping rules are told about the runs around it.
  */
-import { startsBySentenceEnding } from "../orthography/capitals.js";
+import {
+  startsByClauseEnding,
+  startsBySentenceEnding,
+} from "../orthography/capitals.js";
 import type { GroupingContext } from "../orthography/rule.js";
 import { glossContext } from "./glosses.js";
 import type { ResolvedHints } from "./hints.js";
@@ -26,6 +29,9 @@ function groupingContext(
     ...glossContext(runs, words, at),
     hinted: hintedIn(within, runs[at]),
     endsSentence: endsSentenceAfter(runs, at),
+    endsClause:
+      endsSentenceAfter(runs, at) ||
+      startsByClauseEnding(runs[at + 1]?.text ?? ""),
   };
 }
 

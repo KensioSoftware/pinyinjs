@@ -11,6 +11,7 @@ import type { Syllable, ToneNotation } from "../syllable/syllable.js";
 import type { ReadingConfidence } from "./confidence.js";
 import type { ReadingHints } from "./hints.js";
 import type { NameHints } from "./names.js";
+import type { TonelessBu } from "./neutral-bu.js";
 import type { SandhiOptions } from "./sandhi.js";
 
 /**
@@ -23,6 +24,15 @@ export interface ConvertOptions {
   readonly notation?: ToneNotation;
   /** Which tone sandhi to apply. */
   readonly sandhi?: SandhiOptions;
+  /**
+   * Which 不 are written without a tone. Defaults to `words`.
+   *
+   * GB/T 16159-2012 prints the 不 inside a word toneless (对不起 `duìbuqǐ`)
+   * and the 不 of a complement written apart with its tone (打不着 `dǎ bù
+   * zháo`). `all` drops the tone of both, the way they are said, `phrases`
+   * of the second alone, and `never` keeps `bù` everywhere.
+   */
+  readonly tonelessBu?: TonelessBu;
   /** When the 隔音符号 is written. Defaults to `always`. */
   readonly apostrophe?: ApostropheStyle;
   /** Which capitals are written. Defaults to `auto`. */

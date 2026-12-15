@@ -168,8 +168,9 @@ describe("the locale and the sandhi a slug is read with", () => {
     assertIdentical(slugged("垃圾", { locale: "zh-TW" }), "le4se4");
   });
 
-  it("writes 一 and 不 sandhi, as a conversion does", () => {
-    assertIdentical(slugged("不是"), "bu2-shi4");
+  it("writes 一 and 不 sandhi where asked, as a conversion does", () => {
+    assertIdentical(slugged("不是", { sandhi: { yiBu: true } }), "bu2-shi4");
+    assertIdentical(slugged("不是"), "bu4-shi4");
   });
 
   it("leaves it off where a caller wants the underlying tones", () => {

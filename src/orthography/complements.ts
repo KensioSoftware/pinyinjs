@@ -66,6 +66,16 @@ const BECOMING_VERBS: ReadonlySet<string> = new Set(
 );
 
 const DIRECTIONS: ReadonlySet<string> = new Set(toCharacters("来來去"));
+
+/**
+ * 上 and 下, which are complements where a 了 follows them.
+ *
+ * Either is a verb of its own after most verbs (去上课, 想下车). With 了 after
+ * it and a one-syllable verb in front, it is the direction that verb moves in:
+ * 闭上了眼睛 is `bìshangle yǎnjing` and 播下了种子 is `bōxiàle zhǒngzi`.
+ */
+const PERFECTED_DIRECTIONS: ReadonlySet<string> = new Set(toCharacters("上下"));
+const PERFECTIVE = "了";
 const BECOMING: ReadonlySet<string> = new Set(toCharacters("为為"));
 
 /**
@@ -83,9 +93,20 @@ function isSingle(word: DecodedWord): boolean {
 /**
  * Whether a complement is written solid with the verb before it.
  */
-function isComplementOf(word: DecodedWord, verb: DecodedWord): boolean {
+function isComplementOf(
+  word: DecodedWord,
+  verb: DecodedWord,
+  next: DecodedWord | undefined,
+): boolean {
   if (!isSingle(word) || !isSingle(verb) || word.separator !== undefined) {
     return false;
+  }
+  if (PERFECTED_DIRECTIONS.has(word.text)) {
+    return (
+      next?.text === PERFECTIVE &&
+      VERB_TAGS.has(verb.partOfSpeech) &&
+      !GOVERNING_VERBS.has(verb.text)
+    );
   }
   if (BECOMING.has(word.text)) {
     return BECOMING_VERBS.has(verb.text);
@@ -132,11 +153,15 @@ export const VERB_COMPLEMENTS: GroupingRule = {
     const grouped: DecodedWord[] = [];
     let isJoined = false;
     let offset = 0;
-    for (const word of words) {
+    for (const [at, word] of words.entries()) {
       const head = grouped.at(-1);
       const start = offset;
       offset += characterCount(word.text);
-      if (head !== undefined && !isJoined && isComplementOf(word, head)) {
+      if (
+        head !== undefined &&
+        !isJoined &&
+        isComplementOf(word, head, words[at + 1])
+      ) {
         grouped[grouped.length - 1] = join(
           head,
           asComplement(word, hinted.has(start)),

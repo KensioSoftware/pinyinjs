@@ -44,6 +44,7 @@ export function convertWith(
     grouping = true,
     numbers = "read",
     sandhi,
+    tonelessBu = "words",
   } = options;
   const written: Written = { notation, apostrophe, capitals };
   const converted: ConvertedPiece[] = [];
@@ -94,7 +95,9 @@ export function convertWith(
   for (const [at, run] of runs.entries()) {
     const words = decoded[at] ?? [];
     if (run.isHan) {
-      converted.push(...writeRun(dictionary, words, locale, written, sandhi));
+      converted.push(
+        ...writeRun(dictionary, words, locale, written, sandhi, tonelessBu),
+      );
       continue;
     }
     converted.push(

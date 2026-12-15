@@ -6,16 +6,17 @@ Pass a `ConvertOptions` object as the third argument to `convert`, `convertPiece
 convert(dictionary, text, { notation: "numbers", capitals: "none" });
 ```
 
-| Option        | Default                            | Values                                            |
-| ------------- | ---------------------------------- | ------------------------------------------------- |
-| `locale`      | `"zh-CN"`                          | `"zh-CN"`, `"zh-TW"`                              |
-| `notation`    | `"marks"`                          | `"marks"`, `"numbers"`, `"superscript"`, `"none"` |
-| `apostrophe`  | `"always"`                         | `"always"`, `"standard"`, `"never"`               |
-| `capitals`    | `"auto"`                           | `"auto"`, `"proper"`, `"none"`                    |
-| `punctuation` | `"latin"`                          | `"latin"`, `"keep"`                               |
-| `grouping`    | `true`                             | `false` turns off GB/T 16159 word spacing         |
-| `numbers`     | `"read"`                           | `"keep"` leaves every digit as it was written     |
-| `sandhi`      | `{ yiBu: true, thirdTone: false }` | `{ yiBu?: boolean; thirdTone?: boolean }`         |
+| Option        | Default                             | Values                                            |
+| ------------- | ----------------------------------- | ------------------------------------------------- |
+| `locale`      | `"zh-CN"`                           | `"zh-CN"`, `"zh-TW"`                              |
+| `notation`    | `"marks"`                           | `"marks"`, `"numbers"`, `"superscript"`, `"none"` |
+| `apostrophe`  | `"always"`                          | `"always"`, `"standard"`, `"never"`               |
+| `capitals`    | `"auto"`                            | `"auto"`, `"proper"`, `"none"`                    |
+| `punctuation` | `"latin"`                           | `"latin"`, `"keep"`                               |
+| `grouping`    | `true`                              | `false` turns off GB/T 16159 word spacing         |
+| `numbers`     | `"read"`                            | `"keep"` leaves every digit as it was written     |
+| `sandhi`      | `{ yiBu: false, thirdTone: false }` | `{ yiBu?: boolean; thirdTone?: boolean }`         |
+| `tonelessBu`  | `"words"`                           | `"words"`, `"phrases"`, `"all"`, `"never"`        |
 
 `convertToHtml` also accepts HTML-specific options. See [HTML output](../html/#options).
 
@@ -133,19 +134,23 @@ See [numbers](../numerals/) for automatic style selection and cases where digits
 ## sandhi
 
 ```ts
-convert(dictionary, "不是"); // "bú shì"
-convert(dictionary, "一个"); // "yí gè"
+convert(dictionary, "不是"); // "bù shì"
+convert(dictionary, "一个"); // "yī gè"
 convert(dictionary, "好好", { sandhi: { thirdTone: true } }); // "háohǎo"
 ```
 
 | Field       | Default | Does                                              |
 | ----------- | ------- | ------------------------------------------------- |
-| `yiBu`      | `true`  | 一 and 不 tone changes                            |
+| `yiBu`      | `false` | 一 and 不 tone changes: `bù shì` → `bú shì`       |
 | `thirdTone` | `false` | third tone before third tone: `nǐ hǎo` → `ní hǎo` |
 
 Third-tone sandhi is off by default. Written pinyin normally retains the underlying tones, so 你好 is written `nǐ hǎo` while spoken as `ní hǎo`. Enable it when transcribing pronunciation. See [sandhi](../sandhi/).
 
-Settings are merged with the defaults. For example, `{ thirdTone: true }` keeps `yiBu` enabled.
+一 and 不 sandhi is off by default as well. GB/T 16159-2012 6.5.2 writes both with their citation tones. Enable it for teaching material that marks the tone as spoken.
+
+Settings are merged with the defaults. For example, `{ thirdTone: true }` leaves `yiBu` disabled.
+
+`tonelessBu` chooses which 不 are written without a tone. The default, `"words"`, follows GB/T 16159-2012: 对不起 is `duìbuqǐ` and 睡不着 is `shuì bù zháo`. `"all"` writes `shuì bu zháo` as well, `"phrases"` only that one, and `"never"` keeps `bù` in both. See [不 without a tone](../sandhi/#toneless-bu).
 
 <!-- card
 ```ts

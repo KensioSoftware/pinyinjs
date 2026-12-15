@@ -142,8 +142,8 @@ describe("地方 and 地道 in 國語", () => {
       [
         "Zhège dìfāng hěn hǎo.",
         "Zhège dìfāng hěn hǎo.",
-        "Tā jiǎng yìkǒu dìdào de Éyǔ.",
-        "Tā jiǎng yìkǒu dìdào de Éyǔ.",
+        "Tā jiǎng yīkǒu dìdào de Éyǔ.",
+        "Tā jiǎng yīkǒu dìdào de Éyǔ.",
         "zhège cài hěn dìdào",
       ].flatMap((reading) => [reading, reading]),
     );

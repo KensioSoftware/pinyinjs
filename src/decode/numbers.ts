@@ -11,7 +11,7 @@ import { type NumeralSegment, saidNumeral } from "../numerals/text.js";
 import { isMonthNumber, surroundingsOf } from "./number-context.js";
 import { surroundingCharacters, type TextRun } from "./runs.js";
 import type { ScoredWord } from "./word.js";
-import type { SandhiOptions } from "./sandhi.js";
+import { type SandhiOptions, writtenSandhi } from "./sandhi.js";
 import {
   type ConvertedPiece,
   plainPiece,
@@ -104,7 +104,7 @@ export function writeNumbers(
       const said = saidNumeral(
         segment,
         context.after.syllable,
-        options.sandhi,
+        writtenSandhi(options.sandhi),
         around,
       );
       pieces.push(...numberPieces(said, segment, written));

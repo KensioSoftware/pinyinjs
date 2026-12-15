@@ -691,7 +691,7 @@ describe("the number command", () => {
 
   it("sandhis a quantity and leaves a spelled-out digit alone", async () => {
     // 一百 is said `yìbǎi`; 110 read out is `yāo yāo líng`, never `yì yì líng`.
-    assertArrayEquals(await cli("number", "100"), [
+    assertArrayEquals(await cli("number", "--sandhi", "100"), [
       "100         一百                yì bǎi",
     ]);
     assertArrayEquals(await cli("number", "--digits", "--yao", "110"), [

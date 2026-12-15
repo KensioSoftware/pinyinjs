@@ -71,6 +71,12 @@ const DECODERS: readonly Decoder[] = [
 ];
 
 /**
+ * The gold labels record the tones as they are said (`yí gè`, `shuì bu zháo`),
+ * so the conversion is asked for the same.
+ */
+const SPOKEN = { sandhi: { yiBu: true }, tonelessBu: "all" } as const;
+
+/**
  * Score one decoder over the whole gold corpus.
  */
 function measure(decoder: Decoder): string[] {
@@ -80,6 +86,7 @@ function measure(decoder: Decoder): string[] {
 
   for (const goldCase of GOLD_CASES) {
     const actual = decoder.convert(dictionary, goldCase.hanzi, {
+      ...SPOKEN,
       ...(goldCase.locale !== undefined && { locale: goldCase.locale }),
     });
     scoreCase(goldCase.pinyin, actual, overall);

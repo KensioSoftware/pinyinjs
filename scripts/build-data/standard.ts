@@ -34,9 +34,7 @@ const byClause = new Map<string, Tally>();
 const misses: string[] = [];
 
 for (const example of STANDARD_EXAMPLES) {
-  const written = convert(dictionary, example.text, {
-    sandhi: { yiBu: false },
-  });
+  const written = convert(dictionary, example.text);
   const tally = byClause.get(example.clause) ?? { matched: 0, total: 0 };
   byClause.set(example.clause, tally);
   tally.total += 1;

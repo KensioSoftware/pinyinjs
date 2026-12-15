@@ -24,7 +24,7 @@ describe("a number above a hundred", () => {
     // Then each place ends a word, and 万 and 亿 stand apart after a number of two digits or more
     assertArrayEquals(converted(texts), [
       "sānbǎi wǔshíliù",
-      "yìqiān líng yī",
+      "yīqiān líng yī",
       "sānyì wǔqiān wàn",
       "shísān yì",
     ]);
@@ -47,7 +47,7 @@ describe("a number above a hundred", () => {
     // Then each is cut as its 汉字 would be
     assertArrayEquals(converted(texts), [
       "yǒu sānbǎi wǔshíliù gè rén",
-      "gòng yìbǎi èrshísān wàn sìqiān wǔbǎi liùshíqī yuán",
+      "gòng yībǎi èrshísān wàn sìqiān wǔbǎi liùshíqī yuán",
       "zēngzhǎngle bǎi fēn zhī shí'èr diǎn wǔ",
     ]);
   });
@@ -78,7 +78,7 @@ describe("fractions and decimals", () => {
     assertArrayEquals(converted(texts), [
       "sān fēn zhī yī",
       "bǎi fēn zhī wǔ",
-      "yí yòu èr fēn zhī yī",
+      "yī yòu èr fēn zhī yī",
     ]);
   });
 
@@ -111,7 +111,7 @@ describe("一 after 之", () => {
     // When each is converted
     // Then the 一 of 一百 changes its tone and a numerator keeps its own
     assertArrayEquals(converted(texts), [
-      "bǎi fēn zhī yìbǎi",
+      "bǎi fēn zhī yībǎi",
       "sān fēn zhī yī",
       "bǎi fēn zhī yī",
     ]);

@@ -25,10 +25,10 @@ const CASES: readonly (readonly [string, string])[] = [
   ["南京市长江大桥", "Nánjīng Shì Chángjiāng Dàqiáo"],
   ["他说的确实在理。", "Tā shuō de quèshí zàilǐ."],
   ["这条路是东西走向的。", "Zhè tiáo lù shì dōngxī zǒuxiàng de."],
-  ["我们一起吃一顿饭。", "Wǒmen yìqǐ chī yí dùn fàn."],
+  ["我们一起吃一顿饭。", "Wǒmen yīqǐ chī yī dùn fàn."],
   ["第一天", "dì-yī tiān"],
-  ["一模一样", "yìmú-yíyàng"],
-  ["等一会儿", "děng yíhuìr"],
+  ["一模一样", "yīmú-yīyàng"],
+  ["等一会儿", "děng yīhuìr"],
   ["他看了三本书。", "Tā kànle sān běn shū."],
 ];
 
@@ -59,12 +59,48 @@ describe("sentence-final 了", () => {
     assertIdentical(convert(standard, "我累了……！"), "Wǒ lèi le……!");
   });
 
+  it("stands alone before a comma, a semicolon or a colon", () => {
+    // Given a 了 that ends a clause inside a sentence
+    // When converted
+    // Then it is written apart, as the standard writes 有的人死了，
+    assertIdentical(convert(standard, "我累了，你呢？"), "Wǒ lèi le, nǐ ne?");
+    assertIdentical(
+      convert(standard, "他走了，我也走了。"),
+      "Tā zǒu le, wǒ yě zǒu le.",
+    );
+    assertIdentical(convert(standard, "他已经死了；"), "tā yǐjīng sǐ le;");
+  });
+
+  it("stands alone before a comma that a closing quote and a space precede", () => {
+    // Given a 了 with a closing quote, a space and then a comma after it
+    const text = "“他走了” ，然后回来。";
+
+    // When converted
+    const written = convert(standard, text);
+
+    // Then the 了 ends its clause and is written apart
+    assertIdentical(written, "“Tā zǒu le” , ránhòu huílai.");
+  });
+
+  it("stands alone before a modal particle that ends the run", () => {
+    // Given a 了 with 吗, 吧 or 没有 after it
+    // When converted
+    // Then it is written apart, as the standard writes 听明白了吗？
+    assertIdentical(convert(standard, "你吃了吗？"), "Nǐ chī le ma?");
+    assertIdentical(convert(standard, "你吃了吗"), "nǐ chī le ma");
+    assertIdentical(convert(standard, "我们走了吧。"), "Wǒmen zǒu le ba.");
+    assertIdentical(convert(standard, "你去过了没有？"), "Nǐ qùguo le méiyǒu?");
+  });
+
   it("stays attached anywhere else", () => {
-    // Given a 了 before a comma, inside a sentence, at an unpunctuated end
-    // or before an ellipsis that is only a pause
+    // Given a 了 inside a clause, at an unpunctuated end or before an
+    // ellipsis that is only a pause
     // When converted
     // Then it attaches to its verb as the aspect particle
-    assertIdentical(convert(standard, "我累了，你呢？"), "Wǒ lèile, nǐ ne?");
+    assertIdentical(
+      convert(standard, "他看了三本书。"),
+      "Tā kànle sān běn shū.",
+    );
     assertIdentical(convert(standard, "他看了"), "tā kànle");
     assertIdentical(convert(standard, "我累了……你呢"), "wǒ lèile……nǐ ne");
     assertIdentical(convert(standard, "我累了……，你呢"), "wǒ lèile……, nǐ ne");
@@ -75,7 +111,7 @@ describe("numerals, measure words and ordinals", () => {
   const { standard } = tiers;
 
   it("writes a numeral apart from the measure word it counts with", () => {
-    assertIdentical(convert(standard, "一只猫"), "yì zhī māo");
+    assertIdentical(convert(standard, "一只猫"), "yī zhī māo");
     assertIdentical(convert(standard, "两个人"), "liǎng gè rén");
     assertIdentical(convert(standard, "几天"), "jǐ tiān");
   });
@@ -84,9 +120,9 @@ describe("numerals, measure words and ordinals", () => {
     // Given 一些, 十分 (very) and 二次 (secondary)
     // When converted
     // Then each stays one word
-    assertIdentical(convert(standard, "一些"), "yìxiē");
+    assertIdentical(convert(standard, "一些"), "yīxiē");
     assertIdentical(convert(standard, "十分"), "shífēn");
-    assertIdentical(convert(standard, "一下"), "yíxià");
+    assertIdentical(convert(standard, "一下"), "yīxià");
   });
 
   it("joins 第 to its number with a hyphen", () => {
@@ -102,7 +138,7 @@ describe("numerals, measure words and ordinals", () => {
     // Given 第一百五十六, which decodes as 第一 and 百五十六
     // When converted
     // Then 第 takes its hyphen and the number is cut at its hundreds
-    assertIdentical(convert(standard, "第一百五十六"), "dì-yìbǎi wǔshíliù");
+    assertIdentical(convert(standard, "第一百五十六"), "dì-yībǎi wǔshíliù");
   });
 });
 
@@ -116,7 +152,7 @@ describe("set phrases", () => {
   });
 
   it("writes 一下 apart from the verb of a phrase", () => {
-    assertIdentical(convert(tiers.full, "等一下"), "děng yíxià");
+    assertIdentical(convert(tiers.full, "等一下"), "děng yīxià");
   });
 });
 
