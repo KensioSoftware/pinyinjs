@@ -18,24 +18,32 @@ The dictionary stores underlying tones. This lets you choose whether to apply sa
 
 ## 一 and 不
 
-On by default.
+Off by default in a conversion. GB/T 16159-2012 6.5.2 writes 一 and 不 with their citation tones, and allows the changed tones to be marked where they are wanted, as in language teaching. `sandhi: { yiBu: true }` marks them. The examples in this section pass it as `marked`:
+
+```ts
+const marked = { sandhi: { yiBu: true } };
+convert(dictionary, "不是"); // "bù shì"
+convert(dictionary, "不是", marked); // "bú shì"
+```
+
+`applySandhi` called directly applies both changes unless `yiBu` is `false`.
 
 不 changes from `bù` to `bú` before a fourth tone:
 
 ```ts
-convert(dictionary, "不是"); // "bú shì"
-convert(dictionary, "不对"); // "bú duì"
-convert(dictionary, "不行"); // "bùxíng", 行 is second tone here, so no change
+convert(dictionary, "不是", marked); // "bú shì"
+convert(dictionary, "不对", marked); // "bú duì"
+convert(dictionary, "不行", marked); // "bùxíng", 行 is second tone here, so no change
 ```
 
 一 changes from `yī` to `yì` before tones 1, 2 and 3, and to `yí` before tone 4. It keeps `yī` in ordinals and final position:
 
 ```ts
-convert(dictionary, "一天"); // "yì tiān", before first tone
-convert(dictionary, "一起"); // "yìqǐ", before third tone
-convert(dictionary, "一个"); // "yí gè", before fourth tone
-convert(dictionary, "一样"); // "yíyàng"
-convert(dictionary, "第一"); // "dì-yī", ordinal, unchanged
+convert(dictionary, "一天", marked); // "yì tiān", before first tone
+convert(dictionary, "一起", marked); // "yìqǐ", before third tone
+convert(dictionary, "一个", marked); // "yī gè", before fourth tone
+convert(dictionary, "一样", marked); // "yíyàng"
+convert(dictionary, "第一", marked); // "dì-yī", ordinal, unchanged
 ```
 
 ### The characters 一 and 不
@@ -43,10 +51,10 @@ convert(dictionary, "第一"); // "dì-yī", ordinal, unchanged
 Both rules apply to a character rather than to a sound. 医, 依, 衣 and 伊 are all `yī`, and 部, 布, 步 and 埠 are all `bù`. None of them changes tone for what follows it:
 
 ```ts
-convert(dictionary, "医生"); // "yīshēng", not yìshēng
-convert(dictionary, "依然"); // "yīrán"
-convert(dictionary, "部队"); // "bùduì", not búduì
-convert(dictionary, "全部是"); // "quánbù shì", across a word boundary too
+convert(dictionary, "医生", marked); // "yīshēng", not yìshēng
+convert(dictionary, "依然", marked); // "yīrán"
+convert(dictionary, "部队", marked); // "bùduì", not búduì
+convert(dictionary, "全部是", marked); // "quánbù shì", across a word boundary too
 ```
 
 `convert` knows which Han characters it read and applies both rules only to 一 and 不. `applySandhi` given pinyin alone has only the spelling, so `pinyinjs sandhi yīshēng` still changes a 医 it cannot see.
@@ -56,10 +64,10 @@ convert(dictionary, "全部是"); // "quánbù shì", across a word boundary too
 一 assimilates to the syllable it counts, and that syllable is inside its own word. A 一 at the end of a longer word counts nothing, so it keeps `yī` whatever starts the next word:
 
 ```ts
-convert(dictionary, "唯一办法"); // "wéiyī bànfǎ", not wéiyí
-convert(dictionary, "统一中国"); // "tǒngyī Zhōngguó"
-convert(dictionary, "星期一去"); // "xīngqīyī qù"
-convert(dictionary, "一个"); // "yí gè", here 一 is a word on its own
+convert(dictionary, "唯一办法", marked); // "wéiyī bànfǎ", not wéiyí
+convert(dictionary, "统一中国", marked); // "tǒngyī Zhōngguó"
+convert(dictionary, "星期一去", marked); // "xīngqīyī qù"
+convert(dictionary, "一个", marked); // "yī gè", here 一 is a word on its own
 ```
 
 The last line is the distinction. A 一 counting a 个 is a one-syllable word that joins the following word's group, while the 一 of 唯一 is already inside a word. 不 behaves differently and still changes at the end of a word, since what it negates is often in the next one.
@@ -70,15 +78,30 @@ This comes from the word boundaries the decoder found. Supply a `SandhiGrouping`
 
 ### 不 without a tone
 
-`convert` writes 不 with no tone in a potential complement, where it stands between a verb and the result the verb cannot reach. It does the same in words that grew out of one:
+不 has no tone in a potential complement, where it stands between a verb and the result the verb cannot reach, and in words that grew out of one. GB/T 16159-2012 prints the 不 inside a word toneless (对不起 is `duìbuqǐ` in 5.2) and the 不 of a complement written as separate words with its tone (打不着 is `dǎ bù zháo` in 6.1.12). `convert` does the same by default, and `tonelessBu` changes it:
 
 ```ts
 convert(dictionary, "对不起"); // "duìbuqǐ"
-convert(dictionary, "差不多了。"); // "Chàbuduō le."
-convert(dictionary, "他着急得睡不着。"); // "Tā zháojí de shuì bu zháo."
-convert(dictionary, "我做不到"); // "wǒ zuò budào"
-convert(dictionary, "是不是"); // "shìbúshì", a question keeps the tone
-convert(dictionary, "迫不及待"); // "pòbùjídài", so does a 成语
+convert(dictionary, "他着急得睡不着。"); // "Tā zháojí de shuì bù zháo."
+convert(dictionary, "他着急得睡不着。", { tonelessBu: "all" }); // "Tā zháojí de shuì bu zháo."
+convert(dictionary, "对不起", { tonelessBu: "never" }); // "duìbùqǐ"
+```
+
+| `tonelessBu` | 对不起    | 睡不着         |
+| ------------ | --------- | -------------- |
+| `"words"`    | `duìbuqǐ` | `shuì bù zháo` |
+| `"phrases"`  | `duìbùqǐ` | `shuì bu zháo` |
+| `"all"`      | `duìbuqǐ` | `shuì bu zháo` |
+| `"never"`    | `duìbùqǐ` | `shuì bù zháo` |
+
+`"words"` is the default. `"all"` is how the phrases are said, and the rest of this section uses it with `yiBu` as `spoken`:
+
+```ts
+const spoken = { sandhi: { yiBu: true }, tonelessBu: "all" };
+convert(dictionary, "差不多了。", spoken); // "Chàbuduō le."
+convert(dictionary, "我做不到", spoken); // "wǒ zuò budào"
+convert(dictionary, "是不是", spoken); // "shìbúshì", a question keeps the tone
+convert(dictionary, "迫不及待", spoken); // "pòbùjídài", so does a 成语
 ```
 
 The dictionary stores every 不 as `bù`, so the choice is made after decoding, from the words around each 不, and before the sandhi above.
@@ -89,7 +112,7 @@ The dictionary stores every 不 as `bù`, so the choice is made after decoding, 
 
 The core tier holds no words, and a 不 between two characters there could be in 走不动 or in 固定不动. It drops the tone only before a 着 or 了 that a rule has read as a result.
 
-國語 writes these 不 with a tone (對不起 is `duìbùqǐ` in the 國語辭典), so `locale: "zh-TW"` keeps it. `yiBu: false` keeps it as well, along with the rest of 一 and 不 sandhi. `applySandhi` given pinyin alone has no words to go on and leaves 不 as it finds it. A toneless 不 keeps the tone it had as its `originalTone`, so Gwoyeu Romatzyh writes 对不起 as `duey.buh.chii`.
+國語 writes these 不 with a tone (對不起 is `duìbùqǐ` in the 國語辭典), so `locale: "zh-TW"` keeps it. `tonelessBu: "never"` keeps it as well. `applySandhi` given pinyin alone has no words to go on and leaves 不 as it finds it. A toneless 不 keeps the tone it had as its `originalTone`, so Gwoyeu Romatzyh writes 对不起 as `duey.buh.chii`.
 
 Over 88,866 corpus lines the change makes 1,045 不 toneless in the full tier, 954 in the standard tier and 26 in the core tier, and 44 over both CPP splits in the standard and full tiers. A sample of 50 from the full tier were all corrections.
 
@@ -100,14 +123,14 @@ Over 88,866 corpus lines the change makes 1,045 不 toneless in the full tier, 9
 Counting uses can change the tone of 一. Digit sequences and ordinals retain its underlying tone:
 
 ```ts
-convert(dictionary, "十一月"); // "shíyīyuè", a last digit, not a quantity
-convert(dictionary, "十一点"); // "shíyīdiǎn"
-convert(dictionary, "第一次"); // "dì-yī cì", ordinal
-convert(dictionary, "万一你来"); // "wànyī nǐ lái"
-convert(dictionary, "31日"); // "sānshíyī rì", the same through the digits
-convert(dictionary, "一个"); // "yí gè", still counting, so still assimilates
-convert(dictionary, "当时一个人"); // "dāngshí yí gè rén", 时 is not 十
-convert(dictionary, "那是一条狗"); // "nà shì yì tiáo gǒu", nor is 是
+convert(dictionary, "十一月", marked); // "shíyīyuè", a last digit, not a quantity
+convert(dictionary, "十一点", marked); // "shíyīdiǎn"
+convert(dictionary, "第一次", marked); // "dì-yī cì", ordinal
+convert(dictionary, "万一你来", marked); // "wànyī nǐ lái"
+convert(dictionary, "31日", marked); // "sānshíyī rì", the same through the digits
+convert(dictionary, "一个", marked); // "yī gè", still counting, so still assimilates
+convert(dictionary, "当时一个人", marked); // "dāngshí yí gè rén", 时 is not 十
+convert(dictionary, "那是一条狗", marked); // "nà shì yì tiáo gǒu", nor is 是
 ```
 
 The rule identifies a number-final 一 by a preceding numeral and the absence of a following numeral. The middle 一 in 一百一十 still counts 十 and remains eligible for sandhi.
@@ -115,15 +138,15 @@ The rule identifies a number-final 一 by a preceding numeral and the absence of
 A 一 that names a date, a floor, a grade or a digit keeps `yī` as well:
 
 ```ts
-convert(dictionary, "一月"); // "yīyuè", January
-convert(dictionary, "十月一号"); // "shíyuè yī hào"
-convert(dictionary, "十月一日"); // "shíyuè yī rì"
-convert(dictionary, "一九八六年"); // "yī jiǔ bā liù nián"
-convert(dictionary, "一楼"); // "yī lóu"
-convert(dictionary, "三年级一班"); // "sān niánjí yī bān"
-convert(dictionary, "1月1日"); // "yīyuè yī rì"
-convert(dictionary, "一个月"); // "yí gè yuè", a count
-convert(dictionary, "一日三餐"); // "yírìsāncān", also a count
+convert(dictionary, "一月", marked); // "yīyuè", January
+convert(dictionary, "十月一号", marked); // "shíyuè yī hào"
+convert(dictionary, "十月一日", marked); // "shíyuè yī rì"
+convert(dictionary, "一九八六年", marked); // "yī jiǔ bā liù nián"
+convert(dictionary, "一楼", marked); // "yī lóu"
+convert(dictionary, "三年级一班", marked); // "sān niánjí yī bān"
+convert(dictionary, "1月1日", marked); // "yīyuè yī rì"
+convert(dictionary, "一个月", marked); // "yí gè yuè", a count
+convert(dictionary, "一日三餐", marked); // "yírìsāncān", also a count
 ```
 
 A counted 月, 号 or 楼 takes a measure word (一个月, 一栋楼), so a bare one after 一 is read as a name. 大一号 and 小一号 are sizes and still count. 一日 is a date only after 月, because on its own it is usually a span of time (一日三餐, 有朝一日). A 一 beside another digit (二零零一, 一九八六) is read digit by digit unless a place word follows (一二百). 班 is a class after 级 and a count anywhere else (下一班车). After 第, a 一 that a place word follows still counts, so 第120节 is `dì yìbǎi èrshí jié`.
@@ -145,8 +168,7 @@ In 88,866 corpus lines, providing the characters corrected 1,575 一 tone decisi
 
 The spelling-based numeral set excludes 亿 because its reading overlaps with non-numeral characters such as 意 and 议. Character-aware conversion can distinguish these cases. Its numeral set includes 十, 百, 千 and 万, with traditional and financial forms.
 
-Turn both off with `sandhi: { yiBu: false }`, or `--no-sandhi` at the command
-line.
+At the command line, `--sandhi` marks both in `convert`, `html`, `explain`, `slug` and `number`.
 
 ## Third tone
 
@@ -211,7 +233,7 @@ Each grouping entry describes one word, using either its syllable count or the c
 | `yiBu`      | `true`  | 一 and 不 tone changes       |
 | `thirdTone` | `false` | third tone before third tone |
 
-Options are merged with the defaults. `{ thirdTone: true }` keeps `yiBu` enabled.
+Options are merged with the defaults. `{ thirdTone: true }` keeps `yiBu` enabled. These are the defaults of `applySandhi`. In `ConvertOptions.sandhi` the default for `yiBu` is `false`.
 
 <a id="where-it-stops"></a>
 
@@ -229,13 +251,13 @@ $ pinyinjs sandhi --third-tone nǐhǎo
 nǐhǎo  ní hǎo
 ```
 
-`sandhi` accepts written pinyin and runs without a dictionary. The `--no-sandhi` and `--third-tone` flags also work with `convert`, `html` and `explain`.
+`sandhi` accepts written pinyin and runs without a dictionary. It marks 一 and 不 unless given `--no-sandhi`. The `--sandhi` and `--third-tone` flags also work with `convert`, `html` and `explain`.
 
 <!-- card
 ```ts
-convert(dictionary, "不是"); // "bú shì"
-convert(dictionary, "一个"); // "yí gè"
-convert(dictionary, "好好"); // "hǎohǎo"
+convert(dictionary, "不是"); // "bù shì"
+convert(dictionary, "不是", { sandhi: { yiBu: true } });
+// "bú shì"
 convert(dictionary, "好好", { sandhi: { thirdTone: true } });
 // "háohǎo"
 ```

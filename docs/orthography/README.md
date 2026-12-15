@@ -21,18 +21,17 @@ convert(dictionary, "走着"); // "zǒuzhe"
 convert(dictionary, "我的"); // "wǒ de", 的 stands alone
 convert(dictionary, "桌子"); // "zhuōzi", suffix attaches to its stem
 convert(dictionary, "现代化"); // "xiàndàihuà"
-convert(dictionary, "一个人"); // "yí gè rén", measure word separates
+convert(dictionary, "一个人"); // "yī gè rén", measure word separates
 convert(dictionary, "南京市"); // "Nánjīng Shì", place generic separates
 convert(dictionary, "南京市", { grouping: false }); // "Nánjīngshì"
 ```
 
 The implemented rules cover:
 
-- the aspect particles 了, 着 and 过 attaching to a verb or adjective, except a
-  了 that ends a sentence (see [sentence-final 了](#sentence-final-了))
-- 着 also attaching to a verb jieba gives its catch-all tag `zg` (穿着 is
-  `chuānzhe`), and the 繁體 著 attaching wherever it reads `zhe` (jieba tags it
-  as the noun 著 `zhù`)
+- the aspect particles 了, 着 and 过 attaching to the word in front, except a
+  了 that closes a clause (see [sentence-final 了](#sentence-final-了))
+- the 繁體 著 attaching wherever it reads `zhe` (jieba tags it as the noun 著
+  `zhù`)
 - a `k`-tagged suffix attaching to its stem
 - the generic half of an administrative place name, where the word is tagged
   `ns` **and** the part before the generic is itself a dictionary entry
@@ -50,7 +49,7 @@ The second condition prevents incorrect place-name splits. For example, 上山�
 A curated word list handles spacing that cannot be determined reliably from these rules:
 
 ```ts
-convert(dictionary, "不是"); // "bú shì"
+convert(dictionary, "不是"); // "bù shì"
 convert(dictionary, "黄河"); // "Huáng Hé"
 convert(dictionary, "中国人"); // "Zhōngguórén"
 convert(dictionary, "他说的确实在理。"); // "Tā shuō de quèshí zàilǐ."
@@ -60,7 +59,7 @@ These entries require word-specific handling:
 
 | Wanted               | Why no rule reaches it                                           |
 | -------------------- | ---------------------------------------------------------------- |
-| 不是 `bú shì`        | jieba tags it `c`, the same tag as 不但 `bùdàn`                  |
+| 不是 `bù shì`        | jieba tags it `c`, the same tag as 不但 `bùdàn`                  |
 | 黄河 `Huáng Hé`      | 青海 is `Qīnghǎi` and 上海 is `Shànghǎi`; nothing separates them |
 | 中国人 `Zhōngguórén` | no suffix tag marks 人, and the decode splits it                 |
 | 在理 `zàilǐ`         | only the full tier holds it, and the decode reads 在 and 理      |
@@ -80,7 +79,7 @@ The verb and complement of 还给 are both one syllable, and the standard joins 
 Words outside the list use the general rules:
 
 ```ts
-convert(dictionary, "不但"); // "búdàn"
+convert(dictionary, "不但"); // "bùdàn"
 convert(dictionary, "大米"); // "dàmǐ"
 convert(dictionary, "青海"); // "Qīnghǎi"
 ```
@@ -97,7 +96,7 @@ The decode cuts a number wherever the dictionary holds a word, so 二十三号 c
 
 ```ts
 convert(dictionary, "今天二十三号。"); // "Jīntiān èrshísān hào."
-convert(dictionary, "一千年前……"); // "Yìqiān nián qián……"
+convert(dictionary, "一千年前……"); // "Yīqiān nián qián……"
 convert(dictionary, "二零二六年十二月二十五日"); // "èr líng èr liù nián shí'èryuè èrshíwǔ rì"
 convert(dictionary, "我三周之后回来。"); // "Wǒ sān zhōu zhīhòu huílai."
 convert(dictionary, "今天几号？"); // "Jīntiān jǐ hào?"
@@ -110,38 +109,53 @@ Some words stay as the dictionary has them. 千年 on its own and 四周 (all ar
 
 ### Sentence-final 了
 
-The note to 6.1.4.4 writes a 了 that ends a sentence apart from the verb before it. That 了 is the modal particle as well as the aspect marker. A 了 anywhere else attaches:
+6.1.2.2 writes a 了 that ends a sentence apart from the verb before it. That 了 is the modal particle as well as the aspect marker. A 了 anywhere else attaches:
 
 ```ts
 convert(dictionary, "我得走了。"); // "Wǒ děi zǒu le."
 convert(dictionary, "他看了三本书。"); // "Tā kànle sān běn shū."
-convert(dictionary, "我累了，你呢？"); // "Wǒ lèile, nǐ ne?"
+convert(dictionary, "我累了，你呢？"); // "Wǒ lèi le, nǐ ne?"
+convert(dictionary, "你吃了吗？"); // "Nǐ chī le ma?"
 convert(dictionary, "他看了"); // "tā kànle"
 ```
 
-A 了 counts as sentence-final when it is the last word before 。, ！, ？ or a closing quotation mark and one of those, or before an ellipsis that ends the text. A 了 before a comma, a modal particle (吃了吗) or nothing at all is left attached. This is the same sentence punctuation that [sentence capitals](#capitals) go by.
+A 了 closes its clause in two positions. The first is the last word before 。, ！, ？, a comma, a semicolon or a colon (a closing quotation mark may stand between them), or before an ellipsis that ends the text. The second is in front of a modal particle or a tag question that ends the run (吗, 吧, 呢, 啊, 没有). The standard prints both, in 有的人死了， (`Yǒude rén sǐ le,`) and 听明白了吗？ (`Tīng míngbai le ma?`).
 
-Over the 88,866 corpus lines this changes 4,748 conversions in the standard tier and 4,685 in the full tier. Each change moves one sentence-final 了 off its verb. A 了 that ends a clause before a comma, as in 我太累了，走不动了, keeps `lèile` while the 了 at the end of the sentence is written apart.
+A run that ends on 了 with no punctuation after it gives no sign of where the clause ends. There the 了 attaches to a word jieba tags a verb or an adjective and stays apart from anything else, as the standard's 讨论并通过了 (`tǎolùn bìng tōngguòle`) does.
+
+### What a particle attaches to
+
+jieba gives each word one tag, and many common verbs carry a noun or preposition tag (给 is `p`, 问 and 整理 are `n`, 等 is `u`). A 了, a 着 read `zhe` or a 过 read `guo` attaches to the word in front whatever its tag. The exceptions are a pronoun, a time word, a count, a name, a conjunction and another particle:
+
+```ts
+convert(dictionary, "他给了我一本书。"); // "Tā gěile wǒ yī běn shū."
+convert(dictionary, "我等着你。"); // "Wǒ děngzhe nǐ."
+convert(dictionary, "他闭上了眼睛。"); // "Tā bìshangle yǎnjing."
+```
+
+上 and 下 join a one-syllable verb in front where a 了 follows them, as 闭上了 does. A 过 read `guò` attaches only to a word tagged a verb, since after anything else it is likely the verb _to pass_.
+
+Over the 22,734 Tatoeba sentences that hold 了, 着 or 过, these rules change 2,761 conversions in the full tier.
 
 ### Measure words and ordinals
 
 6.1.3 writes a numeral apart from its measure word, and joins 第 to the number after it with a hyphen:
 
 ```ts
-convert(dictionary, "我们一起吃一顿饭。"); // "Wǒmen yìqǐ chī yí dùn fàn."
-convert(dictionary, "一个人"); // "yí gè rén"
+convert(dictionary, "我们一起吃一顿饭。"); // "Wǒmen yīqǐ chī yī dùn fàn."
+convert(dictionary, "一个人"); // "yī gè rén"
 convert(dictionary, "第一天"); // "dì-yī tiān"
 convert(dictionary, "第二次"); // "dì-èr cì"
 convert(dictionary, "第十二"); // "dì-shí'èr"
-convert(dictionary, "一些"); // "yìxiē", one word
+convert(dictionary, "一些"); // "yīxiē", one word
 convert(dictionary, "第三方"); // "dìsānfāng", one word
 ```
 
 The dictionary holds many of these pairs as words (一顿, 一只, 第一), and jieba tags the measure characters inconsistently (顿 as a measure word, 只 as an adverb, 条 as a noun). The rule therefore uses a list of measure words. A two-character word splits where it is a numeral from 一 to 十, 两 or 几, followed by a listed measure word. 二 is left out, since a count of two takes 两 and 二次 is _secondary_. Measure words that form another word with 一 are left off the list (一口, 一道, 一行, 一面, 一手, 一方, and 分, because of 十分), and 一些, 一点, 一下, 一切 and 四声 are kept whole. 年, 号, 日 and 周 belong to the [number rules](#numbers-and-dates).
 
-A 第 word is cut when the rest of it is a number, or a number and a listed measure word. A bare 第 before a number word takes the hyphen too. 第一百五十六 comes from the decode as 第一 and 百五十六, and is left as it was (`dìyī bǎiwǔshíliù`), since a hyphen there would change the 一 to the `yì` of 一百.
+A 第 word is cut when the rest of it is a number, or a number and a listed measure word. A bare 第 before a number word takes the hyphen too. 第一百五十六 comes from the decode as 第一 and 百五十六, and is left as it was (`dìyī bǎiwǔshíliù`), since a hyphen there would change the 一 to the `yī` of 一百.
 
-Over the 88,866 corpus lines the numeral rule changes 4,632 words in the standard tier and 4,569 in the full tier, and the ordinal rule 763 and 748. A sample of 60 numeral splits held no errors. The errors found by searching are adverbs: 一头撞到车窗上 (_headlong_) is written `yì tóu`.
+Over the 88,866 corpus lines the numeral rule changes 4,632 words in the standard tier and 4,569 in the full tier, and the ordinal rule 763 and 748. A sample of 60 numeral splits held no errors. The errors found by searching are adverbs: 一头撞到车窗上 (_headlong_) is written `yī tóu`.
 
 ### Set phrases
 
@@ -153,7 +167,7 @@ convert(dictionary, "没什么"); // "méi shénme"
 convert(dictionary, "为什么"); // "wèishénme", tagged a pronoun
 ```
 
-`--tier full` writes 等一会儿 as `děng yíhuìr` by the same rule. The part in front has to be a dictionary word. Over the corpus the rule changes 103 phrases in each tier (all 没什么 and 干什么), and 14 more in the full tier (等一会儿). All are corrections.
+`--tier full` writes 等一会儿 as `děng yīhuìr` by the same rule. The part in front has to be a dictionary word. Over the corpus the rule changes 103 phrases in each tier (all 没什么 and 干什么), and 14 more in the full tier (等一会儿). All are corrections.
 
 ### The compass 东西
 
@@ -196,9 +210,9 @@ Four-syllable idioms (成语) take a hyphen when they consist of two independent
 ```ts
 convert(dictionary, "风平浪静"); // "fēngpíng-làngjìng"
 convert(dictionary, "千军万马"); // "qiānjūn-wànmǎ"
-convert(dictionary, "一模一样"); // "yìmú-yíyàng"
+convert(dictionary, "一模一样"); // "yīmú-yīyàng"
 convert(dictionary, "千軍萬馬"); // "qiānjūn-wànmǎ", either script
-convert(dictionary, "不亦乐乎"); // "búyìlèhū", cannot be halved
+convert(dictionary, "不亦乐乎"); // "bùyìlèhū", cannot be halved
 convert(dictionary, "目不转睛"); // "mùbùzhuǎnjīng", 目 ｜ 不转睛
 ```
 
@@ -284,7 +298,7 @@ Single-character names require an additional frequency check. A character must o
 
 ```ts
 convert(dictionary, "他连再见也不说"); // "tā lián zàijiàn yě bù shuō"
-convert(dictionary, "这周我一直在工作"); // "zhè zhōu wǒ yìzhí zài gōngzuò"
+convert(dictionary, "这周我一直在工作"); // "zhè zhōu wǒ yīzhí zài gōngzuò"
 convert(dictionary, "他很帅"); // "tā hěn shuài"
 ```
 
@@ -294,7 +308,7 @@ A word that jieba tags as a name and CC-CEDICT does not hold at all has no lower
 
 ```ts
 convert(dictionary, "她只是个小姑娘"); // "tā zhǐshì gè xiǎogūniáng"
-convert(dictionary, "我有一只黑狗"); // "wǒ yǒu yì zhī hēigǒu"
+convert(dictionary, "我有一只黑狗"); // "wǒ yǒu yī zhī hēigǒu"
 convert(dictionary, "梁山伯"); // "Liángshānbó"
 convert(dictionary, "肯塔基州"); // "Kěntǎjī Zhōu"
 ```
@@ -422,7 +436,7 @@ The prefixes 老 and 小 are written separately and capitalised when they preced
 The dictionary also marks 毛 standing alone as a proper noun, the surname Máo. After a word written in numerals it is a tenth of a yuan and takes no capital:
 
 ```ts
-convert(dictionary, "一斤四元五毛"); // "yì jīn sì yuán wǔ máo"
+convert(dictionary, "一斤四元五毛"); // "yī jīn sì yuán wǔ máo"
 convert(dictionary, "他姓毛"); // "tā xìng Máo"
 ```
 
@@ -532,7 +546,7 @@ Erhua flags come from CC-CEDICT's explicit `r5` token. The dictionary build chec
 
 ## Limitations
 
-PinyinJS implements part of GB/T 16159-2012. `pnpm standard` converts the 387 examples the standard prints in clauses 5.1 to 6.5 and reports how many come out as printed. The full tier writes 311 of them (80.4%) the standard's way.
+PinyinJS implements part of GB/T 16159-2012. `pnpm standard` converts the 387 examples the standard prints in clauses 5.1 to 6.5 and reports how many come out as printed. The full tier writes 313 of them (80.9%) the standard's way.
 
 Known gaps include:
 

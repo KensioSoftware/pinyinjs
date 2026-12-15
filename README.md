@@ -87,7 +87,7 @@ běijīng     běijīng   ㄅㄟˇ ㄐㄧㄥ     pei³-ching¹ běijīng   beeij
 
 Every conversion option below is a flag: `--notation`, `--locale`,
 `--apostrophe`, `--capitals`, `--punctuation`, `--no-grouping`, `--third-tone`,
-`--no-sandhi`. Run `pinyinjs <command> --help` for what a command takes.
+`--sandhi`. Run `pinyinjs <command> --help` for what a command takes.
 
 A command given no arguments reads standard input, one text per line, so
 `cat article.txt | pinyinjs convert` works. `syllable` and `sandhi` need no
@@ -191,16 +191,17 @@ See [converting](docs/converting/#rules-where-the-cost-model-cannot-reach).
 convert(dictionary, text, { notation: "numbers", capitals: "none" });
 ```
 
-| Option        | Default                            | Values                                            |
-| ------------- | ---------------------------------- | ------------------------------------------------- |
-| `locale`      | `"zh-CN"`                          | `"zh-CN"`, `"zh-TW"`                              |
-| `notation`    | `"marks"`                          | `"marks"`, `"numbers"`, `"superscript"`, `"none"` |
-| `apostrophe`  | `"always"`                         | `"always"`, `"standard"`, `"never"`               |
-| `capitals`    | `"auto"`                           | `"auto"`, `"proper"`, `"none"`                    |
-| `punctuation` | `"latin"`                          | `"latin"`, `"keep"`                               |
-| `grouping`    | `true`                             | `false` turns off GB/T 16159 word spacing         |
-| `numbers`     | `"read"`                           | `"keep"` leaves every digit as it was written     |
-| `sandhi`      | `{ yiBu: true, thirdTone: false }` | `{ yiBu?: boolean; thirdTone?: boolean }`         |
+| Option        | Default                             | Values                                            |
+| ------------- | ----------------------------------- | ------------------------------------------------- |
+| `locale`      | `"zh-CN"`                           | `"zh-CN"`, `"zh-TW"`                              |
+| `notation`    | `"marks"`                           | `"marks"`, `"numbers"`, `"superscript"`, `"none"` |
+| `apostrophe`  | `"always"`                          | `"always"`, `"standard"`, `"never"`               |
+| `capitals`    | `"auto"`                            | `"auto"`, `"proper"`, `"none"`                    |
+| `punctuation` | `"latin"`                           | `"latin"`, `"keep"`                               |
+| `grouping`    | `true`                              | `false` turns off GB/T 16159 word spacing         |
+| `numbers`     | `"read"`                            | `"keep"` leaves every digit as it was written     |
+| `sandhi`      | `{ yiBu: false, thirdTone: false }` | `{ yiBu?: boolean; thirdTone?: boolean }`         |
+| `tonelessBu`  | `"words"`                           | `"words"`, `"phrases"`, `"all"`, `"never"`        |
 
 ```ts
 convert(dictionary, "垃圾"); // "lājī"
@@ -254,15 +255,15 @@ convert(dictionary, "我还给你了。"); // "Wǒ huángěi nǐ le.", sentence-
 convert(dictionary, "作者"); // "zuòzhě"
 convert(dictionary, "南京市"); // "Nánjīng Shì"
 convert(dictionary, "南京市", { grouping: false }); // "Nánjīngshì"
-convert(dictionary, "不是"); // "bú shì"
-convert(dictionary, "一个"); // "yí gè"
+convert(dictionary, "不是"); // "bù shì"
+convert(dictionary, "一个"); // "yī gè"
 convert(dictionary, "第一天"); // "dì-yī tiān"
 convert(dictionary, "黄河"); // "Huáng Hé"
 convert(dictionary, "中国人"); // "Zhōngguórén"
 ```
 
 The list falls short of a complete 正词法 implementation, so a word it misses is
-written differently. 不但 is `búdàn`, 大米 is `dàmǐ`, and 青海 is `Qīnghǎi`.
+written differently. 不但 is `bùdàn`, 大米 is `dàmǐ`, and 青海 is `Qīnghǎi`.
 
 **Reduplication** follows the 2012 edition of the standard. AABB is one word,
 and a doubled two-syllable word is two.
@@ -278,7 +279,7 @@ curated list of 122. The rest are written solid, as the standard writes them.
 
 ```ts
 convert(dictionary, "风平浪静"); // "fēngpíng-làngjìng"
-convert(dictionary, "不亦乐乎"); // "búyìlèhū", cannot be halved
+convert(dictionary, "不亦乐乎"); // "bùyìlèhū", cannot be halved
 ```
 
 **Digits are read**, and the rest of a non-Han run passes through exactly as
@@ -781,7 +782,9 @@ first candidate recovers 79.05% of them. More in
 ## Sandhi
 
 The dictionary stores underlying tones, and sandhi is applied to the syllable
-array. It can be switched off, and it works across word boundaries.
+array. It works across word boundaries. `convert` writes 一 and 不 with their
+citation tones, as GB/T 16159-2012 6.5.2 does, and marks the changed tones
+with `sandhi: { yiBu: true }`.
 
 ```ts
 import { applySandhi, readWord } from "@kensio/pinyinjs";

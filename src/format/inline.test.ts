@@ -63,7 +63,7 @@ describe("writing readings inline", () => {
   });
 
   it("reads a number at the start of a stretch with the sentence after it", () => {
-    assertIdentical(inline("1。银行"), "1。银行 (Yì. Yínháng)");
+    assertIdentical(inline("1。银行"), "1。银行 (Yī. Yínháng)");
   });
 
   it("leaves a full stop after the hanzi in the English", () => {
@@ -144,7 +144,7 @@ describe("writing readings inline", () => {
   });
 
   it("reads digits written against the hanzi", () => {
-    assertIdentical(inline("buy 1个 now"), "buy 1个 (yí gè) now");
+    assertIdentical(inline("buy 1个 now"), "buy 1个 (yī gè) now");
   });
 
   it("ends a stretch at Latin letters, which a conversion would run together", () => {

@@ -162,7 +162,7 @@ quan2li4-uta0
 
 The CLI accepts `--tones`, `--separator`, `--syllables`, `--umlaut`, `--hash`,
 `--hash-length`, `--max-length`, `--fallback`, `--read-numbers`, `--locale`,
-`--third-tone` and `--no-sandhi`. `--hash-length` enables hashing. With no
+`--third-tone` and `--sandhi`. `--hash-length` enables hashing. With no
 arguments, the command reads one title per line from standard input:
 
 ```console

@@ -11,8 +11,11 @@ const dataDirectory = fileURLToPath(new URL("../../data", import.meta.url));
 const dictionary = await loadDictionary(fileSource(dataDirectory), "full");
 
 /** Each text converted, in order. */
+/** 一 and 不 sandhi, which a conversion leaves off unless asked. */
+const MARKED = { sandhi: { yiBu: true } } as const;
+
 function converted(texts: readonly string[]): string[] {
-  return texts.map((text) => convert(dictionary, text));
+  return texts.map((text) => convert(dictionary, text, MARKED));
 }
 
 describe("一 that names rather than counts", () => {

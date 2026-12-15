@@ -54,7 +54,7 @@ Both underlying tones and [sandhi](../sandhi/) forms are accepted. 你好 can be
 ```ts
 check(dictionary, "你好", "nǐ hǎo").isCorrect; // true
 check(dictionary, "你好", "ní hǎo").isCorrect; // true
-check(dictionary, "不是", "bú shì").isCorrect; // true
+check(dictionary, "不是", "bù shì").isCorrect; // true
 check(dictionary, "不是", "bù shì").isCorrect; // true
 ```
 

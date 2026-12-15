@@ -46,9 +46,9 @@ describe("numbers in 汉字", () => {
     // Then the number is one word, and the line trailing off takes a capital
     assertArrayEquals(converted(texts), [
       "èrshísān",
-      "yìqiān",
+      "yīqiān",
       "Jīntiān èrshísān hào.",
-      "Yìqiān nián qián……",
+      "Yīqiān nián qián……",
     ]);
   });
 
@@ -118,7 +118,7 @@ describe("numbers in 汉字", () => {
     // Then the count stands apart, and 四周 keeps its word
     assertArrayEquals(converted(texts), [
       "Wǒ sān zhōu zhīhòu huílai.",
-      "Tā huángùle yíxià sìzhōu.",
+      "Tā huángùle yīxià sìzhōu.",
     ]);
   });
 

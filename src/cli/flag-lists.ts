@@ -11,6 +11,7 @@
  * fixed list, a number, or a name from a fixed list with its own meaning.
  * The refusal when a flag names something that does not exist lives here too.
  */
+import type { TonelessBu } from "../decode/neutral-bu.js";
 import type { Tier } from "../dictionary/tiers.js";
 import type { SlugSyllables, SlugTones, SlugUmlaut } from "../format/slug.js";
 import type { ApostropheStyle } from "../orthography/apostrophe.js";
@@ -73,6 +74,14 @@ export const LOCALES: readonly Locale[] = ["zh-CN", "zh-TW"];
 export const APOSTROPHES: readonly ApostropheStyle[] = [
   "always",
   "standard",
+  "never",
+];
+
+/** The values `--toneless-bu` takes. */
+export const TONELESS_BU: readonly TonelessBu[] = [
+  "words",
+  "phrases",
+  "all",
   "never",
 ];
 

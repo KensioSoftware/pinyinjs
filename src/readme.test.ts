@@ -247,13 +247,13 @@ describe("the examples in README.md", () => {
     });
 
     it("writes the curated 正词法 list examples", () => {
-      assertIdentical(convert(dictionary, "不是"), "bú shì");
-      assertIdentical(convert(dictionary, "一个"), "yí gè");
+      assertIdentical(convert(dictionary, "不是"), "bù shì");
+      assertIdentical(convert(dictionary, "一个"), "yī gè");
       assertIdentical(convert(dictionary, "第一天"), "dì-yī tiān");
       assertIdentical(convert(dictionary, "黄河"), "Huáng Hé");
       assertIdentical(convert(dictionary, "中国人"), "Zhōngguórén");
       // The counterparts the list deliberately leaves out.
-      assertIdentical(convert(dictionary, "不但"), "búdàn");
+      assertIdentical(convert(dictionary, "不但"), "bùdàn");
       assertIdentical(convert(dictionary, "大米"), "dàmǐ");
       assertIdentical(convert(dictionary, "青海"), "Qīnghǎi");
     });
@@ -337,7 +337,7 @@ describe("the examples in README.md", () => {
 
     it("hyphenates a listed 成语 and leaves the rest solid", () => {
       assertIdentical(convert(dictionary, "风平浪静"), "fēngpíng-làngjìng");
-      assertIdentical(convert(dictionary, "不亦乐乎"), "búyìlèhū");
+      assertIdentical(convert(dictionary, "不亦乐乎"), "bùyìlèhū");
     });
 
     it("writes the orthography options shown", () => {

@@ -322,7 +322,7 @@ describe("the examples in docs/", () => {
         const once = convertInline(dictionary, text);
         assertIdentical(
           once,
-          "She said “我明天不去了。 (Wǒ míngtiān bú qù le.) 你呢？” (Nǐ ne?) and left.",
+          "She said “我明天不去了。 (Wǒ míngtiān bù qù le.) 你呢？” (Nǐ ne?) and left.",
         );
         assertIdentical(convertInline(dictionary, once), once);
       });
@@ -380,11 +380,11 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "他冲着我笑"), "tā chòngzhe wǒ xiào");
       assertIdentical(
         convert(dictionary, "毕竟只有他干过这一行。"),
-        "Bìjìng zhǐyǒu tā gànguo zhè yì háng.",
+        "Bìjìng zhǐyǒu tā gànguo zhè yī háng.",
       );
       assertIdentical(
         convert(dictionary, "我们一行人到了。"),
-        "Wǒmen yìxíng rén dào le.",
+        "Wǒmen yīxíng rén dào le.",
       );
       assertIdentical(
         convert(dictionary, "别把人家当傻瓜。"),
@@ -429,7 +429,7 @@ describe("the examples in docs/", () => {
     it("reads 地 after a reduplication the way the context rules page shows", () => {
       assertIdentical(
         convert(dictionary, "她下了水，跟着丈夫一点儿一点儿地学。"),
-        "Tā xià le shuǐ, gēnzhe zhàngfu yìdiǎnr yìdiǎnr de xué.",
+        "Tā xiàle shuǐ, gēnzhe zhàngfu yīdiǎnr yīdiǎnr de xué.",
       );
       assertIdentical(convert(dictionary, "他慢慢地学。"), "Tā mànmàn de xué.");
       assertIdentical(
@@ -441,7 +441,7 @@ describe("the examples in docs/", () => {
     it("reads 着, 的确实 and 东西 the way the context rules page shows", () => {
       assertIdentical(
         convert(dictionary, "他着急得睡不着。"),
-        "Tā zháojí de shuì bu zháo.",
+        "Tā zháojí de shuì bù zháo.",
       );
       assertIdentical(convert(dictionary, "这谁管得着"), "zhè shéi guǎndezháo");
       assertIdentical(convert(dictionary, "我不着急"), "wǒ bù zháojí");
@@ -498,7 +498,7 @@ describe("the examples in docs/", () => {
     it("writes 毛 after a number without the surname's capital, as the page shows", () => {
       assertIdentical(
         convert(dictionary, "一斤四元五毛"),
-        "yì jīn sì yuán wǔ máo",
+        "yī jīn sì yuán wǔ máo",
       );
       assertIdentical(convert(dictionary, "他姓毛"), "tā xìng Máo");
     });
@@ -699,9 +699,9 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "剥削"), "bōxuē");
       assertIdentical(
         convert(dictionary, "把土豆切一下"),
-        "bǎ tǔdòu qiē yíxià",
+        "bǎ tǔdòu qiē yīxià",
       );
-      assertIdentical(convert(dictionary, "一切"), "yíqiè");
+      assertIdentical(convert(dictionary, "一切"), "yīqiè");
       assertIdentical(convert(dictionary, "这幢楼"), "zhè zhuàng lóu");
     });
 
@@ -720,14 +720,14 @@ describe("the examples in docs/", () => {
     it("reads a reduplicated verb the way the page shows", () => {
       assertIdentical(
         convert(dictionary, "他数了数桌上的数字。"),
-        "Tā shǔ le shǔ zhuō shàng de shùzì.",
+        "Tā shǔle shǔ zhuō shàng de shùzì.",
       );
-      assertIdentical(convert(dictionary, "数一数"), "shǔ yì shǔ");
+      assertIdentical(convert(dictionary, "数一数"), "shǔ yī shǔ");
       assertIdentical(
         convert(dictionary, "他弹了弹烟灰"),
         "tā tánle tán yānhuī",
       );
-      assertIdentical(convert(dictionary, "数了数字"), "shǔ le shùzì");
+      assertIdentical(convert(dictionary, "数了数字"), "shǔle shùzì");
     });
 
     it("reads 还 as huán where it gives something back", () => {
@@ -757,15 +757,15 @@ describe("the examples in docs/", () => {
 
     it("reads nine characters with the verb's reading where the verb is meant", () => {
       const rows = [
-        ["我妈妈量了我的体温", "wǒ māma liáng le wǒ de tǐwēn"],
+        ["我妈妈量了我的体温", "wǒ māma liángle wǒ de tǐwēn"],
         ["他的词汇量很大", "tā de cíhuì liàng hěn dà"],
         ["你能数到十吗", "nǐ néng shǔ dào shí ma"],
-        ["请把音量调低一点", "qǐng bǎ yīnliàng tiáo dī yìdiǎn"],
+        ["请把音量调低一点", "qǐng bǎ yīnliàng tiáo dī yīdiǎn"],
         ["请系好安全带", "qǐng jì hǎo ānquándài"],
         ["月球围着地球转", "yuèqiú wéizhe dìqiú zhuàn"],
         ["把桩钉进地里", "bǎ zhuāng dìng jìn dìlǐ"],
         ["树上结满了果实", "shù shàng jiē mǎnle guǒshí"],
-        ["我们照了一张相", "wǒmen zhào le yì zhāng xiàng"],
+        ["我们照了一张相", "wǒmen zhàole yī zhāng xiàng"],
         ["味道很冲", "wèidao hěn chòng"],
       ] as const;
       for (const [text, pinyin] of rows) {
@@ -783,7 +783,7 @@ describe("the examples in docs/", () => {
     it("reads 只 as zhī where a number or a demonstrative counts it", () => {
       assertIdentical(convert(dictionary, "三只猫"), "sān zhī māo");
       assertIdentical(convert(dictionary, "这只猫"), "zhè zhī māo");
-      assertIdentical(convert(dictionary, "他只有一个"), "tā zhǐyǒu yí gè");
+      assertIdentical(convert(dictionary, "他只有一个"), "tā zhǐyǒu yī gè");
       assertIdentical(
         convert(dictionary, "这只是个玩笑"),
         "zhè zhǐshì gè wánxiào",
@@ -810,7 +810,7 @@ describe("the examples in docs/", () => {
       // The modal in front of it, for the 教 that governs nothing after it.
       assertIdentical(
         convert(dictionary, "他怎么教，我都学不会。"),
-        "Tā zěnme jiāo, wǒ dōu xué búhuì.",
+        "Tā zěnme jiāo, wǒ dōu xué bùhuì.",
       );
       assertIdentical(
         convert(dictionary, "这在学校是不教的"),
@@ -828,14 +828,14 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "我的确知道"), "wǒ díquè zhīdào");
       assertIdentical(
         convert(dictionary, "我要一辆的士"),
-        "wǒ yào yí liàng dīshì",
+        "wǒ yào yī liàng dīshì",
       );
     });
 
     it("splits 的话 where 话 is the noun", () => {
       assertIdentical(
         convert(dictionary, "他说的话不是真的。"),
-        "Tā shuō de huà bú shì zhēnde.",
+        "Tā shuō de huà bù shì zhēnde.",
       );
       assertIdentical(
         convert(dictionary, "你应该听妈妈的话。"),
@@ -852,7 +852,7 @@ describe("the examples in docs/", () => {
       );
       assertIdentical(
         convert(dictionary, "我这么说的话是不是像个傻瓜？"),
-        "Wǒ zhème shuō dehuà shìbúshì xiàng gè shǎguā?",
+        "Wǒ zhème shuō dehuà shìbùshì xiàng gè shǎguā?",
       );
     });
 
@@ -892,7 +892,7 @@ describe("the examples in docs/", () => {
     it("reads 长 as cháng where an adverb of degree measures it", () => {
       assertIdentical(
         convert(dictionary, "这篇文章不太长。"),
-        "Zhè piān wénzhāng bú tài cháng.",
+        "Zhè piān wénzhāng bù tài cháng.",
       );
       assertIdentical(
         convert(dictionary, "要多长时间"),
@@ -926,7 +926,7 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "树长叶子"), "shù zhǎng yèzi");
       // The contexts that read the far side alone, and the ordinal that must
       // not be taken for a determiner.
-      assertIdentical(convert(dictionary, "长一点"), "cháng yìdiǎn");
+      assertIdentical(convert(dictionary, "长一点"), "cháng yīdiǎn");
       assertIdentical(
         convert(dictionary, "队伍已经长极了"),
         "duìwǔ yǐjīng cháng jíle",
@@ -951,7 +951,7 @@ describe("the examples in docs/", () => {
       );
       assertIdentical(
         convert(dictionary, "我看见一个长头发的女生"),
-        "wǒ kànjiàn yí gè cháng tóufa de nǚshēng",
+        "wǒ kànjiàn yī gè cháng tóufa de nǚshēng",
       );
       assertIdentical(
         convert(dictionary, "这是我第一次长胡子"),
@@ -962,7 +962,7 @@ describe("the examples in docs/", () => {
     it("reads the 得 of a potential complement as the particle", () => {
       assertIdentical(
         convert(dictionary, "他算得上一个作家"),
-        "tā suàn de shàng yí gè zuòjiā",
+        "tā suàn de shàng yī gè zuòjiā",
       );
       assertIdentical(
         convert(dictionary, "取得上级批准"),
@@ -991,27 +991,27 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "我受不了了"), "wǒ shòubuliǎo le");
     });
 
-    it("reads 得了 as dé le where it obtains an illness, a score or a prize", () => {
+    it("reads 得了 as déle where it obtains an illness, a score or a prize", () => {
       assertIdentical(
         convert(dictionary, "他上周被确诊得了肺炎"),
-        "tā shàngzhōu bèi quèzhěn dé le fèiyán",
+        "tā shàngzhōu bèi quèzhěn déle fèiyán",
       );
       assertIdentical(
         convert(dictionary, "我们不应该歧视得了精神病的人"),
-        "wǒmen bù yīnggāi qíshì dé le jīngshénbìng de rén",
+        "wǒmen bù yīnggāi qíshì déle jīngshénbìng de rén",
       );
       assertIdentical(
         convert(dictionary, "我邻居得了焦虑症"),
-        "wǒ línjū dé le jiāolǜzhèng",
+        "wǒ línjū déle jiāolǜzhèng",
       );
-      assertIdentical(convert(dictionary, "他得了感冒"), "tā dé le gǎnmào");
+      assertIdentical(convert(dictionary, "他得了感冒"), "tā déle gǎnmào");
       assertIdentical(
         convert(dictionary, "他这次考试得了几分"),
-        "tā zhècì kǎoshì dé le jǐfēn",
+        "tā zhècì kǎoshì déle jǐfēn",
       );
       assertIdentical(
         convert(dictionary, "我们队得了冠军"),
-        "wǒmen duì dé le guànjūn",
+        "wǒmen duì déle guànjūn",
       );
       // A potential complement where the object is the same kind of thing.
       assertIdentical(convert(dictionary, "他治得了病"), "tā zhì de liǎo bìng");
@@ -1034,7 +1034,7 @@ describe("the examples in docs/", () => {
     it("reads 弹 as tán where it is playing", () => {
       assertIdentical(
         convert(dictionary, "他会弹一点儿古筝。"),
-        "Tā huì tán yìdiǎnr gǔzhēng.",
+        "Tā huì tán yīdiǎnr gǔzhēng.",
       );
       assertIdentical(
         convert(dictionary, "他钢琴弹得很好"),
@@ -1057,7 +1057,7 @@ describe("the examples in docs/", () => {
         convert(dictionary, "这篇文章不太长。", {
           readings: { 太长: "tài cháng" },
         }),
-        "Zhè piān wénzhāng bú tài cháng.",
+        "Zhè piān wénzhāng bù tài cháng.",
       );
       // A word hint does not reach into a longer word...
       assertIdentical(
@@ -1279,7 +1279,7 @@ describe("the examples in docs/", () => {
       );
       assertIdentical(
         convert(dictionary, "我有一只黑狗"),
-        "wǒ yǒu yì zhī hēigǒu",
+        "wǒ yǒu yī zhī hēigǒu",
       );
       assertIdentical(convert(dictionary, "梁山伯"), "Liángshānbó");
       assertIdentical(convert(dictionary, "肯塔基州"), "Kěntǎjī Zhōu");
@@ -1292,7 +1292,7 @@ describe("the examples in docs/", () => {
       );
       assertIdentical(
         convert(dictionary, "下了一场雪，瑞雪兆丰年。"),
-        "Xià le yì cháng xuě, ruìxuězhàofēngnián.",
+        "Xiàle yī cháng xuě, ruìxuězhàofēngnián.",
       );
       assertIdentical(convert(dictionary, "侯门深似海"), "hóuménshēnsìhǎi");
       assertIdentical(convert(dictionary, "云开雾散"), "yúnkāiwùsàn");
@@ -1379,14 +1379,14 @@ describe("the examples in docs/", () => {
       );
     });
 
-    it("merges the sandhi object with the defaults, leaving yiBu on", () => {
+    it("merges the sandhi object with the defaults, leaving yiBu off", () => {
       assertIdentical(
         convert(dictionary, "不是", { sandhi: { thirdTone: true } }),
-        "bú shì",
+        "bù shì",
       );
       assertIdentical(
-        convert(dictionary, "不是", { sandhi: { yiBu: false } }),
-        "bù shì",
+        convert(dictionary, "不是", { sandhi: { yiBu: true } }),
+        "bú shì",
       );
     });
   });
@@ -1404,7 +1404,7 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "我的"), "wǒ de");
       assertIdentical(convert(dictionary, "桌子"), "zhuōzi");
       assertIdentical(convert(dictionary, "现代化"), "xiàndàihuà");
-      assertIdentical(convert(dictionary, "一个人"), "yí gè rén");
+      assertIdentical(convert(dictionary, "一个人"), "yī gè rén");
       assertIdentical(
         convert(dictionary, "南京市", { grouping: false }),
         "Nánjīngshì",
@@ -1416,7 +1416,7 @@ describe("the examples in docs/", () => {
         convert(dictionary, "今天二十三号。"),
         "Jīntiān èrshísān hào.",
       );
-      assertIdentical(convert(dictionary, "一千年前……"), "Yìqiān nián qián……");
+      assertIdentical(convert(dictionary, "一千年前……"), "Yīqiān nián qián……");
       assertIdentical(
         convert(dictionary, "二零二六年十二月二十五日"),
         "èr líng èr liù nián shí'èryuè èrshíwǔ rì",
@@ -1434,7 +1434,7 @@ describe("the examples in docs/", () => {
     });
 
     it("writes the curated list entries the page names", () => {
-      assertIdentical(convert(dictionary, "一天"), "yì tiān");
+      assertIdentical(convert(dictionary, "一天"), "yī tiān");
       assertIdentical(convert(dictionary, "我还给你了。"), "Wǒ huángěi nǐ le.");
     });
 
@@ -1451,7 +1451,7 @@ describe("the examples in docs/", () => {
       );
       assertIdentical(
         convert(dictionary, "这周我一直在工作"),
-        "zhè zhōu wǒ yìzhí zài gōngzuò",
+        "zhè zhōu wǒ yīzhí zài gōngzuò",
       );
       assertIdentical(convert(dictionary, "他很帅"), "tā hěn shuài");
 
@@ -1555,7 +1555,7 @@ describe("the examples in docs/", () => {
       assertIdentical(convert(dictionary, "风平浪静"), "fēngpíng-làngjìng");
       assertIdentical(convert(dictionary, "千軍萬馬"), "qiānjūn-wànmǎ");
       // Not on the list, and not two disyllables either.
-      assertIdentical(convert(dictionary, "不亦乐乎"), "búyìlèhū");
+      assertIdentical(convert(dictionary, "不亦乐乎"), "bùyìlèhū");
       assertIdentical(convert(dictionary, "目不转睛"), "mùbùzhuǎnjīng");
     });
 
@@ -2662,84 +2662,111 @@ describe("the examples in docs/", () => {
   });
 
   describe("sandhi", () => {
+    const marked = { sandhi: { yiBu: true } } as const;
+
     it("keeps the 一 that is not counting, as the page shows", () => {
-      assertIdentical(convert(dictionary, "十一月"), "shíyīyuè");
-      assertIdentical(convert(dictionary, "十一点"), "shíyīdiǎn");
-      assertIdentical(convert(dictionary, "第一次"), "dì-yī cì");
-      assertIdentical(convert(dictionary, "万一你来"), "wànyī nǐ lái");
-      assertIdentical(convert(dictionary, "31日"), "sānshíyī rì");
-      assertIdentical(convert(dictionary, "一个"), "yí gè");
+      assertIdentical(convert(dictionary, "十一月", marked), "shíyīyuè");
+      assertIdentical(convert(dictionary, "十一点", marked), "shíyīdiǎn");
+      assertIdentical(convert(dictionary, "第一次", marked), "dì-yī cì");
+      assertIdentical(convert(dictionary, "万一你来", marked), "wànyī nǐ lái");
+      assertIdentical(convert(dictionary, "31日", marked), "sānshíyī rì");
+      assertIdentical(convert(dictionary, "一个", marked), "yí gè");
       // The 汉字 settle it where the spellings could not: 时 is not 十.
-      assertIdentical(convert(dictionary, "当时一个人"), "dāngshí yí gè rén");
-      assertIdentical(convert(dictionary, "那是一条狗"), "nà shì yì tiáo gǒu");
+      assertIdentical(
+        convert(dictionary, "当时一个人", marked),
+        "dāngshí yí gè rén",
+      );
+      assertIdentical(
+        convert(dictionary, "那是一条狗", marked),
+        "nà shì yì tiáo gǒu",
+      );
     });
 
     it("keeps the 一 that names a date, a floor or a digit, as the page shows", () => {
-      assertIdentical(convert(dictionary, "一月"), "yīyuè");
-      assertIdentical(convert(dictionary, "十月一号"), "shíyuè yī hào");
-      assertIdentical(convert(dictionary, "十月一日"), "shíyuè yī rì");
-      assertIdentical(convert(dictionary, "一九八六年"), "yī jiǔ bā liù nián");
-      assertIdentical(convert(dictionary, "一楼"), "yī lóu");
-      assertIdentical(convert(dictionary, "三年级一班"), "sān niánjí yī bān");
-      assertIdentical(convert(dictionary, "1月1日"), "yīyuè yī rì");
-      assertIdentical(convert(dictionary, "一个月"), "yí gè yuè");
-      assertIdentical(convert(dictionary, "一日三餐"), "yírìsāncān");
-      assertIdentical(convert(dictionary, "第120节"), "dì yìbǎi èrshí jié");
+      assertIdentical(convert(dictionary, "一月", marked), "yīyuè");
+      assertIdentical(convert(dictionary, "十月一号", marked), "shíyuè yī hào");
+      assertIdentical(convert(dictionary, "十月一日", marked), "shíyuè yī rì");
+      assertIdentical(
+        convert(dictionary, "一九八六年", marked),
+        "yī jiǔ bā liù nián",
+      );
+      assertIdentical(convert(dictionary, "一楼", marked), "yī lóu");
+      assertIdentical(
+        convert(dictionary, "三年级一班", marked),
+        "sān niánjí yī bān",
+      );
+      assertIdentical(convert(dictionary, "1月1日", marked), "yīyuè yī rì");
+      assertIdentical(convert(dictionary, "一个月", marked), "yí gè yuè");
+      assertIdentical(convert(dictionary, "一日三餐", marked), "yírìsāncān");
+      assertIdentical(
+        convert(dictionary, "第120节", marked),
+        "dì yìbǎi èrshí jié",
+      );
     });
 
     it("flattens 不 before a fourth tone only", () => {
-      assertIdentical(convert(dictionary, "不是"), "bú shì");
-      assertIdentical(convert(dictionary, "不对"), "bú duì");
-      assertIdentical(convert(dictionary, "不行"), "bùxíng");
+      assertIdentical(convert(dictionary, "不是", marked), "bú shì");
+      assertIdentical(convert(dictionary, "不对", marked), "bú duì");
+      assertIdentical(convert(dictionary, "不行", marked), "bùxíng");
     });
 
     it("gates both rules on the character, as the page shows", () => {
-      assertIdentical(convert(dictionary, "医生"), "yīshēng");
-      assertIdentical(convert(dictionary, "医院"), "yīyuàn");
-      assertIdentical(convert(dictionary, "依然"), "yīrán");
-      assertIdentical(convert(dictionary, "依靠"), "yīkào");
-      assertIdentical(convert(dictionary, "部队"), "bùduì");
-      assertIdentical(convert(dictionary, "全部是"), "quánbù shì");
+      assertIdentical(convert(dictionary, "医生", marked), "yīshēng");
+      assertIdentical(convert(dictionary, "医院", marked), "yīyuàn");
+      assertIdentical(convert(dictionary, "依然", marked), "yīrán");
+      assertIdentical(convert(dictionary, "依靠", marked), "yīkào");
+      assertIdentical(convert(dictionary, "部队", marked), "bùduì");
+      assertIdentical(convert(dictionary, "全部是", marked), "quánbù shì");
     });
 
     it("writes 不 without a tone in a potential complement, as the page shows", () => {
-      assertIdentical(convert(dictionary, "对不起"), "duìbuqǐ");
-      assertIdentical(convert(dictionary, "差不多了。"), "Chàbuduō le.");
+      const spoken = { ...marked, tonelessBu: "all" } as const;
+      assertIdentical(convert(dictionary, "对不起", spoken), "duìbuqǐ");
       assertIdentical(
-        convert(dictionary, "他着急得睡不着。"),
+        convert(dictionary, "差不多了。", spoken),
+        "Chàbuduō le.",
+      );
+      assertIdentical(
+        convert(dictionary, "他着急得睡不着。", spoken),
         "Tā zháojí de shuì bu zháo.",
       );
-      assertIdentical(convert(dictionary, "我做不到"), "wǒ zuò budào");
-      assertIdentical(convert(dictionary, "是不是"), "shìbúshì");
-      assertIdentical(convert(dictionary, "迫不及待"), "pòbùjídài");
-      assertIdentical(convert(dictionary, "我想不去"), "wǒ xiǎng bú qù");
+      assertIdentical(convert(dictionary, "我做不到", spoken), "wǒ zuò budào");
+      assertIdentical(convert(dictionary, "是不是", spoken), "shìbúshì");
+      assertIdentical(convert(dictionary, "迫不及待", spoken), "pòbùjídài");
       assertIdentical(
-        convert(dictionary, "我决定不去了"),
+        convert(dictionary, "我想不去", spoken),
+        "wǒ xiǎng bú qù",
+      );
+      assertIdentical(
+        convert(dictionary, "我决定不去了", spoken),
         "wǒ juédìng bú qùle",
       );
       assertIdentical(
-        convert(dictionary, "出国不到一个月"),
+        convert(dictionary, "出国不到一个月", spoken),
         "chūguó búdào yí gè yuè",
       );
       assertIdentical(
-        convert(dictionary, "對不起", { locale: "zh-TW" }),
+        convert(dictionary, "對不起", { locale: "zh-TW", ...spoken }),
         "duìbùqǐ",
       );
     });
 
     it("keeps a 一 that ends a word, as the page shows", () => {
-      assertIdentical(convert(dictionary, "唯一办法"), "wéiyī bànfǎ");
-      assertIdentical(convert(dictionary, "统一中国"), "tǒngyī Zhōngguó");
-      assertIdentical(convert(dictionary, "星期一去"), "xīngqīyī qù");
-      assertIdentical(convert(dictionary, "一个"), "yí gè");
+      assertIdentical(convert(dictionary, "唯一办法", marked), "wéiyī bànfǎ");
+      assertIdentical(
+        convert(dictionary, "统一中国", marked),
+        "tǒngyī Zhōngguó",
+      );
+      assertIdentical(convert(dictionary, "星期一去", marked), "xīngqīyī qù");
+      assertIdentical(convert(dictionary, "一个", marked), "yí gè");
     });
 
     it("writes each 一 sandhi the page lists", () => {
-      assertIdentical(convert(dictionary, "一天"), "yì tiān");
-      assertIdentical(convert(dictionary, "一起"), "yìqǐ");
-      assertIdentical(convert(dictionary, "一个"), "yí gè");
-      assertIdentical(convert(dictionary, "一样"), "yíyàng");
-      assertIdentical(convert(dictionary, "第一"), "dì-yī");
+      assertIdentical(convert(dictionary, "一天", marked), "yì tiān");
+      assertIdentical(convert(dictionary, "一起", marked), "yìqǐ");
+      assertIdentical(convert(dictionary, "一个", marked), "yí gè");
+      assertIdentical(convert(dictionary, "一样", marked), "yíyàng");
+      assertIdentical(convert(dictionary, "第一", marked), "dì-yī");
     });
 
     it("leaves the third tone alone unless asked", () => {
@@ -2991,13 +3018,13 @@ describe("the examples in docs/", () => {
     it("writes a counted number as one word and spells a year out", () => {
       assertIdentical(convert(dictionary, "25个"), "èrshíwǔ gè");
       assertIdentical(convert(dictionary, "1998年"), "yī jiǔ jiǔ bā nián");
-      assertIdentical(convert(dictionary, "1个"), "yí gè");
+      assertIdentical(convert(dictionary, "1个"), "yī gè");
     });
 
     it("writes a decimal as the counted word and then digits", () => {
       assertIdentical(
         convert(dictionary, "一共75.5元"),
-        "yígòng qīshíwǔ diǎn wǔ yuán",
+        "yīgòng qīshíwǔ diǎn wǔ yuán",
       );
       assertIdentical(convert(dictionary, "3.14"), "sān diǎn yī sì");
     });

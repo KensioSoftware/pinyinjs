@@ -153,7 +153,7 @@ A stretch wrapped in one pair of quotes or brackets is read without them, so `th
 
 ```ts
 convertInline(dictionary, "She said “我明天不去了。你呢？” and left.");
-// "She said “我明天不去了。 (Wǒ míngtiān bú qù le.) 你呢？” (Nǐ ne?) and left."
+// "She said “我明天不去了。 (Wǒ míngtiān bù qù le.) 你呢？” (Nǐ ne?) and left."
 ```
 
 Digits written against the hanzi are read with them, so `1988年` becomes `1988年 (yī jiǔ bā bā nián)`.
@@ -218,8 +218,8 @@ Those characters lead with the reading they take on their own. Their compounds a
 ```ts
 convert(dictionary, "我给你剥橙子"); // "wǒ gěi nǐ bāo chéngzi"
 convert(dictionary, "剥削"); // "bōxuē"
-convert(dictionary, "把土豆切一下"); // "bǎ tǔdòu qiē yíxià"
-convert(dictionary, "一切"); // "yíqiè"
+convert(dictionary, "把土豆切一下"); // "bǎ tǔdòu qiē yīxià"
+convert(dictionary, "一切"); // "yīqiè"
 convert(dictionary, "这幢楼"); // "zhè zhuàng lóu"
 ```
 
@@ -279,7 +279,7 @@ convert(dictionary, "教育"); // "jiàoyù", and 宗教 is `zōngjiào`
 Dictionary compounds keep their own readings. For standalone 教, a following pronoun, noun, name or aspect particle supports the verb reading. A preceding modal or negator can also select it when there is no object:
 
 ```ts
-convert(dictionary, "他怎么教，我都学不会。"); // "Tā zěnme jiāo, wǒ dōu xué búhuì."
+convert(dictionary, "他怎么教，我都学不会。"); // "Tā zěnme jiāo, wǒ dōu xué bùhuì."
 convert(dictionary, "这在学校是不教的"); // "zhè zài xuéxiào shì bù jiāo de"
 ```
 
@@ -334,7 +334,7 @@ Two 量词 that the dictionary does not tag `q`, 本 and 堵, are also kept out 
 
 ```ts
 convert(dictionary, "随便选三本书"); // "suíbiàn xuǎn sān běn shū", not the surname 三本
-convert(dictionary, "工人正在用砖盖一堵墙"); // "gōngrén zhèngzài yòng zhuān gài yì dǔ qiáng"
+convert(dictionary, "工人正在用砖盖一堵墙"); // "gōngrén zhèngzài yòng zhuān gài yī dǔ qiáng"
 ```
 
 A title after the name (先生, 小姐, 老师 and others) keeps it, as in 三本先生. Over 139,893 distinct runs from Tatoeba and the Chinese Boost example sentences, this changes 13 runs, all of them counts.
@@ -344,7 +344,7 @@ A title after the name (先生, 小姐, 老师 and others) keeps it, as in 三�
 The rule selects `cháng` when context indicates length, including a preceding degree adverb:
 
 ```ts
-convert(dictionary, "这篇文章不太长。"); // "Zhè piān wénzhāng bú tài cháng."
+convert(dictionary, "这篇文章不太长。"); // "Zhè piān wénzhāng bù tài cháng."
 convert(dictionary, "要多长时间"); // "yào duō cháng shíjiān"
 convert(dictionary, "她长得很漂亮"); // "tā zhǎng de hěn piàoliang", growing
 convert(dictionary, "校长"); // "xiàozhǎng", through the word
@@ -357,7 +357,7 @@ Adverbs such as 很, 太, 最 and 多 indicate an adjective. The rule excludes a
 Following comparisons, intensifiers, conjunctions and measurements can also indicate length:
 
 ```ts
-convert(dictionary, "长一点"); // "cháng yìdiǎn"
+convert(dictionary, "长一点"); // "cháng yīdiǎn"
 convert(dictionary, "队伍已经长极了"); // "duìwǔ yǐjīng cháng jíle"
 convert(dictionary, "神经棘长而狭窄"); // "shénjīng jí cháng ér xiázhǎi"
 convert(dictionary, "那条河长三百公里"); // "nà tiáo hé cháng sānbǎi gōnglǐ"
@@ -388,7 +388,7 @@ convert(dictionary, "那座桥不长。"); // "Nà zuò qiáo bù cháng."
 convert(dictionary, "胡子不长在前额上"); // "húzi bù zhǎng zài qián'é shàng"
 convert(dictionary, "他有长头发。"); // "Tā yǒu cháng tóufa."
 convert(dictionary, "树长叶子"); // "shù zhǎng yèzi"
-convert(dictionary, "我看见一个长头发的女生"); // "wǒ kànjiàn yí gè cháng tóufa de nǚshēng"
+convert(dictionary, "我看见一个长头发的女生"); // "wǒ kànjiàn yī gè cháng tóufa de nǚshēng"
 convert(dictionary, "这是我第一次长胡子"); // "zhè shì wǒ dì-yī cì zhǎng húzi"
 ```
 
@@ -416,7 +416,7 @@ This is a heuristic with limited corpus evidence. It removes one candidate witho
 The rule selects `tán` when 弹 means to play an instrument:
 
 ```ts
-convert(dictionary, "他会弹一点儿古筝。"); // "Tā huì tán yìdiǎnr gǔzhēng."
+convert(dictionary, "他会弹一点儿古筝。"); // "Tā huì tán yīdiǎnr gǔzhēng."
 convert(dictionary, "他钢琴弹得很好"); // "tā gāngqín tán de hěn hǎo"
 convert(dictionary, "子弹"); // "zǐdàn", through the word
 ```
@@ -436,7 +436,7 @@ The rule prevents an untagged candidate from combining the particle 的 with the
 ```ts
 convert(dictionary, "没有人知道他的真名字"); // "méiyǒu rén zhīdào tā de zhēn míngzi"
 convert(dictionary, "我的确知道"); // "wǒ díquè zhīdào", a word jieba counted
-convert(dictionary, "我要一辆的士"); // "wǒ yào yí liàng dīshì"
+convert(dictionary, "我要一辆的士"); // "wǒ yào yī liàng dīshì"
 ```
 
 Candidates such as 的真, 的卡, 的筆 and 的這 can incorrectly cross a grammatical boundary. Tagged words such as 的确, 的士 and 的哥 are retained.
@@ -461,7 +461,7 @@ The full tier holds keys such as 得直 (`dé zhí`), 着花 (`zháo huā`), 了
 After a reduplication, 地 is the particle whatever word follows it, tagged or not. 跟着丈夫一点儿一点儿地学 and 他慢慢地学 read `de xué`. Before the rule they read the noun 地学 (`dìxué`, geoscience). The reduplication is a count said twice (一点儿一点儿, 一步一步) or a reduplicated adverb of manner (慢慢, 渐渐, 断断续续). Adverbs of time and frequency such as 常常 and 刚刚 are left out. 这里常常地震 keeps its earthquake.
 
 ```ts
-convert(dictionary, "她下了水，跟着丈夫一点儿一点儿地学。"); // "Tā xià le shuǐ, gēnzhe zhàngfu yìdiǎnr yìdiǎnr de xué."
+convert(dictionary, "她下了水，跟着丈夫一点儿一点儿地学。"); // "Tā xiàle shuǐ, gēnzhe zhàngfu yīdiǎnr yīdiǎnr de xué."
 convert(dictionary, "他慢慢地学。"); // "Tā mànmàn de xué."
 convert(dictionary, "这里常常地震。"); // "Zhèlǐ chángcháng dìzhèn."
 ```
@@ -475,10 +475,10 @@ Over the 88,612 Tatoeba sentences and the 43,367 Chinese Boost example sentences
 的话 is a word, the conditional _if_ at the end of 要是下雨的话. The same two characters are as often the particle 的 and the noun 话 (_words_) it modifies. The rule keeps the word and splits it where 话 is the noun:
 
 ```ts
-convert(dictionary, "他说的话不是真的。"); // "Tā shuō de huà bú shì zhēnde."
+convert(dictionary, "他说的话不是真的。"); // "Tā shuō de huà bù shì zhēnde."
 convert(dictionary, "你应该听妈妈的话。"); // "Nǐ yīnggāi tīng māma de huà."
 convert(dictionary, "下雨的话，明天的出游就取消吧。"); // "Xiàyǔ dehuà, míngtiān de chūyóu jiù qǔxiāo ba."
-convert(dictionary, "我这么说的话是不是像个傻瓜？"); // "Wǒ zhème shuō dehuà shìbúshì xiàng gè shǎguā?"
+convert(dictionary, "我这么说的话是不是像个傻瓜？"); // "Wǒ zhème shuō dehuà shìbùshì xiàng gè shǎguā?"
 ```
 
 话 is the noun when a 吗 or 里 follows it, when a verb of speaking comes before the 的 (说的话, 所说的话, 说过的话, 说这样的话), when a 句 counts it, when 刚才 or 刚刚 is when the words were said, and when a person owns them. An owner counts when it opens the run with more of the clause after it (他的话让我吃惊), or when it is the object of a verb that takes words, such as 听, 相信, 把 or 因为 (听老师的话, 不听我的话). 这么说的话 and 要我说的话 stay conditional.
@@ -492,7 +492,7 @@ The full tier read 463 of the 475 runs holding 的话 in Tatoeba, zh.wikipedia a
 The rule selects neutral-tone 得 between a verb and a potential complement:
 
 ```ts
-convert(dictionary, "他算得上一个作家"); // "tā suàn de shàng yí gè zuòjiā"
+convert(dictionary, "他算得上一个作家"); // "tā suàn de shàng yī gè zuòjiā"
 convert(dictionary, "取得上级批准"); // "qǔdé shàngjí pīzhǔn", the word
 ```
 
@@ -512,7 +512,7 @@ convert(dictionary, "他获得了冠军"); // "tā huòdéle guànjūn", aspect
 convert(dictionary, "得了吧"); // "déleba", the word
 ```
 
-了 is stored `le` (aspect), with `liǎo` and `liào` as alternates. 吃不了 and 受不了 read `liǎo` through 不了, which is a dictionary word. 吃得了 has no entry, and 得了 is itself a word read `dé le`.
+了 is stored `le` (aspect), with `liǎo` and `liào` as alternates. 吃不了 and 受不了 read `liǎo` through 不了, which is a dictionary word. 吃得了 has no entry, and 得了 is itself a word read `déle`.
 
 The rule needs a verb before 得. A pronoun or a noun there leaves 得了 alone, as in 得了吧 and 他得了病. Modal and phase verbs are excluded (他可能得了感冒, 我开始得了流感), and so are nouns made from verbs (他考试得了一百分).
 
@@ -526,13 +526,13 @@ In 88,866 corpus lines, the rule changed 12 readings in the full tier, 14 in the
 
 ### 得 as "to obtain"
 
-The rule selects `dé le` for 得了 when an illness, a score or a prize follows:
+The rule selects `dé` for the 得 of 得了 when an illness, a score or a prize follows:
 
 ```ts
-convert(dictionary, "他上周被确诊得了肺炎"); // "tā shàngzhōu bèi quèzhěn dé le fèiyán"
-convert(dictionary, "我邻居得了焦虑症"); // "wǒ línjū dé le jiāolǜzhèng"
-convert(dictionary, "他得了感冒"); // "tā dé le gǎnmào"
-convert(dictionary, "他这次考试得了几分"); // "tā zhècì kǎoshì dé le jǐfēn"
+convert(dictionary, "他上周被确诊得了肺炎"); // "tā shàngzhōu bèi quèzhěn déle fèiyán"
+convert(dictionary, "我邻居得了焦虑症"); // "wǒ línjū déle jiāolǜzhèng"
+convert(dictionary, "他得了感冒"); // "tā déle gǎnmào"
+convert(dictionary, "他这次考试得了几分"); // "tā zhècì kǎoshì déle jǐfēn"
 convert(dictionary, "他治得了病"); // "tā zhì de liǎo bìng", a potential complement
 ```
 
@@ -554,7 +554,7 @@ convert(dictionary, "我吃过饭了。"); // "Wǒ chīguo fàn le."
 convert(dictionary, "他经过我家"); // "tā jīngguò wǒ jiā", the word
 ```
 
-The default reading is `guò`. A verbal word ending immediately before 过 supports its use as an aspect marker, as in 去过, 见过 and 听说过. jieba tags 没 as a verb, and the rule makes an exception for it. In 考试没过 (failed the exam) 过 is the verb `guò`.
+The default reading is `guò`. A verbal word ending immediately before 过 supports its use as an aspect marker, as in 去过, 见过 and 听说过. A short list covers common verbs jieba tags as something else (问, 学, 用, 结, 踩, 刷 and 经历), so 学过汉语 is `xuéguo Hànyǔ`. jieba tags 没 as a verb, and the rule makes an exception for it. In 考试没过 (failed the exam) 过 is the verb `guò`.
 
 The rule also removes conflicting untagged pairs. Longer dictionary words retain their readings, including 睡过头, 过马路 and 反应过度.
 
@@ -622,8 +622,8 @@ Over the 88,866 lines and both CPP splits (241,680 Han runs), this changed 35 co
 A verb said twice around 了 or 一 takes its verb reading on both halves:
 
 ```ts
-convert(dictionary, "他数了数桌上的数字。"); // "Tā shǔ le shǔ zhuō shàng de shùzì."
-convert(dictionary, "数一数"); // "shǔ yì shǔ"
+convert(dictionary, "他数了数桌上的数字。"); // "Tā shǔle shǔ zhuō shàng de shùzì."
+convert(dictionary, "数一数"); // "shǔ yī shǔ"
 convert(dictionary, "他弹了弹烟灰"); // "tā tánle tán yānhuī"
 ```
 
@@ -674,12 +674,12 @@ The rule selects `gān` when a 干 standing alone means dry:
 ```ts
 convert(dictionary, "西北的冬天又干又冷"); // "xīběi de dōngtiān yòu gān yòu lěng"
 convert(dictionary, "衣服还没干"); // "yīfu hái méi gān"
-convert(dictionary, "他又干了一天"); // "tā yòu gànle yì tiān"
+convert(dictionary, "他又干了一天"); // "tā yòu gànle yī tiān"
 ```
 
 Words such as 干燥, 干净 and 晒干 already carry the dry reading. A 干 the decode leaves standing alone took the stored `gàn`, so 又干又冷 read `yòu gàn yòu lěng`. The rule matches five frames as characters. They are 又干又冷 (or 又冷又干), a degree word in front (很干, 太干了, 有点干), a drying verb in front with or without 不 or 得 (拧干, 晾不干, 烧干), a measure word in front and a noun after (一条干毛巾), and a wet thing as the subject with only adverbs between (衣服还没干, 河都干了, 皮肤容易干). That last 干 must end its clause or take a particle or a complement, which keeps 衣服干完了吗 out. The degree words leave out 这么, 那么 and 真, because 你那么干 and 我真干了 are the verb, and the wet things leave out 天, the seasons, 地 and 口, because 今天干什么, 冬天干什么, 认真地干 and 一口干完 end in them.
 
-A tagged word starting at the 干 keeps its own reading, so 很干练 stays `hěn gànliàn` and 一条干渠 stays `yì tiáo gànqú`. In 88,866 corpus lines and both CPP splits, the rule changed 7 readings in the full tier, 11 in the standard tier and 27 in the core tier. All are corrections except one in the core tier, 一条干渠, where that tier has no word 干渠.
+A tagged word starting at the 干 keeps its own reading, so 很干练 stays `hěn gànliàn` and 一条干渠 stays `yī tiáo gànqú`. In 88,866 corpus lines and both CPP splits, the rule changed 7 readings in the full tier, 11 in the standard tier and 27 in the core tier. All are corrections except one in the core tier, 一条干渠, where that tier has no word 干渠.
 
 A 干 read `gān` here is written 乾 in [script conversion](../script-conversion/).
 
@@ -692,7 +692,7 @@ The rule selects `zhī` when a number or a demonstrative counts 只:
 ```ts
 convert(dictionary, "三只猫"); // "sān zhī māo"
 convert(dictionary, "这只猫"); // "zhè zhī māo"
-convert(dictionary, "他只有一个"); // "tā zhǐyǒu yí gè", the adverb
+convert(dictionary, "他只有一个"); // "tā zhǐyǒu yī gè", the adverb
 convert(dictionary, "这只是个玩笑"); // "zhè zhǐshì gè wánxiào"
 ```
 
@@ -715,15 +715,15 @@ The reading also selects 隻 in [script conversion](../script-conversion/), so �
 Nine characters read differently as verbs. The rule selects the verb's reading where the words around the character show the verb:
 
 ```ts
-convert(dictionary, "我妈妈量了我的体温"); // "wǒ māma liáng le wǒ de tǐwēn"
+convert(dictionary, "我妈妈量了我的体温"); // "wǒ māma liángle wǒ de tǐwēn"
 convert(dictionary, "他的词汇量很大"); // "tā de cíhuì liàng hěn dà"
 convert(dictionary, "你能数到十吗"); // "nǐ néng shǔ dào shí ma"
-convert(dictionary, "请把音量调低一点"); // "qǐng bǎ yīnliàng tiáo dī yìdiǎn"
+convert(dictionary, "请把音量调低一点"); // "qǐng bǎ yīnliàng tiáo dī yīdiǎn"
 convert(dictionary, "请系好安全带"); // "qǐng jì hǎo ānquándài"
 convert(dictionary, "月球围着地球转"); // "yuèqiú wéizhe dìqiú zhuàn"
 convert(dictionary, "把桩钉进地里"); // "bǎ zhuāng dìng jìn dìlǐ"
 convert(dictionary, "树上结满了果实"); // "shù shàng jiē mǎnle guǒshí"
-convert(dictionary, "我们照了一张相"); // "wǒmen zhào le yì zhāng xiàng"
+convert(dictionary, "我们照了一张相"); // "wǒmen zhàole yī zhāng xiàng"
 convert(dictionary, "味道很冲"); // "wèidao hěn chòng"
 convert(dictionary, "他冲着我笑"); // "tā chòngzhe wǒ xiào"
 ```
@@ -807,7 +807,7 @@ In 88,866 corpus lines the rule changed 5 readings in the full tier and 3 in the
 The rule takes the word 美的 apart where 美 is the adjective _beautiful_:
 
 ```ts
-convert(dictionary, "她是一个非常美的女人"); // "tā shì yí gè fēicháng Měi de nǚrén"
+convert(dictionary, "她是一个非常美的女人"); // "tā shì yī gè fēicháng Měi de nǚrén"
 convert(dictionary, "多美的日出啊"); // "duō Měi de rìchū a"
 convert(dictionary, "美的空调很好用"); // "Měidí kōngtiáo hěn hǎo yòng", the brand
 ```
@@ -853,7 +853,7 @@ Over 139,893 distinct runs from Tatoeba and the Chinese Boost example sentences,
 The rule selects `zháo` for 着 after a verb and 不 or 得:
 
 ```ts
-convert(dictionary, "他着急得睡不着。"); // "Tā zháojí de shuì bu zháo."
+convert(dictionary, "他着急得睡不着。"); // "Tā zháojí de shuì bù zháo."
 convert(dictionary, "这谁管得着"); // "zhè shéi guǎndezháo"
 convert(dictionary, "我不着急"); // "wǒ bù zháojí"
 ```
@@ -903,11 +903,11 @@ In 88,866 corpus lines the rule changed one reading in each of the standard and 
 The rule reads the 行 of 一行 as `háng` where it is a trade or a line of text:
 
 ```ts
-convert(dictionary, "毕竟只有他干过这一行。"); // "Bìjìng zhǐyǒu tā gànguo zhè yì háng."
-convert(dictionary, "我们一行人到了。"); // "Wǒmen yìxíng rén dào le."
+convert(dictionary, "毕竟只有他干过这一行。"); // "Bìjìng zhǐyǒu tā gànguo zhè yī háng."
+convert(dictionary, "我们一行人到了。"); // "Wǒmen yīxíng rén dào le."
 ```
 
-The dictionary holds 一行 as `yìxíng`, a party travelling together. The rule reads `háng` where 这, 那, 哪, 干, 做 or 爱 comes before the 一 (这一行, 干一行爱一行, 这一行字). A party is counted by what follows it. A 人, a 们 or a number after the 行 keeps `xíng` (这一行人, 他们一行三人). A tagged word starting at the 行 keeps its own reading, as in 这一行程.
+The dictionary holds 一行 as `yīxíng`, a party travelling together. The rule reads `háng` where 这, 那, 哪, 干, 做 or 爱 comes before the 一 (这一行, 干一行爱一行, 这一行字). A party is counted by what follows it. A 人, a 们 or a number after the 行 keeps `xíng` (这一行人, 他们一行三人). A tagged word starting at the 行 keeps its own reading, as in 这一行程.
 
 一 and 行 then read as words of their own and are written apart.
 

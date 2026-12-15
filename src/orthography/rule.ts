@@ -40,6 +40,11 @@ export interface GroupingContext {
    * 我了解了 does. A run with nothing after it has no ending to go by.
    */
   readonly endsSentence?: boolean;
+  /**
+   * Whether the punctuation after the run ends a clause: a mark that ends a
+   * sentence, or a comma, semicolon or colon.
+   */
+  readonly endsClause?: boolean;
 }
 
 /**

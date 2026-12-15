@@ -16,8 +16,11 @@ export interface SandhiOptions {
   /**
    * Whether 一 and 不 take their contextual tones.
    *
-   * On by default: these are written in standard orthography, so 不是 is `bú
-   * shì` on the page, not `bù shì`.
+   * Off by default in a conversion. GB/T 16159 6.5.2 writes both with their
+   * citation tones, and 不是 is `bù shì` on the page. Turned on, it is `bú
+   * shì`, as teaching material marks it.
+   *
+   * {@link applySandhi} called directly applies it unless this is false.
    */
   readonly yiBu?: boolean;
   /**
@@ -28,6 +31,19 @@ export interface SandhiOptions {
    * learner wants to see them. Available for callers transcribing speech.
    */
   readonly thirdTone?: boolean;
+}
+
+/**
+ * The sandhi a conversion writes, given what its caller asked for.
+ *
+ * {@link applySandhi} changes 一 and 不 unless told otherwise, since applying
+ * sandhi is what it is for. A conversion writes citation tones unless told
+ * otherwise, and this fills in that default.
+ */
+export function writtenSandhi(
+  sandhi: SandhiOptions | undefined,
+): SandhiOptions {
+  return { yiBu: false, ...sandhi };
 }
 
 /**

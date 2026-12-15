@@ -14,6 +14,7 @@ import {
 } from "../decode/convert.js";
 import type { Dictionary } from "../dictionary/dictionary.js";
 import { READING_CHARGE } from "../decode/lattice.js";
+import type { TonelessBu } from "../decode/neutral-bu.js";
 import type { SandhiOptions } from "../decode/sandhi.js";
 import { toCharacters } from "../script/characters.js";
 import { type Syllable, writeSyllableSpelling } from "../syllable/syllable.js";
@@ -39,7 +40,7 @@ export function oppositeSandhi(
   sandhi: SandhiOptions | undefined,
 ): SandhiOptions {
   return {
-    yiBu: !(sandhi?.yiBu ?? true),
+    yiBu: !(sandhi?.yiBu ?? false),
     thirdTone: !(sandhi?.thirdTone ?? false),
   };
 }
@@ -96,6 +97,20 @@ export function acceptedReadings(
 }
 
 /**
+ * The setting that leaves toneless every 不 another gives a tone, and gives a
+ * tone to every 不 the other leaves toneless.
+ *
+ * 对不起 is right as `duìbuqǐ` and as `duìbùqǐ`, and 睡不着 as `shuì bu zháo`
+ * and as `shuì bù zháo`, whichever a conversion writes.
+ */
+const OPPOSITE_BU: Readonly<Record<TonelessBu, TonelessBu>> = {
+  words: "phrases",
+  phrases: "words",
+  all: "never",
+  never: "all",
+};
+
+/**
  * The same text converted three ways, one for each source of tolerance.
  *
  * The first is the answer itself, with the confidence report beside it. The
@@ -126,6 +141,7 @@ export function readingsThreeWays(
       convertPiecesUnscored(dictionary, text, {
         ...options,
         sandhi: oppositeSandhi(options.sandhi),
+        tonelessBu: OPPOSITE_BU[options.tonelessBu ?? "words"],
       }),
     ),
     spaced: readingSyllables(

@@ -17,6 +17,7 @@ import {
   NOTATIONS,
   PUNCTUATION,
   TIERS,
+  TONELESS_BU,
 } from "./flag-values.js";
 
 export {
@@ -50,6 +51,7 @@ export function dictionaryChoice(flags: Flags): DictionaryChoice {
  */
 export function convertOptions(flags: Flags): ConvertOptions {
   const sandhi = {
+    ...(flags.sandhi === true && { yiBu: true }),
     ...(flags["no-sandhi"] === true && { yiBu: false }),
     ...(flags["third-tone"] === true && { thirdTone: true }),
   };
@@ -58,8 +60,10 @@ export function convertOptions(flags: Flags): ConvertOptions {
   const apostrophe = chosen(flags, "apostrophe", APOSTROPHES);
   const capitals = chosen(flags, "capitals", CAPITALS);
   const punctuation = chosen(flags, "punctuation", PUNCTUATION);
+  const tonelessBu = chosen(flags, "toneless-bu", TONELESS_BU);
 
   return {
+    ...(tonelessBu !== undefined && { tonelessBu }),
     ...(flags["keep-numbers"] === true && { numbers: "keep" as const }),
     ...(notation !== undefined && { notation }),
     ...(locale !== undefined && { locale }),

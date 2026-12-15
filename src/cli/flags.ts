@@ -27,6 +27,8 @@ export const FLAGS = {
   "keep-numbers": { type: "boolean" },
   "read-numbers": { type: "boolean" },
   "third-tone": { type: "boolean" },
+  sandhi: { type: "boolean" },
+  "toneless-bu": { type: "string" },
   "no-sandhi": { type: "boolean" },
   tones: { type: "string" },
   "require-tones": { type: "boolean" },
@@ -93,7 +95,9 @@ export const CONVERT_FLAGS: readonly FlagName[] = [
   "no-grouping",
   "keep-numbers",
   "third-tone",
+  "sandhi",
   "no-sandhi",
+  "toneless-bu",
 ];
 
 /**
@@ -129,6 +133,7 @@ export const SLUG_FLAGS: readonly FlagName[] = [
   "read-numbers",
   "locale",
   "third-tone",
+  "sandhi",
   "no-sandhi",
 ];
 

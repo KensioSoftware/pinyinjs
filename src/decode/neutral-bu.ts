@@ -41,6 +41,19 @@ import { BU_CHARACTER } from "./sandhi-tones.js";
 import type { DecodedWord } from "./word.js";
 
 /**
+ * Which 不 are written without a tone.
+ *
+ * - `words` (the default) is the 不 inside a word, as GB/T 16159-2012 prints
+ *   对不起 `duìbuqǐ`.
+ * - `phrases` is the 不 of a potential complement written as words of its own
+ *   (睡不着 `shuì bu zháo`), which the standard prints with its tone: 打不着 is
+ *   `dǎ bù zháo`.
+ * - `all` is both, the way the phrase is said.
+ * - `never` keeps `bù` everywhere.
+ */
+export type TonelessBu = "words" | "phrases" | "all" | "never";
+
+/**
  * Whether a 不 stands between a verb and its complement.
  *
  * `result` is what follows the 不, which is the next word for a 不 standing
@@ -105,7 +118,8 @@ function isComplementBu(
 }
 
 /**
- * The readings of a run's words with every complement 不 made toneless.
+ * The readings of a run's words with the complement 不 that `scope` names
+ * made toneless.
  *
  * `readings` holds one reading per word, which may be a locale's rather than
  * the decoded one, and a word whose reading does not line up with its
@@ -116,10 +130,13 @@ export function neutraliseBu(
   words: readonly DecodedWord[],
   readings: readonly (readonly Syllable[])[],
   locale: Locale,
+  scope: TonelessBu = "all",
 ): readonly (readonly Syllable[])[] {
-  if (locale !== "zh-CN") {
+  if (locale !== "zh-CN" || scope === "never") {
     return readings;
   }
+  const inWords = scope !== "phrases";
+  const inPhrases = scope !== "words";
   const seesWords = holdsWords(dictionary);
   return readings.map((reading, index) => {
     const word = words[index];
@@ -131,15 +148,16 @@ export function neutraliseBu(
       return reading;
     }
     if (isWordComplement(word)) {
-      return withToneless(reading, 1);
+      return inWords ? withToneless(reading, 1) : reading;
     }
-    return isComplementBu(
-      word,
-      words[index - 1],
-      words[index + 1],
-      words[index + 2],
-      seesWords,
-    )
+    return inPhrases &&
+      isComplementBu(
+        word,
+        words[index - 1],
+        words[index + 1],
+        words[index + 2],
+        seesWords,
+      )
       ? withToneless(reading, 0)
       : reading;
   });

@@ -10,6 +10,7 @@ import {
   type EdgeContext,
   type EdgeRule,
   tagOf,
+  wordEndingAt,
   wordsEndingAt,
 } from "./rules.js";
 
@@ -40,6 +41,24 @@ const VERB_TAG = "v";
 const NEGATOR = new Set(["没", "沒"]);
 
 /**
+ * Common verbs jieba tags as something else, in both scripts.
+ *
+ * jieba gives a word one tag. 问, 学, 结 and 经历 are tagged nouns, 用 a
+ * preposition, and 踩 and 刷 the catch-all `zg`. The longest word ending in
+ * front of the 过 is asked, so 学 does not answer for 大学.
+ *
+ * The list is short because wider evidence did not hold up. CC-CEDICT glosses
+ * 5,387 words that jieba tags as nouns and the like with a sense starting
+ * "to", and taking every one of them changed 69 of the 2,788 Tatoeba sentences
+ * that hold a 过, about 12 for the worse: 回家过年, 乘船过河 and 却过着 lost
+ * their `guò`. These seven verbs account for 35 of the 69 and all 35 are
+ * corrections (学过汉语, 问过他, 用过, 结过婚, 经历过战争).
+ */
+const MISTAGGED_VERBS: ReadonlySet<string> = new Set(
+  "问 問 学 學 用 结 結 踩 刷 经历 經歷".split(" "),
+);
+
+/**
  * Whether a syllable is toneless `guo`, the reading the marker takes.
  */
 function isGuo(syllable: Syllable | undefined): boolean {
@@ -61,8 +80,11 @@ function isVerbEndingAt(context: EdgeContext, at: number): boolean {
   if (NEGATOR.has(context.characters[at - 1] ?? "")) {
     return false;
   }
-  return wordsEndingAt(context, at).some((word) =>
-    tagOf(context, word).startsWith(VERB_TAG),
+  return (
+    MISTAGGED_VERBS.has(wordEndingAt(context, at) ?? "") ||
+    wordsEndingAt(context, at).some((word) =>
+      tagOf(context, word).startsWith(VERB_TAG),
+    )
   );
 }
 

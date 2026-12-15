@@ -8,8 +8,8 @@
 import type { Dictionary } from "../dictionary/dictionary.js";
 import type { Locale } from "../script/script.js";
 import { charactersPerSyllable, groupingOf } from "./sandhi-input.js";
-import { neutraliseBu } from "./neutral-bu.js";
-import { applySandhi, type SandhiOptions } from "./sandhi.js";
+import { neutraliseBu, type TonelessBu } from "./neutral-bu.js";
+import { applySandhi, type SandhiOptions, writtenSandhi } from "./sandhi.js";
 import type { ScoredWord } from "./word.js";
 import {
   type ConvertedPiece,
@@ -28,6 +28,7 @@ export function writeRun(
   locale: Locale,
   written: Written,
   sandhi: SandhiOptions | undefined,
+  tonelessBu: TonelessBu = "words",
 ): readonly ConvertedPiece[] {
   // Sandhi runs across the whole run rather than within a word, since 不 in one
   // word assimilates to the tone starting the next, and what it needs beyond
@@ -37,18 +38,16 @@ export function writeRun(
   );
   // 不 loses its tone in a potential complement, which only the words around
   // it can say, so it is settled before sandhi would read it as `bù`.
-  const readings =
-    sandhi?.yiBu === false
-      ? read
-      : neutraliseBu(
-          dictionary,
-          words.map((scored) => scored.word),
-          read,
-          locale,
-        );
+  const readings = neutraliseBu(
+    dictionary,
+    words.map((scored) => scored.word),
+    read,
+    locale,
+    tonelessBu,
+  );
   const flattened = applySandhi(
     readings.flat(),
-    sandhi,
+    writtenSandhi(sandhi),
     groupingOf(dictionary, words, readings, sandhi?.thirdTone === true),
     charactersPerSyllable(words, readings),
   );

@@ -295,6 +295,8 @@ These conversion flags apply to `convert`, `html`, `annotate`, `inline`,
 | `--no-grouping`         | `grouping: false`             |
 | `--keep-numbers`        | `numbers: "keep"`             |
 | `--third-tone`          | `sandhi: { thirdTone: true }` |
+| `--sandhi`              | `sandhi: { yiBu: true }`      |
+| `--toneless-bu <which>` | `tonelessBu`                  |
 | `--no-sandhi`           | `sandhi: { yiBu: false }`     |
 
 Additional flags depend on the command:
@@ -305,7 +307,8 @@ Additional flags depend on the command:
   `--no-lang` and `--system`.
 - `inline` accepts `--system`.
 - `check` accepts `--require-tones` and `--require-spacing`.
-- `sandhi` accepts `--third-tone` and `--no-sandhi`.
+- `sandhi` accepts `--third-tone` and `--no-sandhi`. It marks 一 and 不 unless
+  given `--no-sandhi`.
 - `number` accepts `--digits`, `--yao`, `--no-liang`, `--percent`,
   `--notation` and the sandhi flags.
 - `transcribe` accepts `--from` and `--notation`.
