@@ -158,7 +158,7 @@ convertInline(dictionary, "She said “我明天不去了。你呢？” and lef
 
 Digits written against the hanzi are read with them, so `1988年` becomes `1988年 (yī jiǔ bā bā nián)`.
 
-A stretch that is already followed by its own reading in brackets is left alone. Running a document through `convertInline` twice gives the same result as running it once.
+A stretch that is already followed by its own reading in brackets is left alone. Running a document through `convertInline` twice gives the same result as running it once. A stretch the dictionary has no reading for gets no brackets.
 
 `convertInline` accepts every [conversion option](../options/), plus `transcription` for a reading in [another system](../romanization/):
 

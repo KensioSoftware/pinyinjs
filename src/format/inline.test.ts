@@ -1,5 +1,5 @@
 import { sampleDictionary } from "#test/fixtures/decoder-dictionary.js";
-import { assertIdentical } from "@kensio/smartass";
+import { assertArrayEquals, assertIdentical } from "@kensio/smartass";
 import { describe, it } from "vitest";
 
 import { BOPOMOFO } from "../transcription/systems.js";
@@ -161,6 +161,19 @@ describe("writing readings inline", () => {
 
   it("does not write a reading twice over text that already has it", () => {
     assertIdentical(inline("银行 (yínháng) bank"), "银行 (yínháng) bank");
+  });
+
+  it("writes no reading for hanzi the dictionary cannot read", () => {
+    // Given a character the test dictionary has no reading for
+    const texts = ["𠀀", "x 𠀀 y", "𠀀银行"];
+
+    // When each is converted, and the result converted again
+    const once = texts.map((text) => inline(text));
+    const twice = once.map((text) => inline(text));
+
+    // Then it gains no brackets of its own, and a second run changes nothing
+    assertArrayEquals(once, ["𠀀", "x 𠀀 y", "𠀀银行 (𠀀 yínháng)"]);
+    assertArrayEquals(twice, once);
   });
 
   it("writes the reading in the system it was asked for", () => {

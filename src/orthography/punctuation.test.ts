@@ -64,6 +64,24 @@ describe("rewriting punctuation in the Latin script", () => {
     );
   });
 
+  it("leaves an apostrophe inside an English word alone", () => {
+    // Given contractions and elisions written with the right single quote
+    // and one after a quotation that has already closed
+    const texts = ["don’t wǒmen", "l’homme wǒmen", "‘hǎo’ don’t"];
+
+    // When each is rewritten
+    // Then the apostrophe stays inside its word
+    assertArrayEquals(
+      texts.map((text) => toLatinPunctuation(text)),
+      texts,
+    );
+  });
+
+  it("sets a closing quote off from a word when its opener came before", () => {
+    assertIdentical(toLatinPunctuation("“cí”word"), "“cí” word");
+    assertIdentical(toLatinPunctuation("‘cí’word"), "‘cí’ word");
+  });
+
   it("leaves text with nothing to rewrite exactly as it was", () => {
     assertIdentical(toLatinPunctuation("Běijīng yínháng"), "Běijīng yínháng");
     assertIdentical(toLatinPunctuation(""), "");

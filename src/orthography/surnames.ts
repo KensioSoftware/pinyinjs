@@ -4,6 +4,7 @@
 import type { DecodedWord } from "../decode/word.js";
 import { QUANTITY_CHARACTERS } from "../numerals/characters.js";
 import { toCharacters } from "../script/characters.js";
+import { FAMILY_TITLES, STORY_ANIMALS } from "./surname-titles.js";
 
 /**
  * Common surnames whose character stands alone as an ordinary word.
@@ -82,5 +83,21 @@ export function isDynastyAt(
     after !== undefined &&
     DYNASTIES.has(word.text) &&
     DYNASTY_WORDS.has(after.text)
+  );
+}
+
+/**
+ * The one-character kinship titles a surname can take, 张妈 among them.
+ */
+const FAMILY_SHORT_TITLES: ReadonlySet<string> = new Set("妈媽");
+
+/**
+ * Whether a title after a surname is a kinship term for a story's animal, as
+ * in 熊妈妈 and 熊妈, the mother bear. That makes no name of the animal.
+ */
+export function isStoryParent(surname: string, title: string): boolean {
+  return (
+    STORY_ANIMALS.has(surname) &&
+    (FAMILY_TITLES.has(title) || FAMILY_SHORT_TITLES.has(title))
   );
 }

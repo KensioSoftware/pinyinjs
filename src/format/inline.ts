@@ -72,7 +72,9 @@ function readingOf(
  * its partner, so a quotation of two sentences reads without its quotes.
  *
  * A stretch already followed by its own reading in brackets is left alone, so
- * running a document through twice does not write every reading twice.
+ * running a document through twice does not write every reading twice. A
+ * stretch the dictionary has no reading for gets no brackets, since its
+ * reading would repeat it and a second run would read the copy again.
  */
 export function convertInline(
   dictionary: Dictionary,
@@ -89,10 +91,15 @@ export function convertInline(
     }
     for (const sentence of sentencesOf(segment.text)) {
       end += sentence.length;
+      const readable = readablePart(sentence);
       const reading = withoutLoneMarks(
-        readingOf(dictionary, readablePart(sentence), options),
+        readingOf(dictionary, readable, options),
       );
-      written.push(sentence + bracketed(reading, text, end));
+      written.push(
+        reading === readable
+          ? sentence
+          : sentence + bracketed(reading, text, end),
+      );
     }
   }
   return written.join("");

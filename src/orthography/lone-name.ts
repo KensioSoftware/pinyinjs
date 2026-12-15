@@ -12,13 +12,13 @@ import type { DecodedWord } from "../decode/word.js";
 import { characterCount } from "../script/characters.js";
 import { ADDRESS_PREFIXES } from "./address-grouping.js";
 import type { GroupingRule } from "./rule.js";
+import { SHORT_TITLES, SURNAME_TITLES } from "./surname-titles.js";
 import {
-  FAMILY_TITLES,
-  SHORT_TITLES,
-  STORY_ANIMALS,
-  SURNAME_TITLES,
-} from "./surname-titles.js";
-import { isCountedAt, isDynastyAt, UNFLAGGED_SURNAMES } from "./surnames.js";
+  isCountedAt,
+  isDynastyAt,
+  isStoryParent,
+  UNFLAGGED_SURNAMES,
+} from "./surnames.js";
 
 /**
  * The words that say the character after them is a surname.
@@ -125,7 +125,7 @@ function isNamedAt(words: readonly DecodedWord[], at: number): boolean {
  *
  * Directly (王先生), across the two words a title can decode as (王小二), or
  * after a one-character given name (李民先生). A kinship term does not make a
- * name of a story's animal, since 熊妈妈 is a mother bear.
+ * name of a story's animal, since 熊妈妈 and 熊妈 are a mother bear.
  */
 function isTitledAt(words: readonly DecodedWord[], at: number): boolean {
   const surname = words[at];
@@ -137,10 +137,11 @@ function isTitledAt(words: readonly DecodedWord[], at: number): boolean {
     (text) => SURNAME_TITLES.has(text),
   );
   if (title !== undefined) {
-    return !(FAMILY_TITLES.has(title) && STORY_ANIMALS.has(surname.text));
+    return !isStoryParent(surname.text, title);
   }
   return (
-    isShortTitle(after, words[at + 2]) ||
+    (!isStoryParent(surname.text, after.text) &&
+      isShortTitle(after, words[at + 2])) ||
     isTitledGivenName(words.slice(at + 1, at + 3))
   );
 }
