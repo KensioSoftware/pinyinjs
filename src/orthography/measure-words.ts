@@ -11,6 +11,8 @@ import type { DecodedWord } from "../decode/word.js";
 import { QUANTITY_CHARACTERS } from "../numerals/characters.js";
 import { toCharacters } from "../script/characters.js";
 import { NEUTRAL_TONE } from "../tone/tone.js";
+import { MEASURE_WORDS } from "./measure-list.js";
+import { isCountTail, isLongCount } from "./number-counts.js";
 import type { GroupingRule } from "./rule.js";
 import { splitAt } from "./rule.js";
 
@@ -22,24 +24,6 @@ import { splitAt } from "./rule.js";
  * of their own.
  */
 const COUNTING_NUMERALS = new Set(toCharacters("一三四五六七八九十两兩几幾"));
-
-/**
- * The measure words written apart from the numeral before them, in both
- * scripts.
- *
- * A list, because the class is closed and the tags do not mark it. Measure
- * words that make another word with 一 are left out: 一口 is also *flatly*,
- * 一道 *together*, 一行 *a party*, 一面 *at the same time*, 一分 is in 十分
- * *very*, and 一手 and 一方 are nouns. 年, 号, 日 and 周 are the number rule's
- * (see `number-grouping.ts`).
- */
-export const MEASURE_WORDS = new Set(
-  toCharacters(
-    "个個只隻条條本张張顿頓次件位天杯碗份句步封支枝段场場遍部片套块塊间間根班双雙门門" +
-      "群眼刻篇副头頭声聲代堆股对對排番层層匹束种種列阵陣盏盞卷团團滴叠疊宗局席幕台臺" +
-      "尊桩樁则則记記拳脚腳招尺寸岁歲回趟名届屆轮輪章节節课課页頁集辆輛首把棵座所",
-  ),
-);
 
 /**
  * Numeral and measure pairs written as one word because they are one.
@@ -141,7 +125,7 @@ function isCountedPerson(
  * in 多个 and 几个.
  */
 function partsOf(word: DecodedWord): readonly DecodedWord[] {
-  const parts = splitAt(word, 1);
+  const parts = splitAt(word, toCharacters(word.text).length - 1);
   if (parts === undefined) {
     return [word];
   }
@@ -166,16 +150,23 @@ function partsOf(word: DecodedWord): readonly DecodedWord[] {
  * the standard tier. The parts keep the decode's readings, and the 一 sandhi
  * comes out the same as before. A 个 the dictionary reads toneless inside the
  * word takes its fourth tone (see {@link partsOf}). 多 and a measure word
- * after a number divide the same way.
+ * after a number divide the same way, and so does a longer number the
+ * dictionary holds with its measure word (十二个 `shí'èr gè`). A digit that
+ * carries on the number in front leaves its measure word too (see {@link
+ * import("./number-counts.js").isCountTail}), and the number rule then writes the number as one word.
  */
 export const COUNTED_MEASURES: GroupingRule = {
   name: "counted-measures",
   apply: (words) =>
     words.flatMap((word, at) =>
       isCount(word) ||
+      isLongCount(word) ||
+      isCountTail(word, words[at - 1]) ||
       isRoughCount(word, words[at - 1]) ||
       isCountedPerson(word, words[at - 1], words[at - 2])
         ? partsOf(word)
         : [word],
     ),
 };
+
+export { MEASURE_WORDS } from "./measure-list.js";

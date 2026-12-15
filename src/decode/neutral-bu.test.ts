@@ -183,6 +183,20 @@ describe("which 不 the caller wants toneless", () => {
   });
 });
 
+describe("a 不 whose reading the caller asserts", () => {
+  it("keeps the asserted tone inside a word and between words", () => {
+    // Given 对不起 and 睡不着, whose 不 is toneless under tonelessBu all
+    // When each is converted with `bù` asserted at the 不
+    const readings = [{ at: 1, reading: "bù" }];
+    const written = ["对不起", "睡不着"].map((text) =>
+      convert(full, text, { tonelessBu: "all", readings }),
+    );
+
+    // Then the 不 keeps its tone
+    assertArrayEquals(written, ["duìbùqǐ", "shuì bù zháo"]);
+  });
+});
+
 describe("checking a 不 inside a word", () => {
   it("takes the toneless form, the citation tone and the sandhi tone", () => {
     // Given 忍不住, whose 不 a default conversion writes toneless

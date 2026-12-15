@@ -61,6 +61,57 @@ describe("counted measure words", () => {
       "一个",
     ]);
   });
+
+  it("splits a longer number from its measure word", () => {
+    // Given 十二个, which the dictionary holds as one word
+    const words = [word("十二个", "shí èr gè"), word("人", "rén", "n")];
+
+    // When the rule is applied
+    // Then the number and the measure word are words of their own
+    assertArrayEquals(written(COUNTED_MEASURES, words), ["十二", "个", "人"]);
+  });
+
+  it("leaves a date, a place value and a proper noun whole", () => {
+    // Given words that end in a measure word and count nothing
+    const words = [
+      word("五一节", "wǔ yī jié", "t"),
+      word("十万位", "shí wàn wèi", "n"),
+      { ...word("二十一条", "èr shí yī tiáo", "nz"), isProperNoun: true },
+    ];
+
+    // When the rule is applied
+    // Then each keeps its word
+    assertArrayEquals(written(COUNTED_MEASURES, words), [
+      "五一节",
+      "十万位",
+      "二十一条",
+    ]);
+  });
+
+  it("splits a digit from its measure word after a number ending in a place", () => {
+    // Given 十二级 and 十一口 as the decode cuts them
+    const grades = [word("十", "shí"), word("二级", "èr jí", "b")];
+    const mouths = [word("二十", "èr shí"), word("一口", "yī kǒu")];
+
+    // When the rule is applied
+    // Then the digit is left for the number in front
+    assertArrayEquals(written(COUNTED_MEASURES, grades), ["十", "二", "级"]);
+    assertArrayEquals(written(COUNTED_MEASURES, mouths), ["二十", "一", "口"]);
+  });
+
+  it("leaves a digit and its measure word after anything else", () => {
+    // Given 二级 after a noun, and after a number with no place at its end
+    const afterNoun = [
+      word("国家", "guó jiā", "n"),
+      word("二级", "èr jí", "b"),
+    ];
+    const afterDigit = [word("三", "sān"), word("二级", "èr jí", "b")];
+
+    // When the rule is applied
+    // Then 二级 keeps its word
+    assertArrayEquals(written(COUNTED_MEASURES, afterNoun), ["国家", "二级"]);
+    assertArrayEquals(written(COUNTED_MEASURES, afterDigit), ["三", "二级"]);
+  });
 });
 
 describe("the ordinal hyphen", () => {

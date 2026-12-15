@@ -49,7 +49,7 @@ convert(dictionary, "头发越长越漂亮", {
 convert(dictionary, "校长", { readings: [{ at: 1, reading: "cháng" }] }); // "xiàocháng"
 ```
 
-The list form accepts both word and positional hints. An unmarked syllable means neutral tone, so `{ 的: "de" }` specifies the particle. Hints change readings without changing word spacing. Invalid pinyin in a hint throws an error.
+The list form accepts both word and positional hints. An unmarked syllable means neutral tone, so `{ 的: "de" }` specifies the particle. Hints change readings without changing word spacing. A hinted syllable keeps its tone where a later pass would write it toneless, as [`tonelessLocalisers`](../options/) does for 里 and [`tonelessBu`](../options/) for 不. Invalid pinyin in a hint throws an error.
 
 <a id="personal-names"></a>
 

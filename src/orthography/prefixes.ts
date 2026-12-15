@@ -50,6 +50,30 @@ const FEI = "非";
 const NOUN_TAG = "n";
 
 /**
+ * The tag prefix jieba gives an adjective.
+ */
+const ADJECTIVE_TAG = "a";
+
+/**
+ * Whether a 非 is the *is not* of a saying, as in 客气非朋友 and
+ * 有恩不报非丈夫.
+ *
+ * The noun closes the run, and the word in front of 非 is a noun or an
+ * adjective, the subject of the saying. A verb or a preposition in front
+ * takes 非 and its noun as an object (招收非会员), and the prefix is kept.
+ */
+function isCopula(
+  before: DecodedWord | undefined,
+  rest: readonly DecodedWord[],
+): boolean {
+  const tag = before?.partOfSpeech ?? "";
+  return (
+    rest.length === 0 &&
+    (tag.startsWith(NOUN_TAG) || tag.startsWith(ADJECTIVE_TAG))
+  );
+}
+
+/**
  * Whether a word is a prefix on the noun after it.
  *
  * The noun has to be a common noun of two characters or more. A single
@@ -61,7 +85,10 @@ function isPrefixOf(
   before: DecodedWord | undefined,
   rest: readonly DecodedWord[],
 ): boolean {
-  if (word.text === FEI && rest.some((later) => MUST.has(later.text))) {
+  if (
+    word.text === FEI &&
+    (rest.some((later) => MUST.has(later.text)) || isCopula(before, rest))
+  ) {
     return false;
   }
   return (

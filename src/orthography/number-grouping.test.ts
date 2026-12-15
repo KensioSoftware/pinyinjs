@@ -52,6 +52,27 @@ describe("numbers in 汉字", () => {
     ]);
   });
 
+  it("writes a number apart from the measure word the decode joined to it", () => {
+    // Given counts where the dictionary holds 十二个, 二级 and 三级 as words
+    const texts = [
+      "十二个人",
+      "三十二个人",
+      "十二级台风",
+      "十三级台风",
+      "第十二级",
+    ];
+
+    // When each is converted
+    // Then the number is one word and the measure word stands apart
+    assertArrayEquals(converted(texts), [
+      "shí'èr gè rén",
+      "sānshí'èr gè rén",
+      "shí'èr jí táifēng",
+      "shísān jí táifēng",
+      "dì-shí'èr jí",
+    ]);
+  });
+
   it("writes a year read digit by digit a digit to a word", () => {
     // Given years, one in a sentence and one with two 一 together
     const texts = [
