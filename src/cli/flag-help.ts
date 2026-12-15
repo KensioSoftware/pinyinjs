@@ -44,11 +44,6 @@ export const FLAG_HELP = new Map<string, string>([
 ]);
 
 /**
- * How wide the command column is in the listing.
- *
- * Derived from the longest name rather than fixed, because a fixed 10 was
-
-/**
  * The flags that take a value after them, as opposed to standing alone.
  */
 const VALUE_FLAGS = new Set([
