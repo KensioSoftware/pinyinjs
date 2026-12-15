@@ -33,9 +33,20 @@ function groupingContext(
     endsClause:
       endsSentenceAfter(runs, at) ||
       startsByClauseEnding(runs[at + 1]?.text ?? ""),
-    markBefore: toCharacters((runs[at - 1]?.text ?? "").trimEnd()).at(-1) ?? "",
-    markAfter: toCharacters((runs[at + 1]?.text ?? "").trimStart())[0] ?? "",
+    markBefore: nearestMark(runs.slice(0, at).toReversed(), -1),
+    markAfter: nearestMark(runs.slice(at + 1), 0),
   };
+}
+
+/**
+ * The character of the nearest run that holds more than spaces.
+ *
+ * `runs` are ordered outwards from the run in question. `end` is the
+ * character wanted from the run found: 0 for its first and -1 for its last.
+ */
+function nearestMark(runs: readonly TextRun[], end: 0 | -1): string {
+  const nearest = runs.find((run) => run.text.trim() !== "");
+  return toCharacters(nearest?.text.trim() ?? "").at(end) ?? "";
 }
 
 /**

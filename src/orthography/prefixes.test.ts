@@ -29,15 +29,27 @@ describe("a one-syllable prefix", () => {
     ]);
   });
 
+  it("joins 副 after a word that only ends in a numeral", () => {
+    // Given a deputy's title after 星期一, which ends in 一 and counts nothing
+    const text = "星期一副总工程师来访";
+
+    // When it is converted
+    // Then 副 is the prefix of the title
+    assertArrayEquals(converted([text]), [
+      "xīngqīyī fùzǒnggōngchéngshī láifǎng",
+    ]);
+  });
+
   it("leaves 副 as a measure word after a numeral or a demonstrative", () => {
     // Given 副 counting gloves and glasses
-    const texts = ["一副手套", "这副眼镜很贵"];
+    const texts = ["一副手套", "这副眼镜很贵", "二十副手套"];
 
     // When each is converted
     // Then 副 stands apart
     assertArrayEquals(converted(texts), [
       "yī fù shǒutào",
       "zhè fù yǎnjìng hěn guì",
+      "èrshí fù shǒutào",
     ]);
   });
 

@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { assertArrayEquals, assertGreaterThanOrEqual } from "@kensio/smartass";
 import { describe, it } from "vitest";
 
-import { convert } from "../decode/convert.js";
+import { convert, convertPieces } from "../decode/convert.js";
 import { fileSource } from "../dictionary/node-source.js";
 import { loadDictionary } from "../dictionary/source.js";
 import { STANDARD_EXAMPLES } from "#test/fixtures/gbt16159/examples.js";
@@ -97,6 +97,21 @@ describe("reduplication read from the word it doubles", () => {
       "qīngqīngchǔchǔ",
       "láiláiwǎngwǎng",
     ]);
+  });
+
+  it("reports no confidence for a word a grouping rule read again", () => {
+    // Given 漂漂亮亮, decoded with 漂 as piāo and read again from 漂亮
+    const text = "漂漂亮亮，北京";
+
+    // When its pieces are written
+    const pieces = convertPieces(dictionary, text);
+
+    // Then the reread word has no confidence and the untouched one keeps its
+    const syllables = pieces.filter((piece) => piece.syllable !== undefined);
+    assertArrayEquals(
+      syllables.map((piece) => piece.confidence !== undefined),
+      [false, false, false, false, true, true],
+    );
   });
 
   it("keeps the readings of an AABB the caller asserted a syllable of", () => {

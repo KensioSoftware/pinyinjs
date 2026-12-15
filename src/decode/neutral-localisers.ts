@@ -42,7 +42,8 @@ const FACE = "面";
  * Whether a word is 里 after a noun.
  *
  * 三里路 counts in 里 and 往里走 walks inwards. Only a noun in front makes it
- * the *in* of 河里.
+ * the *in* of 河里. A 里 written with a hyphen in front belongs to a word
+ * another rule divided, and keeps its tone.
  */
 function isInsideNoun(
   word: DecodedWord,
@@ -51,7 +52,7 @@ function isInsideNoun(
   return (
     INSIDE.has(word.text) &&
     before?.partOfSpeech.startsWith(NOUN_TAG) === true &&
-    before.separator === undefined
+    word.separator === undefined
   );
 }
 

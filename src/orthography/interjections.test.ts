@@ -51,6 +51,15 @@ describe("an interjection standing alone", () => {
     assertArrayEquals(converted(texts), ["Hǎo a!", "Tā hēngzhe gē."]);
   });
 
+  it("looks past a space for the word beside 啊", () => {
+    // Given 啊 with a space between it and the word in front
+    const texts = ["好 啊！", "啊 ！"];
+
+    // When each is converted
+    // Then the first is the particle and the second the interjection
+    assertArrayEquals(converted(texts), ["Hǎo a!", "À !"]);
+  });
+
   it("leaves a 啊 that follows Latin letters", () => {
     // Given 啊 after a name written in Latin letters
     const text = "Tom啊！";

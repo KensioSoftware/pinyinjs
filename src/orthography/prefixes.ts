@@ -18,13 +18,25 @@ import { type GroupingRule, join } from "./rule.js";
 const PREFIXES = new Set(["副", "非", "反"]);
 
 /**
- * What stands before 副 where it is the measure word of 一副手套 and
- * 这副眼镜.
+ * The words whose last character puts a measure word after them: 这副眼镜.
  */
-const COUNTING = new Set([
-  ...QUANTITY_CHARACTERS,
-  ...toCharacters("这這那哪每几幾半"),
-]);
+const POINTING = new Set(toCharacters("这這那哪每几幾半"));
+
+/**
+ * Whether a word counts what follows, making a 副 after it the measure word
+ * of 一副手套 and 这副眼镜.
+ *
+ * A number is numerals throughout. 星期一 ends in one and counts nothing, so
+ * 星期一副总工程师来访 keeps its deputy.
+ */
+function isCounting(before: DecodedWord | undefined): boolean {
+  const characters = toCharacters(before?.text ?? "");
+  return (
+    POINTING.has(characters.at(-1) ?? "") ||
+    (characters.length > 0 &&
+      characters.every((character) => QUANTITY_CHARACTERS.has(character)))
+  );
+}
 
 /**
  * What closes the frame 非…不可, *must*: 非证明这点不可 negates nothing.
@@ -61,7 +73,7 @@ function isPrefixOf(
     !noun.isProperNoun &&
     noun.partOfSpeech.startsWith(NOUN_TAG) &&
     toCharacters(noun.text).length > 1 &&
-    !COUNTING.has(toCharacters(before?.text ?? "").at(-1) ?? "")
+    !isCounting(before)
   );
 }
 
