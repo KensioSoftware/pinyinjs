@@ -71,6 +71,17 @@ describe("sentence-final 了", () => {
     assertIdentical(convert(standard, "他已经死了；"), "tā yǐjīng sǐ le;");
   });
 
+  it("stands alone before a comma that a closing quote and a space precede", () => {
+    // Given a 了 with a closing quote, a space and then a comma after it
+    const text = "“他走了” ，然后回来。";
+
+    // When converted
+    const written = convert(standard, text);
+
+    // Then the 了 ends its clause and is written apart
+    assertIdentical(written, "“Tā zǒu le” , ránhòu huílai.");
+  });
+
   it("stands alone before a modal particle that ends the run", () => {
     // Given a 了 with 吗, 吧 or 没有 after it
     // When converted

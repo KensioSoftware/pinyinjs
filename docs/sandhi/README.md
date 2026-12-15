@@ -41,7 +41,7 @@ convert(dictionary, "不行", marked); // "bùxíng", 行 is second tone here, s
 ```ts
 convert(dictionary, "一天", marked); // "yì tiān", before first tone
 convert(dictionary, "一起", marked); // "yìqǐ", before third tone
-convert(dictionary, "一个", marked); // "yī gè", before fourth tone
+convert(dictionary, "一个", marked); // "yí gè", before fourth tone
 convert(dictionary, "一样", marked); // "yíyàng"
 convert(dictionary, "第一", marked); // "dì-yī", ordinal, unchanged
 ```
@@ -67,7 +67,7 @@ convert(dictionary, "全部是", marked); // "quánbù shì", across a word boun
 convert(dictionary, "唯一办法", marked); // "wéiyī bànfǎ", not wéiyí
 convert(dictionary, "统一中国", marked); // "tǒngyī Zhōngguó"
 convert(dictionary, "星期一去", marked); // "xīngqīyī qù"
-convert(dictionary, "一个", marked); // "yī gè", here 一 is a word on its own
+convert(dictionary, "一个", marked); // "yí gè", here 一 is a word on its own
 ```
 
 The last line is the distinction. A 一 counting a 个 is a one-syllable word that joins the following word's group, while the 一 of 唯一 is already inside a word. 不 behaves differently and still changes at the end of a word, since what it negates is often in the next one.
@@ -97,7 +97,7 @@ convert(dictionary, "对不起", { tonelessBu: "never" }); // "duìbùqǐ"
 `"words"` is the default. `"all"` is how the phrases are said, and the rest of this section uses it with `yiBu` as `spoken`:
 
 ```ts
-const spoken = { sandhi: { yiBu: true }, tonelessBu: "all" };
+const spoken = { sandhi: { yiBu: true }, tonelessBu: "all" } as const;
 convert(dictionary, "差不多了。", spoken); // "Chàbuduō le."
 convert(dictionary, "我做不到", spoken); // "wǒ zuò budào"
 convert(dictionary, "是不是", spoken); // "shìbúshì", a question keeps the tone
@@ -128,7 +128,7 @@ convert(dictionary, "十一点", marked); // "shíyīdiǎn"
 convert(dictionary, "第一次", marked); // "dì-yī cì", ordinal
 convert(dictionary, "万一你来", marked); // "wànyī nǐ lái"
 convert(dictionary, "31日", marked); // "sānshíyī rì", the same through the digits
-convert(dictionary, "一个", marked); // "yī gè", still counting, so still assimilates
+convert(dictionary, "一个", marked); // "yí gè", still counting, so still assimilates
 convert(dictionary, "当时一个人", marked); // "dāngshí yí gè rén", 时 is not 十
 convert(dictionary, "那是一条狗", marked); // "nà shì yì tiáo gǒu", nor is 是
 ```

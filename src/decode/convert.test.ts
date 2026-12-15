@@ -90,6 +90,17 @@ describe("converting with the greedy baseline", () => {
     assertIdentical(convert("银行", { notation: "none" }), "yinhang");
   });
 
+  it("keeps the citation tones where yiBu is passed as undefined", () => {
+    // Given a JavaScript caller that passes yiBu with no value
+    const options = {
+      sandhi: { yiBu: undefined },
+    } as unknown as ConvertOptions;
+
+    // When converted
+    // Then the default still applies
+    assertIdentical(lattice("不是", options), "bù shì");
+  });
+
   it("takes the zh-TW reading where one differs", () => {
     assertIdentical(convert("垃圾"), "lājī");
     assertIdentical(convert("垃圾", { locale: "zh-TW" }), "lèsè");

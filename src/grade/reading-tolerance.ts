@@ -111,28 +111,31 @@ const OPPOSITE_BU: Readonly<Record<TonelessBu, TonelessBu>> = {
 };
 
 /**
- * The same text converted three ways, one for each source of tolerance.
+ * The same text converted four ways, one for each source of tolerance.
  *
  * The first is the answer itself, with the confidence report beside it. The
  * second is the other corner of the sandhi square, which is where the second
- * form of every tone comes from. The third is the same text written under the
+ * form of every tone comes from. The third keeps the caller's sandhi and
+ * swaps which 不 are toneless, which is where `bù` comes from for a 不 the
+ * first writes `bu` and the second `bú` (忍不住). The fourth is the same text written under the
  * other spacing convention, which is where a boundary's tolerance comes from:
  * 分词连写 is what puts 了 on its verb and separates 市 from 南京, and a learner
  * who wrote the words the dictionary knows instead — `tā kàn le`, `Nánjīngshì`
  * — has written one of the two conventions this package implements rather than
  * made a mistake.
  *
- * All three decode identically. Sandhi rewrites tones and 分词连写 moves
- * boundaries; neither touches the syllables underneath, so all three line up one
+ * All four decode identically. Sandhi rewrites tones and 分词连写 moves
+ * boundaries; neither touches the syllables underneath, so all four line up one
  * for one.
  */
-export function readingsThreeWays(
+export function readingsEachWay(
   dictionary: Dictionary,
   text: string,
   options: ConvertOptions,
 ): {
   readonly written: readonly ReadingSyllable[];
   readonly said: readonly ReadingSyllable[];
+  readonly toned: readonly ReadingSyllable[];
   readonly spaced: readonly ReadingSyllable[];
 } {
   return {
@@ -141,6 +144,12 @@ export function readingsThreeWays(
       convertPiecesUnscored(dictionary, text, {
         ...options,
         sandhi: oppositeSandhi(options.sandhi),
+        tonelessBu: OPPOSITE_BU[options.tonelessBu ?? "words"],
+      }),
+    ),
+    toned: readingSyllables(
+      convertPiecesUnscored(dictionary, text, {
+        ...options,
         tonelessBu: OPPOSITE_BU[options.tonelessBu ?? "words"],
       }),
     ),

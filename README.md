@@ -784,7 +784,8 @@ first candidate recovers 79.05% of them. More in
 The dictionary stores underlying tones, and sandhi is applied to the syllable
 array. It works across word boundaries. `convert` writes 一 and 不 with their
 citation tones, as GB/T 16159-2012 6.5.2 does, and marks the changed tones
-with `sandhi: { yiBu: true }`.
+with `sandhi: { yiBu: true }`. The 不 inside a word such as 对不起 (`duìbuqǐ`)
+is written without a tone either way, which `tonelessBu` controls.
 
 ```ts
 import { applySandhi, readWord } from "@kensio/pinyinjs";

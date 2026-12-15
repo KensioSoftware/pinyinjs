@@ -20,7 +20,10 @@ export const FLAG_HELP = new Map<string, string>([
   ["third-tone", "write third-tone sandhi: nǐ hǎo becomes ní hǎo"],
   ["sandhi", "write 一 and 不 sandhi: bù shì becomes bú shì"],
   ["toneless-bu", "words (default), phrases, all or never"],
-  ["no-sandhi", "write 一 and 不 with their citation tones, the default"],
+  [
+    "no-sandhi",
+    "leave 一 and 不 sandhi unwritten, the default (see --toneless-bu)",
+  ],
   ["tones", "numbers (default) or none"],
   ["require-tones", "count a syllable typed with no tone as wrong"],
   ["require-spacing", "count the word spacing towards the score"],

@@ -107,7 +107,9 @@ const CLAUSE_ENDINGS = new Set([",", ";", ":", "，", "；", "："]);
  * {@link startsBySentenceEnding} skips them.
  */
 export function startsByClauseEnding(text: string): boolean {
-  const rest = toCharacters(text.trimStart().replace(CLOSING_QUOTES, ""));
+  const rest = toCharacters(
+    text.trimStart().replace(CLOSING_QUOTES, "").trimStart(),
+  );
   return CLAUSE_ENDINGS.has(rest[0] ?? "");
 }
 

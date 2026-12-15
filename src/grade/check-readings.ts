@@ -12,7 +12,7 @@ import type { Syllable } from "../syllable/syllable.js";
 import type { Tone } from "../tone/tone.js";
 import {
   acceptedReadings,
-  readingsThreeWays,
+  readingsEachWay,
   rejectedReadings,
 } from "./reading-tolerance.js";
 
@@ -40,16 +40,16 @@ export interface ExpectedSyllable {
 /**
  * Read the text, and work out what a typed syllable is allowed to be.
  *
- * The three conversions each answer a different question; see
- * {@link readingsThreeWays}. What is left here is putting one syllable's worth
- * of all three together.
+ * The four conversions each answer a different question; see
+ * {@link readingsEachWay}. What is left here is putting one syllable's worth
+ * of all four together.
  */
 export function expectedReading(
   dictionary: Dictionary,
   text: string,
   options: ConvertOptions,
 ): readonly ExpectedSyllable[] {
-  const { written, said, spaced } = readingsThreeWays(
+  const { written, said, toned, spaced } = readingsEachWay(
     dictionary,
     text,
     options,
@@ -59,9 +59,9 @@ export function expectedReading(
     // Sliced rather than indexed, so that a conversion somehow reporting fewer
     // syllables than the others contributes nothing rather than needing a
     // fallback: the caller's own conversion decides alone.
-    const alternate = said
-      .slice(index, index + 1)
-      .map((one) => one.piece.syllable);
+    const alternate = [said, toned].flatMap((way) =>
+      way.slice(index, index + 1).map((one) => one.piece.syllable),
+    );
     const other = spaced.slice(index, index + 1).map((one) => one.junction);
     return {
       syllable: piece.syllable,

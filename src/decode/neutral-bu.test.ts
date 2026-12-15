@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { assertArrayEquals } from "@kensio/smartass";
 import { describe, it } from "vitest";
 
+import { check } from "../grade/check.js";
 import { fileSource } from "../dictionary/node-source.js";
 import { loadDictionary } from "../dictionary/source.js";
 import { writeGwoyeu } from "../transcription/gwoyeu-spelling.js";
@@ -179,5 +180,18 @@ describe("which 不 the caller wants toneless", () => {
       texts.map((text) => convert(full, text, { tonelessBu: "phrases" })),
       ["duìbùqǐ", "Wǒ shuì bu zháo."],
     );
+  });
+});
+
+describe("checking a 不 inside a word", () => {
+  it("takes the toneless form, the citation tone and the sandhi tone", () => {
+    // Given 忍不住, whose 不 a default conversion writes toneless
+    const typed = ["rěnbuzhù", "rěnbùzhù", "rěnbúzhù"];
+
+    // When each spelling is checked with no option
+    const verdicts = typed.map((one) => check(full, "忍不住", one).isCorrect);
+
+    // Then all three pass
+    assertArrayEquals(verdicts, [true, true, true]);
   });
 });

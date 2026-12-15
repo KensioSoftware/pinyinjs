@@ -43,7 +43,7 @@ export interface SandhiOptions {
 export function writtenSandhi(
   sandhi: SandhiOptions | undefined,
 ): SandhiOptions {
-  return { yiBu: false, ...sandhi };
+  return { ...sandhi, yiBu: sandhi?.yiBu ?? false };
 }
 
 /**
