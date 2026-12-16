@@ -120,14 +120,16 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      # The same two runtimes pr.yml proves, for the same reasons: the floor
-      # `engines` states, and the version .nvmrc develops against, with only
-      # the latter measuring coverage.
+      # The same runtimes pr.yml proves, for the same reasons: the floor
+      # `engines` states, the version .nvmrc develops against, and the LTS
+      # between them, with only the .nvmrc version measuring coverage.
       matrix:
         include:
           - node: "22"
             script: test
           - node: "24"
+            script: test
+          - node: "26"
             script: test:coverage
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

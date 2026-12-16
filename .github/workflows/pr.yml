@@ -62,9 +62,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The floor `engines` states, and the version .nvmrc develops against.
-        # A package this data-heavy is worth proving on both rather than
-        # assuming the older one from a passing build on the newer.
+        # The floor `engines` states, the version .nvmrc develops against, and
+        # the LTS between them. A package this data-heavy is worth proving on
+        # each rather than assuming the older ones from a passing build on the
+        # newest.
         #
         # What each runtime can tell us differs, though: whether the tests pass
         # is a question about the runtime, and whether they cover enough of the
@@ -73,6 +74,8 @@ jobs:
           - node: "22"
             script: test
           - node: "24"
+            script: test
+          - node: "26"
             script: test:coverage
     steps:
       - uses: actions/checkout@v7
