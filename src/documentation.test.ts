@@ -1999,6 +1999,21 @@ describe("the examples in docs/", () => {
       );
     });
 
+    it("keeps 喂 for a call and writes 餵 for the verb", () => {
+      assertIdentical(
+        toScript(dictionary, scriptTables, "喂，是张老师吗？", {
+          to: "zh-Hant",
+        }),
+        "喂，是張老師嗎？",
+      );
+      assertIdentical(
+        toScript(dictionary, scriptTables, "我喂了小猫一点儿鱼", {
+          to: "zh-Hant",
+        }),
+        "我餵了小貓一點兒魚",
+      );
+    });
+
     it("keeps 乾 where the reading says it is not 干", () => {
       assertIdentical(
         toScript(dictionary, scriptTables, "乾燥", { to: "zh-Hans" }),

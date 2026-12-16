@@ -54,6 +54,13 @@ toScript(dictionary, tables, "镜子里的我", { to: "zh-Hant" }); // "鏡子�
 toScript(dictionary, tables, "走了十里", { to: "zh-Hant" }); // "走了十里"
 ```
 
+喂 is another. The verb to feed is 餵 in 繁體 (餵貓, 餵養), and the call that opens a phone call is 喂 in both scripts. Both read `wèi`. A 喂 the decoder leaves standing alone takes 喂 when it opens its run (the start of the text, or after punctuation) and the word after it is no noun, particle or complement. Anywhere else it takes 餵:
+
+```ts
+toScript(dictionary, tables, "喂，是张老师吗？", { to: "zh-Hant" }); // "喂，是張老師嗎？"
+toScript(dictionary, tables, "我喂了小猫一点儿鱼", { to: "zh-Hant" }); // "我餵了小貓一點兒魚"
+```
+
 <a id="both-directions-need-it"></a>
 
 ## Traditional to simplified conversion
