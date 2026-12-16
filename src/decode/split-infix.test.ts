@@ -36,4 +36,18 @@ describe("a 离合词 parted by a verbal measure", () => {
     // Then 过 is toneless and joined to 理
     assertArrayEquals(written, ["lǐguo fà"]);
   });
+
+  it("leaves 过 the verb after a negator that heads a compound", () => {
+    // Given 没收 parted by 过三天, where 没 negates the verb 过
+    const texts = ["没过三天收到通知", "沒過三天收到通知"];
+
+    // When each is converted
+    const written = texts.map((text) => convert(dictionary, text));
+
+    // Then 过 keeps its fourth tone, written with 没 as 考试没过 is
+    assertArrayEquals(written, [
+      "méiguò sān tiān shōudào tōngzhī",
+      "méiguò sān tiān shōudào tōngzhī",
+    ]);
+  });
 });

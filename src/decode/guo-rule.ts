@@ -69,6 +69,13 @@ function isGuo(syllable: Syllable | undefined): boolean {
 }
 
 /**
+ * Whether a negator stands immediately before a position.
+ */
+function isNegatedAt(context: EdgeContext, at: number): boolean {
+  return NEGATOR.has(context.characters[at - 1] ?? "");
+}
+
+/**
  * Whether a verb ends at a position.
  *
  * Every word ending there is asked, and not only the longest, for the reason
@@ -78,7 +85,7 @@ function isGuo(syllable: Syllable | undefined): boolean {
  * 巴黎.
  */
 function isVerbEndingAt(context: EdgeContext, at: number): boolean {
-  if (NEGATOR.has(context.characters[at - 1] ?? "")) {
+  if (isNegatedAt(context, at)) {
     return false;
   }
   return (
@@ -178,7 +185,9 @@ function carriesGuo(context: EdgeContext, edge: EdgeContext["edge"]): boolean {
  *
  * A 过 inside a 离合词 is the marker whatever the head is tagged. 理过三次发
  * parts 理发 around it, and jieba tags 理 a noun (see
- * {@link headsSeparatedCompound}).
+ * {@link headsSeparatedCompound}). A negator is no head, for the reason
+ * {@link NEGATOR} gives. 没过三天收到通知 holds 没收 parted around 过三天, and
+ * its 过 is the verb *pass*.
  */
 export const EXPERIENTIAL_GUO: EdgeRule = {
   name: "experiential-guo",
@@ -187,7 +196,8 @@ export const EXPERIENTIAL_GUO: EdgeRule = {
     if (MARKER.has(edge.text)) {
       return isGuo(edge.reading[0]) &&
         (isVerbEndingAt(context, edge.from) ||
-          headsSeparatedCompound(context, edge.from - 1))
+          (!isNegatedAt(context, edge.from) &&
+            headsSeparatedCompound(context, edge.from - 1)))
         ? "force"
         : "keep";
     }
