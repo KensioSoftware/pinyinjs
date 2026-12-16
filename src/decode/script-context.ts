@@ -12,6 +12,7 @@ import { CONCERNING, isConcerningAt, isGan } from "./gan-frames.js";
 import { writeInside } from "./li-frames.js";
 import { convertWord } from "./script-words.js";
 import type { ScriptChoice } from "./script-types.js";
+import { writeCalling } from "./wei-frames.js";
 
 /**
  * What a word in a run is converted against.
@@ -25,8 +26,9 @@ export interface RunTables {
 /**
  * Convert a word, then revisit its choices in the light of the run around it.
  *
- * The character table decides 干 and 里 alone, and a frame around the word can
- * overrule it: 与你无干 keeps 干 and 镜子里 writes 裡. `from` is where the
+ * The character table decides 干, 里 and 喂 alone, and a frame around the word
+ * can overrule it: 与你无干 keeps 干, 镜子里 writes 裡 and 喂，你好 keeps 喂.
+ * `from` is where the
  * word starts in `characters`, which are the whole run's.
  */
 export function convertInRun(
@@ -44,7 +46,8 @@ export function convertInRun(
     from,
     reading,
   );
-  return writeInside(concerning, tables.dictionary, characters, from);
+  const inside = writeInside(concerning, tables.dictionary, characters, from);
+  return writeCalling(inside, tables.dictionary, characters, from);
 }
 
 /**

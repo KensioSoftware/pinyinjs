@@ -192,6 +192,56 @@ describe("script conversion", () => {
       assertIdentical(convert("表格里", "zh-Hant"), "表格裡");
     });
 
+    it("keeps 喂 where it opens a call", () => {
+      // Given a 喂 at the head of its run with nothing fed after it
+      // When it is converted into 繁體
+      // Then it is the interjection, which 繁體 writes 喂 too
+      assertIdentical(
+        convert("喂，是张老师吗？", "zh-Hant"),
+        "喂，是張老師嗎？",
+      );
+      assertIdentical(convert("喂哪一位啊", "zh-Hant"), "喂哪一位啊");
+      assertIdentical(
+        convert("喂赶快把那些球传回来", "zh-Hant"),
+        "喂趕快把那些球傳回來",
+      );
+      assertIdentical(convert("喂！你好", "zh-Hant"), "喂！你好");
+      assertIdentical(convert("喂你好", "zh-Hant"), "喂你好");
+      assertIdentical(convert("喂喂，听得见吗", "zh-Hant"), "喂喂，聽得見嗎");
+      assertIdentical(
+        convert("听明白了吗？喂！", "zh-Hant"),
+        "聽明白了嗎？喂！",
+      );
+    });
+
+    it("writes 餵 where 喂 feeds something", () => {
+      // Given a 喂 with a subject before it, or something fed after it
+      // When it is converted into 繁體
+      // Then it is the verb, which 繁體 writes 餵
+      assertIdentical(convert("喂养", "zh-Hant"), "餵養");
+      assertIdentical(convert("母乳喂养", "zh-Hant"), "母乳餵養");
+      assertIdentical(convert("喂猫", "zh-Hant"), "餵貓");
+      assertIdentical(convert("喂狗", "zh-Hant"), "餵狗");
+      assertIdentical(convert("喂宝宝", "zh-Hant"), "餵寶寶");
+      assertIdentical(
+        convert("喂了小猫一点儿鱼", "zh-Hant"),
+        "餵了小貓一點兒魚",
+      );
+      assertIdentical(convert("喂它吃点东西", "zh-Hant"), "餵它吃點東西");
+      assertIdentical(convert("喂饱了", "zh-Hant"), "餵飽了");
+      assertIdentical(convert("喂一点水", "zh-Hant"), "餵一點水");
+      assertIdentical(convert("喂两口水", "zh-Hant"), "餵兩口水");
+      assertIdentical(convert("喂喂它", "zh-Hant"), "餵餵它");
+      assertIdentical(convert("我喂猫", "zh-Hant"), "我餵貓");
+      assertIdentical(convert("他在喂狗", "zh-Hant"), "他在餵狗");
+      assertIdentical(convert("妈妈喂孩子吃饭", "zh-Hant"), "媽媽餵孩子吃飯");
+    });
+
+    it("writes 喂 for both senses when converting into 简体", () => {
+      assertIdentical(convert("餵貓", "zh-Hans"), "喂猫");
+      assertIdentical(convert("喂，你好", "zh-Hans"), "喂，你好");
+    });
+
     it("writes 里 for both senses when converting into 简体", () => {
       assertIdentical(convert("鏡子裡", "zh-Hans"), "镜子里");
       assertIdentical(convert("走了十里", "zh-Hans"), "走了十里");
