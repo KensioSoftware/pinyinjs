@@ -55,21 +55,19 @@ function wordFrom(
 /**
  * Whether the word after a 喂 is something fed, or marks the 喂 as a verb.
  *
- * Nouns and names are what is fed (喂猫, 喂宝宝, 喂鱼), and a particle after
- * it is an aspect or a complement (喂了, 喂过, 喂得太多). A 喂 followed by a
+ * Nouns and names are what is fed (喂猫, 喂宝宝, 喂鱼), a numeral or a
+ * measure word counts it out (喂一点水, 喂两口水), and a particle after it is
+ * an aspect or a complement (喂了, 喂过, 喂得太多). A 喂 followed by a
  * pronoun asking who (喂哪一位), an adverb (喂赶快) or a greeting (喂你好)
  * feeds nothing.
  */
 function isFed(dictionary: Dictionary, word: string): boolean {
   const [first] = toCharacters(word);
-  if (first === CALLING) {
-    return false;
-  }
   if (first !== undefined && FED_AFTER.has(first)) {
     return true;
   }
   const partOfSpeech = dictionary.lookup(word)?.partOfSpeech ?? "";
-  return partOfSpeech.startsWith("n") || partOfSpeech.startsWith("u");
+  return ["n", "u", "m", "q"].some((tag) => partOfSpeech.startsWith(tag));
 }
 
 /**
@@ -77,7 +75,8 @@ function isFed(dictionary: Dictionary, word: string): boolean {
  *
  * The caller has already settled that the character is a 喂 standing alone.
  * It has to open its run, with nothing before it but other 喂 (喂喂), since a
- * subject or an adverb before it makes it the verb: 我喂猫, 他在喂狗. A run
+ * subject or an adverb before it makes it the verb: 我喂猫, 他在喂狗. What
+ * follows is read past a run of 喂, so 喂喂它 feeds as a whole. A run
  * starts after punctuation, so 喂，你好 and 听明白了吗？喂！ both open one.
  */
 function isCallingAt(
@@ -88,7 +87,11 @@ function isCallingAt(
   if (characters.slice(0, at).some((character) => character !== CALLING)) {
     return false;
   }
-  const next = wordFrom(dictionary, characters, at + 1);
+  let after = at + 1;
+  while (characters[after] === CALLING) {
+    after++;
+  }
+  const next = wordFrom(dictionary, characters, after);
   return next === undefined || !isFed(dictionary, next);
 }
 

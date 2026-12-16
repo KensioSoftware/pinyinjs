@@ -229,6 +229,9 @@ describe("script conversion", () => {
       );
       assertIdentical(convert("喂它吃点东西", "zh-Hant"), "餵它吃點東西");
       assertIdentical(convert("喂饱了", "zh-Hant"), "餵飽了");
+      assertIdentical(convert("喂一点水", "zh-Hant"), "餵一點水");
+      assertIdentical(convert("喂两口水", "zh-Hant"), "餵兩口水");
+      assertIdentical(convert("喂喂它", "zh-Hant"), "餵餵它");
       assertIdentical(convert("我喂猫", "zh-Hant"), "我餵貓");
       assertIdentical(convert("他在喂狗", "zh-Hant"), "他在餵狗");
       assertIdentical(convert("妈妈喂孩子吃饭", "zh-Hant"), "媽媽餵孩子吃飯");
