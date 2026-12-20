@@ -41,6 +41,9 @@ const VERB_TAG = "v";
  */
 const NEGATOR = new Set(["没", "沒"]);
 
+/** 不, the same in both scripts. */
+const BU = new Set(["不"]);
+
 /**
  * Common verbs jieba tags as something else, in both scripts.
  *
@@ -76,6 +79,23 @@ function isNegatedAt(context: EdgeContext, at: number): boolean {
 }
 
 /**
+ * Whether 不 negates the one character in front of a position.
+ *
+ * The experiential marker is negated by 没 and never by 不, so a 过 two
+ * characters after a 不 is not the marker. 我不想不通过考试 found 想不通, a verb
+ * ending in front of its 过, and read 通过 `tōngguo`. 不能过河 is the verb behind
+ * a modal, which is one of the groups the rule below gets wrong.
+ *
+ * Over the 88,866 lines and both CPP splits, 4,018 distinct Han runs hold a 过
+ * or 過, and this moves 5 decodes in each tier. All 10 are corrections to
+ * `guò`: 我不想过生日, 我不想过这样的生活, 如果你不错过火车, 为了不错过火车,
+ * 我不想不通过考试 and the noun of 忘功不忘過.
+ */
+function isNegatedByBuAt(context: EdgeContext, at: number): boolean {
+  return BU.has(context.characters[at - 2] ?? "");
+}
+
+/**
  * Whether a verb ends at a position.
  *
  * Every word ending there is asked, and not only the longest, for the reason
@@ -85,7 +105,7 @@ function isNegatedAt(context: EdgeContext, at: number): boolean {
  * 巴黎.
  */
 function isVerbEndingAt(context: EdgeContext, at: number): boolean {
-  if (isNegatedAt(context, at)) {
+  if (isNegatedAt(context, at) || isNegatedByBuAt(context, at)) {
     return false;
   }
   return (
@@ -197,6 +217,7 @@ export const EXPERIENTIAL_GUO: EdgeRule = {
       return isGuo(edge.reading[0]) &&
         (isVerbEndingAt(context, edge.from) ||
           (!isNegatedAt(context, edge.from) &&
+            !isNegatedByBuAt(context, edge.from) &&
             headsSeparatedCompound(context, edge.from - 1)))
         ? "force"
         : "keep";
