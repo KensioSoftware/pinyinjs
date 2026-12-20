@@ -236,6 +236,7 @@ export {
   TEACHING_JIAO,
   TRADE_HANG,
   VERBAL_READING,
+  WANTING_TO_SEE_XIANGJIAN,
 } from "./decode/reading-rules.js";
 
 export { readingCost, shortestPath, spacingCost } from "./decode/viterbi.js";
