@@ -31,6 +31,7 @@ import { DURATIVE_ZHE } from "./zhe-rule.js";
 import { PRICED_UNIT } from "./price-rule.js";
 import { COMPOSED_PHRASE } from "./phrase-rule.js";
 import { NOT_WANTING_BUXIANG } from "./buxiang-rule.js";
+import { WANTING_TO_SEE_XIANGJIAN } from "./xiangjian-rule.js";
 
 export { MODAL_DE, NOUN_HUA, PARTICLE_DE, POTENTIAL_DE } from "./de-rule.js";
 export { CALCULATING_SUAN, COMPLEMENT_DE } from "./complement-rule.js";
@@ -65,6 +66,7 @@ export { DURATIVE_ZHE } from "./zhe-rule.js";
 export { PRICED_UNIT } from "./price-rule.js";
 export { COMPOSED_PHRASE } from "./phrase-rule.js";
 export { NOT_WANTING_BUXIANG } from "./buxiang-rule.js";
+export { WANTING_TO_SEE_XIANGJIAN } from "./xiangjian-rule.js";
 import type { EdgeRule } from "./rules.js";
 import { ATTESTED_ERHUA } from "./erhua-rule.js";
 
@@ -136,4 +138,5 @@ export const READING_RULES: readonly EdgeRule[] = [
   PRICED_UNIT,
   COMPOSED_PHRASE,
   NOT_WANTING_BUXIANG,
+  WANTING_TO_SEE_XIANGJIAN,
 ];
