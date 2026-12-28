@@ -13,6 +13,7 @@ import {
   WORD_CHARGE,
 } from "../../src/dictionary/frequency-table.js";
 import { mergeSources } from "../../src/dictionary/merge.js";
+import { COLLOQUIAL_WORDS } from "../../src/dictionary/colloquial-words.js";
 import { GIVEN_NAMES } from "../../src/dictionary/given-names.js";
 import { REFERENCE_READINGS } from "../../src/dictionary/reference-readings.js";
 import { buildScriptTables } from "../../src/dictionary/script-tables.js";
@@ -99,6 +100,7 @@ const sources = {
   ),
   reference: REFERENCE_READINGS,
   givenNames: GIVEN_NAMES,
+  colloquial: COLLOQUIAL_WORDS,
 };
 
 report(

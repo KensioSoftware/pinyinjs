@@ -22,8 +22,8 @@
       "keys": "full.keys",
       "readings": "full.entries",
       "frequencies": "full.freq",
-      "bytes": 9387894,
-      "compressedBytes": 2452999
+      "bytes": 9387914,
+      "compressedBytes": 2452837
     }
   },
   "counts": {
@@ -31,7 +31,7 @@
     "tier": "full",
     "keys": 723409,
     "bytes": 767103,
-    "compressedBytes": 250523
+    "compressedBytes": 250592
   },
   "script": {
     "file": "script.map",

@@ -12,6 +12,11 @@ import {
   withReferenceReadings,
 } from "./character-defaults.js";
 import { repairConstituentReadings } from "./constituent-repair.js";
+import {
+  type ColloquialWord,
+  withColloquialCounts,
+  withColloquialReadings,
+} from "./colloquial-words.js";
 import { settleMeasureTones } from "./measure-tone.js";
 import { mergeWords, wordList } from "./merge-walk.js";
 import { withGivenNames } from "./given-names.js";
@@ -55,12 +60,22 @@ export function mergeSources(sources: MergeSources): MergeResult {
   // Into the phrase corpus for their readings and into jieba for a count and
   // the person tag, which is all a name the sources hold has either.
   const givenNames = sources.givenNames ?? new Map<string, readonly string[]>();
-  const phrase = new Map([
-    ...sources.phrase,
-    ...(sources.reference?.words ?? []),
-    ...givenNames,
-  ]);
-  const jieba = withGivenNames(sources.jieba, givenNames);
+  // ── Colloquial words, read and counted by hand ─────────────
+  // The reading replaces the phrase corpus's, and the count is what keeps a
+  // word whole against its two characters.
+  const colloquial = sources.colloquial ?? new Map<string, ColloquialWord>();
+  const phrase = withColloquialReadings(
+    new Map([
+      ...sources.phrase,
+      ...(sources.reference?.words ?? []),
+      ...givenNames,
+    ]),
+    colloquial,
+  );
+  const jieba = withColloquialCounts(
+    withGivenNames(sources.jieba, givenNames),
+    colloquial,
+  );
 
   const wordSources: WordSources = {
     cedictByWord,
