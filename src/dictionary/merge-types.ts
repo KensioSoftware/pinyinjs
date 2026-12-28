@@ -12,6 +12,7 @@ import type { Syllable } from "../syllable/syllable.js";
 import type { DictionaryEntry } from "./entry.js";
 import type { NameMassTable } from "./name-mass.js";
 import type { NameLookup } from "./proper-noun.js";
+import type { ColloquialWord } from "./colloquial-words.js";
 import type { ReferenceReadings } from "./reference-readings.js";
 import type { TraditionalTable } from "./traditional-table.js";
 
@@ -40,6 +41,12 @@ export interface MergeSources {
    * what the sources make one.
    */
   readonly givenNames?: ReadonlyMap<string, readonly string[]>;
+  /**
+   * Colloquial words entered by hand, with their readings. See
+   * {@link import("./colloquial-words.js").COLLOQUIAL_WORDS}. Absent, a word
+   * has only the reading and count the sources give.
+   */
+  readonly colloquial?: ReadonlyMap<string, ColloquialWord>;
 }
 
 /**
